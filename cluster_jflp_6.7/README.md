@@ -1,16 +1,24 @@
-# JFLP, 1000 scénarios, paramètres de la section 6.7 de coupling_analysis
+# JFLP, 1000 scénarios, paramètres des sections 6.6 et 6.7 de coupling_analysis
 
-Simulation de la politique JFLP sur 20 ans (120 périodes) pour une sous-station (`one_pole`, énumération) et trois
-sous-stations (`three_poles`, génération de colonnes). Les paramètres sont ceux de la section 6.7. Ils sont fixés dans `run_chunk.sh` :
+Simulation de la politique JFLP sur 20 ans (120 périodes), pour une sous-station (`one_pole`, énumération), deux
+sous-stations (`two_poles`, génération de colonnes) et trois sous-stations (`three_poles`, génération de colonnes).
 
-- réparations dès le jour 1 et jours sans pénalités à partir du jour 16 ;
-- quota renouvelé tous les 2 ans ;
-- horizon fluide de 12 périodes ;
+Paramètres communs aux deux tests, fixés dans `run_chunk.sh` :
+
+- réparations possibles dès le jour 1, jours sans pénalités déclarables seulement à partir du jour 16 ;
 - pas de 15 jours ;
-- coût de la protection incendie de 0,1 ;
-- un composant maintenu suit la transition de l'état 1 ;
-- pas d'interdiction des réparations simultanées ;
+- un composant maintenu suit ensuite la transition d'un composant à l'état 1 non maintenu ;
+- coût de réparation de la protection incendie de 0,1 ;
+- pas d'interdiction des réparations simultanées sur une sous-station ;
 - 1 thread Gurobi par simulation.
+
+| Test | Quota | Horizon fluide | Dossier des résultats |
+|---|---|---|---|
+| `6.6` | renouvelé tous les ans | 6 périodes (1 an) | `results_6.6/` |
+| `6.7` | renouvelé tous les 2 ans | 12 périodes (2 ans) | `results/` |
+
+Les deux tests ont des dossiers de résultats séparés. Les décisions mémorisées dans les fichiers `_policy.csv`
+dépendent des paramètres et ne doivent jamais passer d'un test à l'autre.
 
 ## Installation (une fois)
 
@@ -18,46 +26,42 @@ sous-stations (`three_poles`, génération de colonnes). Les paramètres sont ce
 julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
 ```
 
-Gurobi doit avoir une licence valide sur les nœuds de calcul (variable `GRB_LICENSE_FILE`, ou module Gurobi du
-cluster avec `GUROBI_HOME`). Le Manifest a été produit avec Julia 1.12.7. Avec une autre version, supprimer
-`Manifest.toml` avant `Pkg.instantiate()`.
+Si `~/gurobi.lic` existe, `run_chunk.sh` l'utilise comme licence Gurobi.
 
-## Lancement
+## Lancement (cluster sans scheduler)
 
-Tous les groupes, `n` à la fois (ici 40), depuis le dossier, en arrière-plan pour que le calcul survive à la
-fermeture de la fenêtre :
+Dans un screen, depuis ce dossier :
 
 ```sh
-nohup julia run_all.jl 40 > run_all.log 2>&1 &
+screen -S jflp66
+julia run_all.jl 6.6 10
 ```
 
-Ou depuis une fenêtre Julia ouverte dans le dossier (le calcul s'arrête si la fenêtre est fermée) :
+puis Ctrl-a d pour se détacher, et `screen -d -r jflp66` pour revenir.
 
-```julia
-include("run_all.jl"); run_all(40)
-```
+- `6.6` est le test, `10` le nombre de calculs en parallèle.
+- Sans autre argument, les trois instances sont lancées, trois sous-stations d'abord (groupes de 20 scénarios),
+  puis deux (groupes de 25), puis une (groupes de 50). `julia run_all.jl 6.6 10 two_poles` ne lance qu'une instance.
+- Relancer la même commande reprend là où le calcul s'est arrêté.
+- Un seul groupe à la main : `./run_chunk.sh 6.6 three_poles 1 20`.
 
-Les 100 groupes de trois sous-stations (10 scénarios) passent avant les 20 groupes d'une sous-station (50 scénarios).
-`julia run_all.jl 40 one_pole` ne lance qu'une instance. Relancer la même commande reprend là où le calcul s'est
-arrêté. Un seul groupe : `./run_chunk.sh three_poles 1 10`.
+Pour arrêter : Ctrl-c dans le screen, puis
+`pkill -u $USER -f run_all.jl; pkill -u $USER -f run_chunk.sh; pkill -u $USER -f sim_range.jl`.
 
 ## Résultats
 
-Dans `results/`, pour chaque groupe :
+Dans le dossier du test, pour chaque groupe :
 
-- `<instance>_<méthode>_<premier>_periods.csv` contient une ligne par période. La colonne `penalty` plus la colonne `replacement_cost` donnent le coût.
-- `_solves.csv` contient une ligne par décision nouvelle, avec son temps total, celui des MILP de pricing et celui des LP.
-- `_policy.csv` contient les décisions déjà calculées.
+- `<instance>_<méthode>_<premier>_periods.csv` contient une ligne par période. La colonne `penalty` plus la colonne
+  `replacement_cost` donnent le coût.
+- `_solves.csv` contient une ligne par décision nouvelle, avec son temps total, celui du pricing et celui des LP.
+- `_policy.csv` contient les décisions déjà calculées, partagées entre les groupes d'une même instance.
 - Le journal est dans `.out` et les erreurs dans `.err`.
 
-Les groupes d'une même instance se partagent leurs décisions par les fichiers `_policy.csv`. `results/` doit donc être
-sur un système de fichiers partagé. Un groupe relancé garde ses scénarios terminés et ses décisions. Un scénario est
-terminé s'il a ses 120 lignes.
+## Temps attendus (PC local, 1 thread, test 6.6)
 
-## Temps attendu (PC local, 1 thread)
+- Une sous-station : quelques secondes par scénario.
+- Deux sous-stations : 2 à 5 minutes par scénario.
+- Trois sous-stations : environ 12 minutes par scénario au début, moins ensuite grâce aux décisions déjà calculées.
 
-- Une sous-station : environ 1 s par décision nouvelle, 1 à 2 minutes par scénario au début, moins ensuite grâce
-  aux décisions déjà calculées.
-- Trois sous-stations : environ 30 à 90 s par décision nouvelle, et la plupart des décisions sont nouvelles, soit de
-  l'ordre de 1 à 3 heures par scénario. Un groupe de 10 scénarios peut donc dépasser 24 heures. Il suffit alors de
-  relancer le même groupe.
+Avec 10 calculs en parallèle, compter environ un jour pour les 3000 scénarios.
