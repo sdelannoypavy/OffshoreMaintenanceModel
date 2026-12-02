@@ -3,3 +3,7 @@
 simu*
 # simulation.jl is code, not a result: keep it under version control
 !simulation.jl
+# results of the cluster runs: kept on disk, never versioned (they are produced on the cluster)
+cluster_jflp_6.7/results/
+cluster_jflp_6.7/results_6.6/
+cluster_jflp_6.7/timing_6.6/
