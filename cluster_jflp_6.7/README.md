@@ -90,3 +90,23 @@ mêmes.
 les mêmes conditions. Résultats dans `timing_6.6/<instance>.csv`, résumé à la fin de `timing_6.6/<instance>.out` :
 temps moyen par décision et erreur standard, répartition construction / pricing / LP, et nombre d'états où les deux
 méthodes donnent la même valeur du LP et la même décision. Une exécution interrompue reprend où elle s'était arrêtée.
+
+## Cluster HPC de l'école (SLURM)
+
+Le même dossier sert sur les deux clusters : `run_all.jl` sur l'ancien cluster (sans scheduler), `submit_hpc.slurm`
+sur le HPC. Par défaut, `submit_hpc.slurm` lance le test 6.6 à cinq sous-stations, en 100 tâches de 10 scénarios,
+20 à la fois, une tâche par cœur.
+
+```sh
+ssh prénom.nom@enpc.fr@master01-hpc
+cd <dossier du dépôt>/cluster_jflp_6.7
+julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'          # une fois
+srun --time=00:10:00 julia --project=. -e 'using Gurobi; Gurobi.Env(); println("licence OK")'   # test licence
+mkdir -p logs
+sbatch --array=0 submit_hpc.slurm        # d'abord une seule tâche, pour vérifier
+sbatch --array=1-99%20 submit_hpc.slurm  # puis les autres
+squeue -u $USER                          # suivi ; scancel <jobid> pour annuler
+```
+
+À cinq sous-stations, les groupes ne partagent pas leurs décisions (`SHARE_POLICY=0`, fixé dans `run_chunk.sh`) :
+chaque fichier `_policy.csv` ne contient que les décisions de son groupe, quelques centaines de Ko.

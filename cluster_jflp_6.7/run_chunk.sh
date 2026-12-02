@@ -23,6 +23,9 @@ case $TEST in
   6.7) export QUOTA_RENEWAL_YEARS=2 FLUID_H=12; R=results ;;       # quota renewed every 2 years, horizon of 2 years
   *) echo "test: 6.6, 6.6H12 or 6.7"; exit 1 ;;
 esac
+# five substations: no sharing of the decisions between chunks (a state almost never comes back, and the policy files
+# would grow to the decisions of all the chunks), unless SHARE_POLICY is already set
+[ "$INSTANCE" = 5_poles ] && export SHARE_POLICY=${SHARE_POLICY:-0}
 # personal Gurobi license (academic named-user license), if present
 [ -f "$HOME/gurobi.lic" ] && export GRB_LICENSE_FILE=$HOME/gurobi.lic
 mkdir -p $R

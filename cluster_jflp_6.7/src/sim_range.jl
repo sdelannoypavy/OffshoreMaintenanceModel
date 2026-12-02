@@ -34,7 +34,13 @@ log_solve(info) = append_csv(solves, "t0_cyc,horizon,time,t_milp,t_lp",
 cache_file = prefix * "_policy.csv"
 known = load_cache(cache_file)[1]   # all the decisions known to this process: its own and those of the other chunks
 const NO_ID = Ref(0)
+# SHARE_POLICY=0 (environment variable): the chunk keeps only its own decisions, and neither copies nor reads those of
+# the other chunks. For large instances (five substations), where a state almost never comes back, sharing saves
+# almost nothing, while every policy file would grow to the decisions of all the chunks and be read again before
+# every scenario. Default 1 (sharing).
+const SHARE_POLICY = get(ENV, "SHARE_POLICY", "1") != "0"
 function merge_other_chunks!()
+    SHARE_POLICY || return 0
     dir = dirname(cache_file); pat = Regex("^" * name * "_" * method * raw"_\d+_policy\.csv$")
     added = 0
     for f in readdir(dir)
