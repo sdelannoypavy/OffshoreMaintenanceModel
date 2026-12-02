@@ -2,7 +2,7 @@
 # Simulates scenarios <first>..<last> of JFLP on <instance> with the parameters of section <test> of
 # coupling_analysis.tex. Usage: ./run_chunk.sh <test> <instance> <first> <last>
 #   test     : 6.6 or 6.7
-#   instance : one_pole (enumeration, fluid_enum), two_poles or three_poles (column generation, fluid_cg)
+#   instance : one_pole (enumeration, fluid_enum), two_poles, three_poles or 5_poles (column generation, fluid_cg)
 # Results of 6.7 in results/, of 6.6 in results_6.6/ (separate folders: the decisions stored in the policy files
 # depend on the parameters and must never be shared between the two tests), as
 # <instance>_<method>_<first>_{periods,solves,policy}.csv, log in .out/.err.
@@ -10,8 +10,8 @@
 # test and instance share their decisions through the policy files of their folder.
 cd "$(dirname "$0")" || exit 1
 TEST=$1; INSTANCE=$2; FIRST=$3; LAST=$4
-case $INSTANCE in one_pole) METHOD=fluid_enum ;; two_poles|three_poles) METHOD=fluid_cg ;;
-  *) echo "instance: one_pole, two_poles or three_poles"; exit 1 ;; esac
+case $INSTANCE in one_pole) METHOD=fluid_enum ;; two_poles|three_poles|5_poles) METHOD=fluid_cg ;;
+  *) echo "instance: one_pole, two_poles, three_poles or 5_poles"; exit 1 ;; esac
 # common to both tests: repairs from day 1 (penalty-free days only from day 16), steps of 15 days, a maintained
 # component then moves like a component in state 1 without maintenance, fire protection cost 0.1, no ban on
 # simultaneous repairs on a substation, 7 components (6 and 8 dropped), one Gurobi thread per simulation

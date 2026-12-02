@@ -1,15 +1,16 @@
 # Runs all the chunks of scenarios 1..1000 of a test, <n> chunks at a time (one process and one Gurobi thread per
 # chunk).
-#   from a terminal :  julia run_all.jl <test> <n> [one_pole] [two_poles] [three_poles]
+#   from a terminal :  julia run_all.jl <test> <n> [one_pole] [two_poles] [three_poles] [5_poles]
+#   e.g. five substations only: julia run_all.jl 6.6 20 5_poles
 #   from Julia      :  include("run_all.jl"); run_all("6.6", <n>)
 # test = 6.6 or 6.7 (parameters in run_chunk.sh). Without instances: three_poles, two_poles and one_pole, the
 # longest first. A chunk already finished ("done" in its .out) is skipped, an interrupted chunk resumes.
 const N_SCEN = 1000
-const METHOD = Dict("one_pole" => "fluid_enum", "two_poles" => "fluid_cg", "three_poles" => "fluid_cg")
+const METHOD = Dict("one_pole" => "fluid_enum", "two_poles" => "fluid_cg", "three_poles" => "fluid_cg", "5_poles" => "fluid_cg")
 # scenarios per chunk: with the horizon of 12 periods of 6.7, a three-substation decision takes about a minute,
 # with the horizon of 6 periods of 6.6 a few seconds
-const CHUNK = Dict("6.6" => Dict("one_pole" => 50, "two_poles" => 25, "three_poles" => 20),
-                   "6.7" => Dict("one_pole" => 50, "two_poles" => 10, "three_poles" => 10))
+const CHUNK = Dict("6.6" => Dict("one_pole" => 50, "two_poles" => 25, "three_poles" => 20, "5_poles" => 10),
+                   "6.7" => Dict("one_pole" => 50, "two_poles" => 10, "three_poles" => 10, "5_poles" => 5))
 const FOLDER = Dict("6.6" => "results_6.6", "6.7" => "results")
 
 function run_all(test::String, n::Int; instances = ["three_poles", "two_poles", "one_pole"])
