@@ -1,0 +1,46 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 186 decisions (186 copied from the other chunks)
+  cache loaded: 186 policies from paper_experiment/results/coupling_test/new/one_pole_fluid_cg_76_policy.csv
+fluid_cg one_pole scenarios 76..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 76 (76..100)  cost 33.00  maintenances 38  60s
+scenario 77 (76..100)  cost 16.50  maintenances 39  0s
+scenario 78 (76..100)  cost 31.50  maintenances 41  0s
+scenario 79 (76..100)  cost 33.00  maintenances 38  0s
+scenario 80 (76..100)  cost 33.00  maintenances 38  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 81 (76..100)  cost 16.50  maintenances 39  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 82 (76..100)  cost 16.50  maintenances 39  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 83 (76..100)  cost 33.00  maintenances 38  2s
+policy cache: 2 decisions copied from the other chunks
+scenario 84 (76..100)  cost 94.75  maintenances 38  1s
+scenario 85 (76..100)  cost 49.50  maintenances 37  0s
+scenario 86 (76..100)  cost 16.50  maintenances 39  0s
+scenario 87 (76..100)  cost 16.50  maintenances 39  0s
+scenario 88 (76..100)  cost 0.00  maintenances 40  0s
+scenario 89 (76..100)  cost 48.00  maintenances 40  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 90 (76..100)  cost 0.00  maintenances 40  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 91 (76..100)  cost 66.25  maintenances 37  6s
+policy cache: 5 decisions copied from the other chunks
+scenario 92 (76..100)  cost 33.00  maintenances 38  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 93 (76..100)  cost 46.75  maintenances 38  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 94 (76..100)  cost 33.00  maintenances 38  1s
+scenario 95 (76..100)  cost 33.00  maintenances 38  3s
+policy cache: 3 decisions copied from the other chunks
+scenario 96 (76..100)  cost 33.00  maintenances 38  4s
+policy cache: 1 decisions copied from the other chunks
+scenario 97 (76..100)  cost 16.50  maintenances 39  0s
+scenario 98 (76..100)  cost 30.25  maintenances 39  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 99 (76..100)  cost 31.50  maintenances 39  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 100 (76..100)  cost 33.00  maintenances 38  9s
+done

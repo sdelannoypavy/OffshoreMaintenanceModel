@@ -1,0 +1,95 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 751..1000  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15
+scenario 751 (751..1000)  cost 47.00  maintenances 72  1012s
+policy cache: 251 decisions copied from the other chunks
+scenario 752 (751..1000)  cost 107.75  maintenances 76  733s
+policy cache: 279 decisions copied from the other chunks
+scenario 753 (751..1000)  cost 125.12  maintenances 63  581s
+policy cache: 242 decisions copied from the other chunks
+scenario 754 (751..1000)  cost 26.75  maintenances 69  668s
+policy cache: 236 decisions copied from the other chunks
+scenario 755 (751..1000)  cost 182.88  maintenances 73  286s
+policy cache: 113 decisions copied from the other chunks
+scenario 756 (751..1000)  cost 16.38  maintenances 66  523s
+policy cache: 166 decisions copied from the other chunks
+scenario 757 (751..1000)  cost 58.50  maintenances 65  840s
+policy cache: 244 decisions copied from the other chunks
+scenario 758 (751..1000)  cost 62.00  maintenances 71  472s
+policy cache: 158 decisions copied from the other chunks
+scenario 759 (751..1000)  cost 101.37  maintenances 64  784s
+policy cache: 261 decisions copied from the other chunks
+scenario 760 (751..1000)  cost 52.87  maintenances 69  3982s
+policy cache: 210 decisions copied from the other chunks
+scenario 761 (751..1000)  cost 29.75  maintenances 70  919s
+policy cache: 178 decisions copied from the other chunks
+scenario 762 (751..1000)  cost 41.12  maintenances 69  1111s
+policy cache: 198 decisions copied from the other chunks
+scenario 763 (751..1000)  cost 18.62  maintenances 70  485s
+policy cache: 107 decisions copied from the other chunks
+scenario 764 (751..1000)  cost 48.00  maintenances 72  773s
+policy cache: 209 decisions copied from the other chunks
+scenario 765 (751..1000)  cost 49.00  maintenances 70  563s
+policy cache: 127 decisions copied from the other chunks
+scenario 766 (751..1000)  cost 29.12  maintenances 72  -994s
+policy cache: 122 decisions copied from the other chunks
+scenario 767 (751..1000)  cost 126.25  maintenances 73  427s
+policy cache: 127 decisions copied from the other chunks
+scenario 768 (751..1000)  cost 78.38  maintenances 74  809s
+policy cache: 258 decisions copied from the other chunks
+scenario 769 (751..1000)  cost 37.25  maintenances 74  702s
+policy cache: 216 decisions copied from the other chunks
+scenario 770 (751..1000)  cost 61.37  maintenances 68  454s
+policy cache: 149 decisions copied from the other chunks
+scenario 771 (751..1000)  cost 60.25  maintenances 72  432s
+policy cache: 134 decisions copied from the other chunks
+scenario 772 (751..1000)  cost 56.75  maintenances 73  672s
+policy cache: 214 decisions copied from the other chunks
+scenario 773 (751..1000)  cost 54.25  maintenances 67  3540s
+policy cache: 121 decisions copied from the other chunks
+scenario 774 (751..1000)  cost 97.50  maintenances 74  639s
+policy cache: 187 decisions copied from the other chunks
+scenario 775 (751..1000)  cost 33.62  maintenances 68  214s
+policy cache: 68 decisions copied from the other chunks
+scenario 776 (751..1000)  cost 74.50  maintenances 71  541s
+policy cache: 164 decisions copied from the other chunks
+scenario 777 (751..1000)  cost 25.38  maintenances 74  562s
+policy cache: 163 decisions copied from the other chunks
+scenario 778 (751..1000)  cost 44.87  maintenances 72  246s
+policy cache: 73 decisions copied from the other chunks
+scenario 779 (751..1000)  cost 59.25  maintenances 74  405s
+policy cache: 134 decisions copied from the other chunks
+scenario 780 (751..1000)  cost 72.62  maintenances 75  584s
+policy cache: 188 decisions copied from the other chunks
+scenario 781 (751..1000)  cost 65.37  maintenances 69  385s
+policy cache: 123 decisions copied from the other chunks
+scenario 782 (751..1000)  cost 121.75  maintenances 65  321s
+policy cache: 99 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 32 scenarios already complete
+  cache loaded: 7468 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_751_policy.csv
+policy cache: 7508 decisions (40 copied from the other chunks)
+  cache loaded: 7508 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_751_policy.csv
+fluid_cg three_poles scenarios 751..1000  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15
+scenario 783 (751..1000)  cost 99.88  maintenances 75  396s
+policy cache: 147 decisions copied from the other chunks
+scenario 784 (751..1000)  cost 44.50  maintenances 67  525s
+policy cache: 197 decisions copied from the other chunks
+scenario 785 (751..1000)  cost 18.75  maintenances 63  310s
+policy cache: 157 decisions copied from the other chunks
+scenario 786 (751..1000)  cost 42.25  maintenances 68  746s
+policy cache: 195 decisions copied from the other chunks
+scenario 787 (751..1000)  cost 34.25  maintenances 82  506s
+policy cache: 128 decisions copied from the other chunks
+scenario 788 (751..1000)  cost 35.00  maintenances 70  689s
+policy cache: 163 decisions copied from the other chunks
+scenario 789 (751..1000)  cost 36.50  maintenances 65  503s
+policy cache: 128 decisions copied from the other chunks
+scenario 790 (751..1000)  cost 45.62  maintenances 73  194s
+policy cache: 90 decisions copied from the other chunks

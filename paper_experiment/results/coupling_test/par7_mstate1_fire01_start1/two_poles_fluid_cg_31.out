@@ -1,0 +1,39 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg two_poles scenarios 31..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 31 (31..40)  cost 158.82  maintenances 30  275s
+policy cache: 922 decisions copied from the other chunks
+scenario 32 (31..40)  cost 32.08  maintenances 30  130s
+policy cache: 872 decisions copied from the other chunks
+scenario 33 (31..40)  cost 84.95  maintenances 35  158s
+policy cache: 1079 decisions copied from the other chunks
+scenario 34 (31..40)  cost 206.42  maintenances 32  169s
+policy cache: 1132 decisions copied from the other chunks
+scenario 35 (31..40)  cost 100.20  maintenances 36  151s
+policy cache: 1167 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 5 scenarios already complete
+  cache loaded: 5611 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_31_policy.csv
+policy cache: 6014 decisions (403 copied from the other chunks)
+  cache loaded: 6014 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_31_policy.csv
+fluid_cg two_poles scenarios 31..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 36 (31..40)  cost 147.55  maintenances 33  219s
+policy cache: 513 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 37 (31..40)  cost 140.70  maintenances 42  184s
+policy cache: 1037 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 7 scenarios already complete

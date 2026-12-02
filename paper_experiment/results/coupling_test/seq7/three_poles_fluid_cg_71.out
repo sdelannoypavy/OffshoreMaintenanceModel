@@ -1,0 +1,37 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 71..80  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 71 (71..80)  cost 138.87  maintenances 82  1761s
+policy cache: 2040 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 72 (71..80)  cost 206.12  maintenances 79  1919s
+policy cache: 1866 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4178 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_71_policy.csv
+policy cache: 5294 decisions (1116 copied from the other chunks)
+  cache loaded: 5294 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_71_policy.csv
+fluid_cg three_poles scenarios 71..80  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 73 (71..80)  cost 155.62  maintenances 86  500s
+policy cache: 1075 decisions copied from the other chunks
+scenario 74 (71..80)  cost 135.50  maintenances 80  1213s
+policy cache: 1782 decisions copied from the other chunks
+scenario 75 (71..80)  cost 315.25  maintenances 83  2042s
+policy cache: 1923 decisions copied from the other chunks
+scenario 76 (71..80)  cost 201.75  maintenances 79  1967s
+policy cache: 2026 decisions copied from the other chunks
+scenario 77 (71..80)  cost 73.25  maintenances 82  1636s
+policy cache: 1460 decisions copied from the other chunks
+scenario 78 (71..80)  cost 207.37  maintenances 80  2103s
+policy cache: 1893 decisions copied from the other chunks
+scenario 79 (71..80)  cost 207.38  maintenances 76  2143s
+policy cache: 1887 decisions copied from the other chunks
+scenario 80 (71..80)  cost 167.12  maintenances 80  3295s
+done

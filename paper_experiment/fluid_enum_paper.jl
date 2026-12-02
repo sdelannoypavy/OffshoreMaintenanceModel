@@ -42,37 +42,49 @@ struct JointActionEnum
     time::Float64                   # computing time of the enumeration
 end
 
-"Every admissible schedule: start days on the grid of the pricing problems, technician capacity on every day."
+"""
+Every admissible schedule: start days on the grid of the pricing problems, technician capacity on every day, and,
+with SEQUENTIAL_POLE (instances.jl), at most one component of a pole under repair on every day.
+"""
 function enumerate_schedules(fd::FluidData)
     inst = fd.inst; M = fd.M; T = inst.T_period
     starts = [collect(FIRST_START_DAY:QUOTA_STEP:(T - fd.d[m] + 1 - inst.margin)) for m in 1:M]
     scheds = Vector{Vector{Int}}()
     load = zeros(T); cur = zeros(Int, M)
+    busy = zeros(Int, inst.n_poles, T)   # number of components of each pole under repair on each day
     function rec(m)
         if m > M
             push!(scheds, copy(cur)); return
         end
         rec(m + 1)   # m not maintained
+        p = fd.pole_of[m]
         for s in starts[m]
             days = s:(s + fd.d[m] - 1)
             all(load[τ] + fd.rho[m] <= inst.R + 1e-9 for τ in days) || continue
-            load[days] .+= fd.rho[m]; cur[m] = s
+            SEQUENTIAL_POLE && any(busy[p, τ] > 0 for τ in days) && continue
+            load[days] .+= fd.rho[m]; busy[p, days] .+= 1; cur[m] = s
             rec(m + 1)
-            load[days] .-= fd.rho[m]; cur[m] = 0
+            load[days] .-= fd.rho[m]; busy[p, days] .-= 1; cur[m] = 0
         end
     end
     rec(1)
     return scheds
 end
 
-"Penalty Σ_{τ ∉ Free} w_τ of the best set Free of κ days (its κ days of largest w_τ), for every κ of `κs`."
+"""
+Penalty Σ_{τ ∉ Free} w_τ of the best set Free of κ declarable days (its κ declarable days of largest
+w_τ, the days of the lead time being excluded), for every κ of `κs`.
+"""
 function best_free_costs(w::Vector{Float64}, κs)
-    cs = cumsum(sort(w; rev = true)); tot = sum(w)
+    cs = cumsum(sort(w[declarable_days(length(w))]; rev = true)); tot = sum(w)
     return [κ == 0 ? tot : tot - cs[κ] for κ in κs]
 end
 
-"The κ days of largest w_τ (ties broken by the earliest day)."
-best_free_days(w::Vector{Float64}, κ::Int) = sort(sortperm(w; rev = true, alg = Base.Sort.DEFAULT_STABLE)[1:κ])
+"The κ declarable days of largest w_τ (ties broken by the earliest day)."
+function best_free_days(w::Vector{Float64}, κ::Int)
+    days = declarable_days(length(w))
+    return sort(days[sortperm(w[days]; rev = true, alg = Base.Sort.DEFAULT_STABLE)[1:κ]])
+end
 
 "π_τ m^s_τ: penalty of the maintenance days of pole p (cost f(b) before the free days)."
 function maintenance_weights(fd::FluidData, start::Vector{Int}, p::Int)
@@ -85,15 +97,15 @@ function maintenance_weights(fd::FluidData, start::Vector{Int}, p::Int)
     return w
 end
 
-"π_τ Cl^s_τ: penalty of the capacity loss of pole p on every day (true cost before the free days)."
-function loss_weights(fd::FluidData, x0::Vector{Int}, start::Vector{Int}, p::Int)
+"π_τ Cl^s_τ: penalty of the capacity loss of pole p on every day (true cost before the free days), with the seasonal production of period `cyc` of the year (cyc = 0: no seasonality)."
+function loss_weights(fd::FluidData, x0::Vector{Int}, start::Vector{Int}, p::Int; cyc::Int = 0)
     T = fd.inst.T_period; pen = fd.inst.poles[p].daily_penalty; ms = fd.comps_of_pole[p]
     w = zeros(T)
     for τ in 1:T
         if any(start[m] > 0 && start[m] <= τ <= start[m] + fd.d[m] - 1 for m in ms)
-            w[τ] = pen[τ]
+            w[τ] = pen[τ] * seasonal_loss(1.0, cyc)
         else
-            w[τ] = pen[τ] * maximum(capacity_loss(fd, m, (start[m] > 0 && τ >= start[m] + fd.d[m]) ? 1 : x0[m]) for m in ms)
+            w[τ] = pen[τ] * seasonal_loss(maximum(capacity_loss(fd, m, (start[m] > 0 && τ >= start[m] + fd.d[m]) ? 1 : x0[m]) for m in ms), cyc)
         end
     end
     return w
@@ -137,13 +149,13 @@ end
 First-step columns b ∈ B(x0): every (set, κ vector) with κ^s ≤ k0^s, with its least true cost
 c⊗(x0, b) over its schedules. Returns (set, κ index, schedule, cost) vectors.
 """
-function first_step_enum(fd::FluidData, E::JointActionEnum, x0::Vector{Int}, k0::Vector{Int})
+function first_step_enum(fd::FluidData, E::JointActionEnum, x0::Vector{Int}, k0::Vector{Int}; cyc::Int = 0)
     K = fd.inst.n_poles
     feas = [j for (j, κ) in enumerate(E.kappas) if all(κ[p] <= k0[p] for p in 1:K)]
     best = fill(Inf, length(E.sets), length(feas)); arg = zeros(Int, length(E.sets), length(feas))
     for (i, s) in enumerate(E.scheds)
-        repl = sum(fd.cc[m] for m in 1:fd.M if s[m] > 0; init = 0.0) + (any(>(0), s) ? MOBILIZATION_COST : 0.0)
-        costs = [best_free_costs(loss_weights(fd, x0, s, p), qrange(fd.K0[p])) for p in 1:K]
+        repl = sum(rep_cost(fd, m, x0[m]) for m in 1:fd.M if s[m] > 0; init = 0.0) + (any(>(0), s) ? MOBILIZATION_COST : 0.0)
+        costs = [best_free_costs(loss_weights(fd, x0, s, p; cyc = cyc), qrange(fd.K0[p])) for p in 1:K]
         for (jj, j) in enumerate(feas)
             κ = E.kappas[j]
             c = repl + sum(costs[p][kappa_index(κ[p])] for p in 1:K)
@@ -160,9 +172,9 @@ function first_step_enum(fd::FluidData, E::JointActionEnum, x0::Vector{Int}, k0:
 end
 
 "Joint action (schedule and free days) of a first-step column: the free days are the κ^s days of largest π_τ Cl^s_τ."
-function first_step_column(fd::FluidData, E::JointActionEnum, x0::Vector{Int}, sched::Int, j::Int)
+function first_step_column(fd::FluidData, E::JointActionEnum, x0::Vector{Int}, sched::Int, j::Int; cyc::Int = 0)
     s = E.scheds[sched]; κ = E.kappas[j]
-    return Column(copy(s), [best_free_days(loss_weights(fd, x0, s, p), κ[p]) for p in 1:fd.inst.n_poles])
+    return Column(copy(s), [best_free_days(loss_weights(fd, x0, s, p; cyc = cyc), κ[p]) for p in 1:fd.inst.n_poles])
 end
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -178,11 +190,12 @@ end
 """
 Solve the LP. It is always feasible, but Gurobi's presolve occasionally declares it infeasible (observed on two_poles
 with one thread, as for the master LP of fluid_cg_paper.jl): it is then solved again without presolve, then without
-presolve and with NumericFocus = 3.
+presolve and with NumericFocus = 3, then by the barrier method with crossover and without presolve (needed on two states of one_pole
+with a horizon of 24 periods, where the simplex declares the LP infeasible even without presolve).
 """
 function optimize_with_fallback!(model::Model)
     optimize!(model)
-    for params in (["Presolve" => 0], ["Presolve" => 0, "NumericFocus" => 3])
+    for params in (["Presolve" => 0], ["Presolve" => 0, "NumericFocus" => 3], ["Presolve" => 0, "NumericFocus" => 0, "Method" => 2])
         is_solved_and_feasible(model) && return
         for (name, val) in params
             set_optimizer_attribute(model, name, val)
@@ -206,11 +219,17 @@ function solve_fluid_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int},
     t_begin = time()
     E = joint_action_enum(fd)
     t_first = time()
-    c_set, c_kappa, c_sched, c_cost = first_step_enum(fd, E, x0, k0)
+    # seasonal production (SUMMER_PRODUCTION, instances.jl): period of the year of every stage, 0 without seasonality
+    cyc_of(t) = SEASONAL ? stage_cyc(t, t0_cyc) : 0
+    c_set, c_kappa, c_sched, c_cost = first_step_enum(fd, E, x0, k0; cyc = cyc_of(1))
     t_first = time() - t_first
     M = fd.M; K = fd.inst.n_poles
     pole_of = fd.pole_of
     mode_of(set, m) = E.sets[set][m] ? 2 : 1
+    # cost f(b) of the columns at stage t: the penalty of the maintenance days is scaled by the penalty factor of a day
+    # of shutdown (the order of the days, hence the best free days, is unchanged), the mobilization cost is not
+    mob = [any(E.sets[E.col_set[b]]) ? MOBILIZATION_COST : 0.0 for b in eachindex(E.col_cost)]
+    col_cost_t(t) = SEASONAL ? mob .+ seasonal_loss(1.0, cyc_of(t)) .* (E.col_cost .- mob) : E.col_cost
 
     t_build = time()
     model = direct_model(Gurobi.Optimizer(GRB_ENV))
@@ -226,7 +245,7 @@ function solve_fluid_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int},
         for k in qrange(fd.K0[pole_of[m]]), κ in qrange(k)
             v = @variable(model, lower_bound = 0)
             q[(m, n, mode, k, κ, t)] = v
-            add_to_expression!(obj, paper_local_cost(fd, m, n, mode, κ), v)
+            add_to_expression!(obj, paper_local_cost(fd, m, n, mode, κ; cyc = cyc_of(t)), v)
         end
     end
     μ1 = @variable(model, [1:length(c_cost)], lower_bound = 0)
@@ -235,7 +254,7 @@ function solve_fluid_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int},
     @objective(model, Min, obj)
     set_objective_coefficient(model, μ1, c_cost)
     for t in 2:H
-        set_objective_coefficient(model, μ[t - 1], E.col_cost)
+        set_objective_coefficient(model, μ[t - 1], col_cost_t(t))
     end
 
     # Σ_b μ1_b = 1 (eq:fluid-first)
@@ -318,7 +337,7 @@ function solve_fluid_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int},
     t_solve = time() - t_solve
 
     b1 = argmax(value.(μ1))
-    best = first_step_column(fd, E, x0, c_sched[b1], c_kappa[b1])
+    best = first_step_column(fd, E, x0, c_sched[b1], c_kappa[b1]; cyc = cyc_of(1))
     info = (time = time() - t_begin, lp_value = objective_value(model),
             t_enum = E.time, t_first = t_first, t_build = t_build, t_solve = t_solve,
             n_columns = length(μ1) + (H - 1) * nb, n_first = length(μ1), n_per_stage = nb,
@@ -342,6 +361,7 @@ joint action of largest weight μ1*_b (Section 3.4), with statistics.
 """
 function solve_quota_subsystem_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0_cyc::Int, H::Int;
                                           verbose::Bool = false)
+    SEASONAL && error("seasonal production is not implemented for the quota subsystem LP")
     t_begin = time()
     E = joint_action_enum(fd)
     t_first = time()
@@ -361,7 +381,7 @@ function solve_quota_subsystem_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Ve
     for m in 1:M, t in 2:H, n in 1:fd.n_states[m], mode in 1:2
         v = @variable(model, lower_bound = 0)
         q[(m, n, mode, t)] = v
-        add_to_expression!(obj, (mode == 2 ? fd.cc[m] : 0.0) + T * π * capacity_loss(fd, m, n), v)
+        add_to_expression!(obj, (mode == 2 ? rep_cost(fd, m, n) : 0.0) + T * π * capacity_loss(fd, m, n), v)
     end
     # r^s_{k,κ,t}, t ≥ 2, κ ≤ k (eq:fluid-quota-subsystem-qconsistency), no cost
     r = Dict{NTuple{4,Int},VariableRef}()
@@ -485,6 +505,7 @@ end
 
 function _solve_order2_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0_cyc::Int, H::Int,
                                   pairs::Vector{Tuple{Int,Int}}, lp_method::Int, verbose::Bool)
+    SEASONAL && error("seasonal production is not implemented for the order-2 LP")
     t_begin = time()
     E = joint_action_enum(fd)
     t_first = time()
@@ -530,7 +551,7 @@ function make_policy_fluid_enum_paper(fd::FluidData; H::Int = 6,
     cache, next_cache_id = load_cache(cache_file)
 
     function policy(x::Vector{Int}, k::Vector{Int}, t_global::Int)
-        t0_cyc = (t_global - 1) % N_PERIODS_PER_YEAR + 1
+        t0_cyc = (t_global - 1) % QUOTA_CYCLE + 1   # position in the quota cycle (also gives the season)
         H_eff = min(H, T_total - t_global + 1)
         key = (Tuple(x), Tuple(k), t0_cyc, H_eff)
         if !haskey(cache, key)

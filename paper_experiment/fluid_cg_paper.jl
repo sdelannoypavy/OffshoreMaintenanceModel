@@ -44,6 +44,11 @@
 
 using JuMP, Gurobi, Printf
 
+# COLUMN_POOL_MAX (environment variable, e.g. COLUMN_POOL_MAX=200): maximal number of columns kept in every pool of
+# make_policy_fluid_cg_paper, only the columns of positive weight in the recent solutions being kept. Unset (default):
+# every column generated is kept, the pools growing over the whole simulation.
+const COLUMN_POOL_MAX = haskey(ENV, "COLUMN_POOL_MAX") ? parse(Int, ENV["COLUMN_POOL_MAX"]) : nothing
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Costs and dynamics of the paper
 # ─────────────────────────────────────────────────────────────────────────────
@@ -56,12 +61,12 @@ function constant_daily_penalty(fd::FluidData)
 end
 
 "Separable approximation c̃_m(x, a) of the paper: δ Rc_m + (T − κ) π ℓ_m(n), with x = (n, k) and a = (mode, κ)."
-paper_local_cost(fd::FluidData, m::Int, n::Int, mode::Int, κ::Int) =
-    (mode == 2 ? fd.cc[m] : 0.0) + (fd.inst.T_period - κ) * constant_daily_penalty(fd) * capacity_loss(fd, m, n)
+paper_local_cost(fd::FluidData, m::Int, n::Int, mode::Int, κ::Int; cyc::Int = 0) =
+    (mode == 2 ? rep_cost(fd, m, n) : 0.0) + (fd.inst.T_period - κ) * constant_daily_penalty(fd) * seasonal_loss(capacity_loss(fd, m, n), cyc)
 
 "Failure cost of order 2 Fc_G = −(T − κ) π min(ℓ_{m1}(n1), ℓ_{m2}(n2)) of a pair of components of a same pole."
 paper_pair_cost(fd::FluidData, m1::Int, m2::Int, n1::Int, n2::Int, κ::Int) =
-    -(fd.inst.T_period - κ) * constant_daily_penalty(fd) * min(capacity_loss(fd, m1, n1), capacity_loss(fd, m2, n2))
+    SEASONAL ? error("seasonal production is not implemented for the order-2 LP") : -(fd.inst.T_period - κ) * constant_daily_penalty(fd) * min(capacity_loss(fd, m1, n1), capacity_loss(fd, m2, n2))
 
 "Pairs of distinct components of a same pole."
 same_pole_pairs(fd::FluidData) =
@@ -73,9 +78,9 @@ given), at the realised state `x` and joint action `col`: the cost model actuall
 fluid LPs at t ≥ 2, reported as `lp_cost` by run_experiment.jl.
 """
 function paper_approx_cost(fd::FluidData, x::Vector{Int}, col::Column;
-                           pairs::Vector{Tuple{Int,Int}} = Tuple{Int,Int}[])
-    c = column_penalty(fd, col) + sum(paper_local_cost(fd, m, x[m], column_mode(col, m),
-                                                       column_kappa(col, fd.pole_of[m])) for m in 1:fd.M)
+                           pairs::Vector{Tuple{Int,Int}} = Tuple{Int,Int}[], cyc::Int = 0)
+    c = column_penalty(fd, col; cyc = cyc) + sum(paper_local_cost(fd, m, x[m], column_mode(col, m),
+                                                       column_kappa(col, fd.pole_of[m]); cyc = cyc) for m in 1:fd.M)
     for (m1, m2) in pairs
         c += paper_pair_cost(fd, m1, m2, x[m1], x[m2], column_kappa(col, fd.pole_of[m1]))
     end
@@ -100,22 +105,24 @@ paper_P(fd::FluidData, m::Int) =
 
 "Transition probability p_m(n | n', mode) of the degradation state over one period, used by the LPs."
 trans_prob(fd::FluidData, m::Int, n::Int, np::Int, mode::Int) =
-    mode == 1 ? paper_P(fd, m)[n, np] : (n == 1 ? 1.0 : 0.0)
+    mode == 1 ? paper_P(fd, m)[n, np] :
+    MAINTAINED_AS_STATE1 ? paper_P(fd, m)[n, 1] :   # maintained: transition of state 1 (instances.jl)
+    (n == 1 ? 1.0 : 0.0)
 
 "Quota dynamics φ_t(k, κ) (eq:intro-quota-dynamics) of a pole with annual quota K0, at the stage t of the fluid horizon."
 quota_next(t::Int, t0_cyc::Int, k::Int, κ::Int, K0::Int) =
-    stage_cyc(t, t0_cyc) == N_PERIODS_PER_YEAR ? K0 : k - κ
+    quota_stage(t, t0_cyc) == QUOTA_CYCLE ? K0 : k - κ
 
 "(k', κ') at stage t−1 from which the quota of a pole becomes k at stage t (flow constraints)."
 function quota_predecessors(t::Int, t0_cyc::Int, k::Int, K0::Int)
-    if stage_cyc(t - 1, t0_cyc) == N_PERIODS_PER_YEAR
+    if quota_stage(t - 1, t0_cyc) == QUOTA_CYCLE
         return k == K0 ? [(kp, κp) for kp in qrange(K0) for κp in qrange(kp)] : Tuple{Int,Int}[]
     end
     return [(k + κp, κp) for κp in 0:QUOTA_STEP:(K0 - k)]
 end
 
 "True cost c⊗(x0, b) of a first-step column."
-first_step_cost(fd::FluidData, x0::Vector{Int}, col::Column) = sum(true_period_cost(fd, x0, col))
+first_step_cost(fd::FluidData, x0::Vector{Int}, col::Column; cyc::Int = 0) = sum(true_period_cost(fd, x0, col; cyc = cyc))
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Restricted master LP
@@ -222,7 +229,7 @@ function build_master_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0_
         for k in qrange(K0), κ in qrange(k)          # κ ≤ k: local state-action constraint (eq:fluid-admissible)
             v = @variable(model, lower_bound = 0)
             q[(m, n, mode, k, κ, t)] = v
-            add_to_expression!(obj, paper_local_cost(fd, m, n, mode, κ), v)
+            add_to_expression!(obj, paper_local_cost(fd, m, n, mode, κ; cyc = SEASONAL ? stage_cyc(t, t0_cyc) : 0), v)
         end
     end
 
@@ -437,7 +444,7 @@ cut_covers(fd::FluidData, c::PaperCut, col::Column) =
 "Add the variable μ1_b of a first-step column b ∈ B(x0), with its true cost c⊗(x0, b)."
 function add_first_column!(fd::FluidData, master::PaperMaster, col::Column)
     v = @variable(master.model, lower_bound = 0)
-    set_objective_coefficient(master.model, v, first_step_cost(fd, master.x0, col))
+    set_objective_coefficient(master.model, v, first_step_cost(fd, master.x0, col; cyc = SEASONAL ? master.t0_cyc : 0))
     set_normalized_coefficient(master.first, v, 1.0)
     if master.H >= 2
         for m in 1:fd.M
@@ -470,11 +477,10 @@ end
 
 "Add the variables μ_{b,t}, t = 2..H, of a column b ∈ B, with the joint action cost f(b)."
 function add_column_paper!(fd::FluidData, master::PaperMaster, col::Column)
-    f = column_penalty(fd, col)
     vars = VariableRef[]
     for t in 2:master.H
         v = @variable(master.model, lower_bound = 0)
-        set_objective_coefficient(master.model, v, f)
+        set_objective_coefficient(master.model, v, column_penalty(fd, col; cyc = SEASONAL ? stage_cyc(t, master.t0_cyc) : 0))
         for p in 1:fd.inst.n_poles
             κ = column_kappa(col, p)
             for m in fd.comps_of_pole[p]
@@ -576,12 +582,21 @@ function build_pricing_core(fd::FluidData; kcap::Vector{Int} = fd.K0,
 
     any_m = @variable(model, [1:K, 1:nb], lower_bound = 0, upper_bound = 1)
     free = @variable(model, [1:K, 1:nb], Bin)
+    for p in 1:K, j in 1:nb
+        # the days of the lead time cannot be declared penalty-free (is_declarable_day, instances.jl)
+        day1(j) <= LEAD_MARGIN && fix(free[p, j], 0.0; force = true)
+    end
     ksel = Dict{Tuple{Int,Int},VariableRef}()
     for p in 1:K, κ in qrange(kcap[p])
         ksel[(p, κ)] = @variable(model, binary = true)
     end
     for τ in first_start:QUOTA_STEP:T
         @constraint(model, sum(fd.rho[m] * ong(m, τ) for m in 1:M) <= inst.R)   # technician capacity
+        if SEQUENTIAL_POLE   # at most one component of a pole under repair on every day (instances.jl)
+            for p in 1:K
+                @constraint(model, sum(ong(m, τ) for m in fd.comps_of_pole[p]) <= 1)
+            end
+        end
     end
     for p in 1:K
         @constraint(model, sum(ksel[(p, κ)] for κ in qrange(kcap[p])) == 1)
@@ -620,7 +635,7 @@ function build_pricing_core(fd::FluidData; kcap::Vector{Int} = fd.K0,
             add_to_expression!(obj, pen, u[p, j]); add_to_expression!(obj, pen, v[p, j])
         end
         for m in 1:M
-            add_to_expression!(obj, fd.cc[m], z[m])
+            add_to_expression!(obj, rep_cost(fd, m, x0[m]), z[m])
         end
     end
     # common mobilization cost (mobilization_cost, fluid_lp_cg.jl): mob = max_m z_m at the optimum
@@ -713,7 +728,7 @@ end
 
 "Reduced cost of the first-step column b at the duals du of the Joint fluid LP (eq:pricing-first, minus η)."
 function reduced_cost_first(fd::FluidData, master::PaperMaster, du::PaperDuals, col::Column)
-    v = first_step_cost(fd, master.x0, col) - du.η
+    v = first_step_cost(fd, master.x0, col; cyc = SEASONAL ? master.t0_cyc : 0) - du.η
     master.H >= 2 || return v
     for m in 1:fd.M
         p = fd.pole_of[m]
@@ -725,7 +740,7 @@ function reduced_cost_first(fd::FluidData, master::PaperMaster, du::PaperDuals, 
 end
 
 "Reduced cost of the column b at stage t ≥ 2 at the duals du of the Joint fluid LP (eq:pricing)."
-reduced_cost_t(fd::FluidData, du::PaperDuals, col::Column, t::Int) = column_penalty(fd, col) +
+reduced_cost_t(fd::FluidData, du::PaperDuals, col::Column, t::Int; cyc::Int = 0) = column_penalty(fd, col; cyc = cyc) +
     sum(get(du.λ, (m, column_mode(col, m), column_kappa(col, fd.pole_of[m]), t), 0.0) for m in 1:fd.M)
 
 read_duals(master::PaperMaster) = PaperDuals(dual(master.first),
@@ -960,6 +975,7 @@ function _solve_fluid_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, 
     smoothing > 0 && (!isempty(pairs) || cuts) && error("smoothing is only implemented for the Joint fluid LP")
     # pricing problems: MILP (build_pricing_core) or dynamic programming over the poles (pricing_dp.jl)
     pricing in (:milp, :dp) || error("pricing must be :milp or :dp")
+    SEASONAL && pricing != :dp && error("seasonal production is only implemented with the pricing by dynamic programming")
     price_first = pricing == :dp ? solve_pricing_first_dp : solve_pricing_first_paper
     price_t = pricing == :dp ? solve_pricing_t_dp : solve_pricing_t_paper
     # Without the aggregation of Gurobi's presolve, the master LP of order 2 is solved fast and
@@ -1033,7 +1049,7 @@ function _solve_fluid_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, 
                 for t in 2:H
                     col, _, extras = price_t(fd, master, ds, t; time_limit = time_limit_pricing, n_pool = n_pool, tol = tol)
                     for c in (isnothing(col) ? Column[] : vcat([col], extras))
-                        reduced_cost_t(fd, du, c, t) < -tol && push_col!(c) && (n_new += 1)
+                        reduced_cost_t(fd, du, c, t; cyc = SEASONAL ? stage_cyc(t, master.t0_cyc) : 0) < -tol && push_col!(c) && (n_new += 1)
                     end
                 end
                 t_pricing += time() - t0
@@ -1074,11 +1090,14 @@ function _solve_fluid_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, 
 
     weights = value.(master.μ1)
     best = master.cols1[argmax(weights)]
+    # columns of positive weight in the optimal solution (first step, and some stage t ≥ 2), for the bounded pools
+    used1 = [c for (c, w) in zip(master.cols1, weights) if w > 1e-9]
+    used = [c for (c, vars) in zip(master.cols, master.μ) if any(value(v) > 1e-9 for v in vars)]
     return best, (time = time() - t_begin, lp_value = objective_value(master.model), lower_bound = lb_best,
                   t_master = t_master, t_pricing = t_pricing, t_cuts = t_cuts,
                   iterations = iterations, converged = converged, gap_stop = gap_stop, n_cuts = n_cuts,
                   n_columns = length(master.cols1) + length(master.cols),
-                  cols1 = master.cols1, cols = master.cols)
+                  cols1 = master.cols1, cols = master.cols, used1 = used1, used = used)
 end
 
 """
@@ -1099,7 +1118,7 @@ function make_policy_fluid_cg_paper(fd::FluidData; H::Int = 6,
     pools = Dict{Tuple{Int,Int},Vector{Column}}()
 
     function policy(x::Vector{Int}, k::Vector{Int}, t_global::Int)
-        t0_cyc = (t_global - 1) % N_PERIODS_PER_YEAR + 1
+        t0_cyc = (t_global - 1) % QUOTA_CYCLE + 1   # position in the quota cycle (also gives the season)
         H_eff = min(H, T_total - t_global + 1)
         key = (Tuple(x), Tuple(k), t0_cyc, H_eff)
         if !haskey(cache, key)
@@ -1108,8 +1127,15 @@ function make_policy_fluid_cg_paper(fd::FluidData; H::Int = 6,
                                              pool1 = get(pools1, pk, Column[]), pool = get(pools, pk, Column[]),
                                              max_iter = max_iter, time_limit_pricing = time_limit_pricing,
                                              pricing = pricing, lp_method = lp_method)
-            pools1[pk] = unique(vcat(get(pools1, pk, Column[]), info.cols1))
-            pools[pk] = unique(vcat(get(pools, pk, Column[]), info.cols))
+            if isnothing(COLUMN_POOL_MAX)
+                pools1[pk] = unique(vcat(get(pools1, pk, Column[]), info.cols1))
+                pools[pk] = unique(vcat(get(pools, pk, Column[]), info.cols))
+            else
+                # bounded pools: the columns of positive weight of this solution first, then the previous ones,
+                # truncated to COLUMN_POOL_MAX, so that the restricted master problem does not grow over the run
+                pools1[pk] = Base.first(unique(vcat(info.used1, get(pools1, pk, Column[]))), COLUMN_POOL_MAX)
+                pools[pk] = Base.first(unique(vcat(info.used, get(pools, pk, Column[]))), COLUMN_POOL_MAX)
+            end
             cache[key] = (col.start, col.free_days, info.time, info.lp_value,
                           info.iterations, info.n_columns, info.converged)
             log_solve((key = key, time = info.time, lp_value = info.lp_value,
@@ -1135,9 +1161,9 @@ Admissible joint action in the state (x0, k0) that maintains the components of `
 fit: every one starts on the earliest day of the start-day grid compatible with the technician
 capacity (the most degraded first), which is optimal for the true cost of the paper since an
 earlier repair only shortens the days of capacity loss. The declared penalty-free days of each
-pole are then placed on its days of largest loss, maintenance days first (loss 1), their number
-being the largest multiple of QUOTA_STEP at most k0[p] and at most the number of days with a
-positive loss.
+pole are then placed on its days of largest loss outside the lead time, maintenance days first
+(loss 1), their number being the largest multiple of QUOTA_STEP at most k0[p] and at most the number
+of declarable days with a positive loss.
 """
 function schedule_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, maintain::AbstractVector{Bool})
     inst = fd.inst; M = fd.M; T = inst.T_period; K = inst.n_poles
@@ -1166,9 +1192,10 @@ function schedule_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, maintai
                 loss[τ] = maximum(capacity_loss(fd, m, (start[m] > 0 && τ >= start[m] + fd.d[m]) ? 1 : x0[m]) for m in ms)
             end
         end
-        n_pos = count(>(1e-12), loss)
+        days = declarable_days(T)   # the days of the lead time cannot be declared
+        n_pos = count(>(1e-12), loss[days])
         κ = QUOTA_STEP * div(min(k0[p], n_pos), QUOTA_STEP)
-        free_days[p] = sort(sortperm(loss; rev = true)[1:κ])
+        free_days[p] = sort(days[sortperm(loss[days]; rev = true)[1:κ]])
     end
     return Column(start, free_days)
 end

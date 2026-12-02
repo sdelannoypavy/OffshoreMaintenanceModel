@@ -1,0 +1,106 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg one_pole_simple scenarios 151..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 151 (151..200)  cost 431.38  maintenances 77  121s
+policy cache: 438 decisions copied from the other chunks
+scenario 152 (151..200)  cost 587.12  maintenances 78  16s
+policy cache: 259 decisions copied from the other chunks
+scenario 153 (151..200)  cost 611.88  maintenances 71  11s
+policy cache: 194 decisions copied from the other chunks
+scenario 154 (151..200)  cost 446.12  maintenances 67  10s
+policy cache: 185 decisions copied from the other chunks
+scenario 155 (151..200)  cost 483.00  maintenances 73  10s
+policy cache: 136 decisions copied from the other chunks
+scenario 156 (151..200)  cost 593.25  maintenances 64  14s
+policy cache: 224 decisions copied from the other chunks
+scenario 157 (151..200)  cost 631.12  maintenances 75  8s
+policy cache: 149 decisions copied from the other chunks
+scenario 158 (151..200)  cost 505.62  maintenances 62  7s
+policy cache: 130 decisions copied from the other chunks
+scenario 159 (151..200)  cost 434.75  maintenances 66  7s
+policy cache: 120 decisions copied from the other chunks
+scenario 160 (151..200)  cost 698.12  maintenances 67  7s
+policy cache: 115 decisions copied from the other chunks
+scenario 161 (151..200)  cost 385.62  maintenances 67  4s
+policy cache: 77 decisions copied from the other chunks
+scenario 162 (151..200)  cost 674.00  maintenances 74  7s
+policy cache: 120 decisions copied from the other chunks
+scenario 163 (151..200)  cost 532.12  maintenances 80  7s
+policy cache: 99 decisions copied from the other chunks
+scenario 164 (151..200)  cost 691.12  maintenances 65  5s
+policy cache: 77 decisions copied from the other chunks
+scenario 165 (151..200)  cost 645.50  maintenances 76  3s
+policy cache: 32 decisions copied from the other chunks
+scenario 166 (151..200)  cost 413.12  maintenances 73  6s
+policy cache: 106 decisions copied from the other chunks
+scenario 167 (151..200)  cost 415.50  maintenances 63  6s
+policy cache: 77 decisions copied from the other chunks
+scenario 168 (151..200)  cost 510.38  maintenances 64  4s
+policy cache: 78 decisions copied from the other chunks
+scenario 169 (151..200)  cost 555.50  maintenances 63  5s
+policy cache: 74 decisions copied from the other chunks
+scenario 170 (151..200)  cost 429.50  maintenances 71  5s
+policy cache: 57 decisions copied from the other chunks
+scenario 171 (151..200)  cost 459.88  maintenances 59  4s
+policy cache: 59 decisions copied from the other chunks
+scenario 172 (151..200)  cost 685.25  maintenances 64  6s
+policy cache: 131 decisions copied from the other chunks
+scenario 173 (151..200)  cost 327.25  maintenances 77  2s
+policy cache: 70 decisions copied from the other chunks
+scenario 174 (151..200)  cost 749.50  maintenances 74  5s
+policy cache: 68 decisions copied from the other chunks
+scenario 175 (151..200)  cost 408.75  maintenances 86  6s
+policy cache: 69 decisions copied from the other chunks
+scenario 176 (151..200)  cost 458.25  maintenances 75  4s
+policy cache: 62 decisions copied from the other chunks
+scenario 177 (151..200)  cost 549.00  maintenances 81  2s
+policy cache: 19 decisions copied from the other chunks
+scenario 178 (151..200)  cost 564.50  maintenances 72  6s
+policy cache: 54 decisions copied from the other chunks
+scenario 179 (151..200)  cost 398.25  maintenances 68  4s
+policy cache: 39 decisions copied from the other chunks
+scenario 180 (151..200)  cost 313.88  maintenances 62  5s
+policy cache: 65 decisions copied from the other chunks
+scenario 181 (151..200)  cost 466.38  maintenances 67  5s
+policy cache: 46 decisions copied from the other chunks
+scenario 182 (151..200)  cost 389.12  maintenances 54  4s
+policy cache: 22 decisions copied from the other chunks
+scenario 183 (151..200)  cost 490.00  maintenances 78  6s
+policy cache: 53 decisions copied from the other chunks
+scenario 184 (151..200)  cost 434.12  maintenances 63  7s
+policy cache: 81 decisions copied from the other chunks
+scenario 185 (151..200)  cost 488.12  maintenances 72  3s
+policy cache: 35 decisions copied from the other chunks
+scenario 186 (151..200)  cost 386.62  maintenances 60  2s
+policy cache: 55 decisions copied from the other chunks
+scenario 187 (151..200)  cost 371.25  maintenances 61  2s
+policy cache: 35 decisions copied from the other chunks
+scenario 188 (151..200)  cost 757.75  maintenances 82  2s
+policy cache: 36 decisions copied from the other chunks
+scenario 189 (151..200)  cost 409.12  maintenances 71  1s
+policy cache: 48 decisions copied from the other chunks
+scenario 190 (151..200)  cost 507.75  maintenances 69  1s
+policy cache: 45 decisions copied from the other chunks
+scenario 191 (151..200)  cost 626.75  maintenances 67  3s
+policy cache: 44 decisions copied from the other chunks
+scenario 192 (151..200)  cost 645.50  maintenances 67  4s
+policy cache: 46 decisions copied from the other chunks
+scenario 193 (151..200)  cost 559.50  maintenances 64  5s
+policy cache: 96 decisions copied from the other chunks
+scenario 194 (151..200)  cost 442.88  maintenances 60  3s
+policy cache: 32 decisions copied from the other chunks
+scenario 195 (151..200)  cost 392.50  maintenances 64  3s
+policy cache: 41 decisions copied from the other chunks
+scenario 196 (151..200)  cost 569.50  maintenances 83  3s
+policy cache: 41 decisions copied from the other chunks
+scenario 197 (151..200)  cost 462.62  maintenances 67  2s
+policy cache: 39 decisions copied from the other chunks
+scenario 198 (151..200)  cost 392.12  maintenances 71  3s
+policy cache: 39 decisions copied from the other chunks
+scenario 199 (151..200)  cost 363.75  maintenances 50  2s
+policy cache: 41 decisions copied from the other chunks
+scenario 200 (151..200)  cost 455.12  maintenances 71  1s
+done

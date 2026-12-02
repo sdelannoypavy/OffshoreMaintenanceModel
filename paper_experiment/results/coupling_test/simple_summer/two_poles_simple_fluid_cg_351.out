@@ -1,0 +1,35 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 4523 decisions (4523 copied from the other chunks)
+  cache loaded: 4523 policies from paper_experiment/results/coupling_test/simple_summer/two_poles_simple_fluid_cg_351_policy.csv
+fluid_cg two_poles_simple scenarios 351..375  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+policy cache: 82 decisions copied from the other chunks
+scenario 351 (351..375)  cost 1270.38  maintenances 133  267s
+policy cache: 3135 decisions copied from the other chunks
+scenario 352 (351..375)  cost 974.50  maintenances 143  155s
+policy cache: 1921 decisions copied from the other chunks
+scenario 353 (351..375)  cost 1028.12  maintenances 141  162s
+policy cache: 1584 decisions copied from the other chunks
+scenario 354 (351..375)  cost 867.12  maintenances 130  139s
+policy cache: 1612 decisions copied from the other chunks
+scenario 355 (351..375)  cost 1162.12  maintenances 137  227s
+policy cache: 1731 decisions copied from the other chunks
+scenario 356 (351..375)  cost 1430.38  maintenances 156  204s
+policy cache: 1591 decisions copied from the other chunks
+scenario 357 (351..375)  cost 981.75  maintenances 131  229s
+policy cache: 1663 decisions copied from the other chunks
+scenario 358 (351..375)  cost 1023.25  maintenances 140  208s
+policy cache: 1630 decisions copied from the other chunks
+scenario 359 (351..375)  cost 1063.62  maintenances 126  176s
+policy cache: 1451 decisions copied from the other chunks
+scenario 360 (351..375)  cost 1202.38  maintenances 134  226s
+policy cache: 1619 decisions copied from the other chunks
+scenario 361 (351..375)  cost 1119.62  maintenances 143  210s
+policy cache: 1566 decisions copied from the other chunks
+scenario 362 (351..375)  cost 1057.25  maintenances 136  232s
+policy cache: 1555 decisions copied from the other chunks
+scenario 363 (351..375)  cost 912.12  maintenances 132  286s
+policy cache: 1703 decisions copied from the other chunks
+scenario 364 (351..375)  cost 1390.25  maintenances 146  376s

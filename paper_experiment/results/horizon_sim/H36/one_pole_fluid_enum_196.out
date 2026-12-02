@@ -1,0 +1,41 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum one_pole scenarios 196..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 0 scenarios already complete
+  cache loaded: 7 policies from paper_experiment/results/horizon_sim/H36/one_pole_fluid_enum_196_policy.csv
+policy cache: 52 decisions (45 copied from the other chunks)
+  cache loaded: 52 policies from paper_experiment/results/horizon_sim/H36/one_pole_fluid_enum_196_policy.csv
+fluid_enum one_pole scenarios 196..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 196 (196..200)  cost 102.83  maintenances 18  2413s
+policy cache: 826 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 197 (196..200)  cost 111.40  maintenances 18  642s
+policy cache: 493 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 198 (196..200)  cost 97.25  maintenances 14  319s
+policy cache: 228 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 199 (196..200)  cost 14.65  maintenances 15  523s
+policy cache: 397 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 200 (196..200)  cost 39.70  maintenances 11  646s
+done

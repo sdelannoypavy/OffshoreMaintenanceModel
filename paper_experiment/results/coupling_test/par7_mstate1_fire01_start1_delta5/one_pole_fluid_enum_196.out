@@ -1,0 +1,17 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum one_pole scenarios 196..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=5  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 196 (196..200)  cost 26.82  maintenances 20  539s
+policy cache: 564 decisions copied from the other chunks
+scenario 197 (196..200)  cost 64.77  maintenances 17  76s
+policy cache: 113 decisions copied from the other chunks
+scenario 198 (196..200)  cost 47.87  maintenances 15  63s
+policy cache: 92 decisions copied from the other chunks
+scenario 199 (196..200)  cost 11.78  maintenances 16  21s
+policy cache: 53 decisions copied from the other chunks
+scenario 200 (196..200)  cost 11.33  maintenances 12  7s
+done

@@ -1,0 +1,32 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg two_poles scenarios 105..117  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 105 (105..117)  cost 32.37  maintenances 46  874s
+policy cache: 1210 decisions copied from the other chunks
+scenario 106 (105..117)  cost 117.00  maintenances 55  646s
+policy cache: 1080 decisions copied from the other chunks
+scenario 107 (105..117)  cost 166.25  maintenances 51  633s
+policy cache: 1141 decisions copied from the other chunks
+scenario 108 (105..117)  cost 97.75  maintenances 46  415s
+policy cache: 793 decisions copied from the other chunks
+scenario 109 (105..117)  cost 177.12  maintenances 49  569s
+policy cache: 960 decisions copied from the other chunks
+scenario 110 (105..117)  cost 107.62  maintenances 47  489s
+policy cache: 844 decisions copied from the other chunks
+scenario 111 (105..117)  cost 44.00  maintenances 53  266s
+policy cache: 500 decisions copied from the other chunks
+scenario 112 (105..117)  cost 88.87  maintenances 51  398s
+policy cache: 770 decisions copied from the other chunks
+scenario 113 (105..117)  cost 167.12  maintenances 53  342s
+policy cache: 641 decisions copied from the other chunks
+scenario 114 (105..117)  cost 69.38  maintenances 52  425s
+policy cache: 817 decisions copied from the other chunks
+scenario 115 (105..117)  cost 21.62  maintenances 53  428s
+policy cache: 816 decisions copied from the other chunks
+scenario 116 (105..117)  cost 99.37  maintenances 49  344s
+policy cache: 671 decisions copied from the other chunks
+scenario 117 (105..117)  cost 45.37  maintenances 48  131s
+done

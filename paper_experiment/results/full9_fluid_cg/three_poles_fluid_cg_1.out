@@ -1,0 +1,137 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 1..250  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15
+scenario 1 (1..250)  cost 42.50  maintenances 73  1053s
+policy cache: 273 decisions copied from the other chunks
+scenario 2 (1..250)  cost 42.62  maintenances 67  554s
+policy cache: 220 decisions copied from the other chunks
+scenario 3 (1..250)  cost 39.88  maintenances 76  492s
+policy cache: 184 decisions copied from the other chunks
+scenario 4 (1..250)  cost 41.00  maintenances 68  354s
+policy cache: 153 decisions copied from the other chunks
+scenario 5 (1..250)  cost 33.25  maintenances 70  489s
+policy cache: 154 decisions copied from the other chunks
+scenario 6 (1..250)  cost 68.50  maintenances 71  445s
+policy cache: 180 decisions copied from the other chunks
+scenario 7 (1..250)  cost 43.12  maintenances 69  520s
+policy cache: 145 decisions copied from the other chunks
+scenario 8 (1..250)  cost 53.62  maintenances 69  593s
+policy cache: 165 decisions copied from the other chunks
+scenario 9 (1..250)  cost 39.87  maintenances 66  463s
+policy cache: 170 decisions copied from the other chunks
+scenario 10 (1..250)  cost 49.75  maintenances 73  409s
+policy cache: 141 decisions copied from the other chunks
+scenario 11 (1..250)  cost 41.87  maintenances 71  842s
+policy cache: 281 decisions copied from the other chunks
+scenario 12 (1..250)  cost 56.88  maintenances 69  3847s
+policy cache: 140 decisions copied from the other chunks
+scenario 13 (1..250)  cost 59.12  maintenances 68  478s
+policy cache: 87 decisions copied from the other chunks
+scenario 14 (1..250)  cost 20.50  maintenances 70  1500s
+policy cache: 281 decisions copied from the other chunks
+scenario 15 (1..250)  cost 72.25  maintenances 64  631s
+policy cache: 166 decisions copied from the other chunks
+scenario 16 (1..250)  cost 55.00  maintenances 71  882s
+policy cache: 219 decisions copied from the other chunks
+scenario 17 (1..250)  cost 51.62  maintenances 75  -734s
+policy cache: 208 decisions copied from the other chunks
+scenario 18 (1..250)  cost 57.75  maintenances 70  788s
+policy cache: 247 decisions copied from the other chunks
+scenario 19 (1..250)  cost 45.00  maintenances 80  865s
+policy cache: 277 decisions copied from the other chunks
+scenario 20 (1..250)  cost 81.00  maintenances 67  511s
+policy cache: 157 decisions copied from the other chunks
+scenario 21 (1..250)  cost 34.75  maintenances 71  344s
+policy cache: 123 decisions copied from the other chunks
+scenario 22 (1..250)  cost 40.12  maintenances 70  295s
+policy cache: 91 decisions copied from the other chunks
+scenario 23 (1..250)  cost 135.62  maintenances 75  456s
+policy cache: 140 decisions copied from the other chunks
+scenario 24 (1..250)  cost 100.63  maintenances 73  3825s
+policy cache: 216 decisions copied from the other chunks
+scenario 25 (1..250)  cost 37.25  maintenances 66  658s
+policy cache: 201 decisions copied from the other chunks
+scenario 26 (1..250)  cost 105.75  maintenances 71  420s
+policy cache: 132 decisions copied from the other chunks
+scenario 27 (1..250)  cost 20.50  maintenances 73  477s
+policy cache: 141 decisions copied from the other chunks
+scenario 28 (1..250)  cost 52.62  maintenances 78  263s
+policy cache: 74 decisions copied from the other chunks
+scenario 29 (1..250)  cost 14.25  maintenances 62  122s
+policy cache: 37 decisions copied from the other chunks
+scenario 30 (1..250)  cost 75.87  maintenances 71  700s
+policy cache: 235 decisions copied from the other chunks
+scenario 31 (1..250)  cost 87.12  maintenances 74  496s
+policy cache: 158 decisions copied from the other chunks
+scenario 32 (1..250)  cost 36.12  maintenances 68  106s
+policy cache: 33 decisions copied from the other chunks
+scenario 33 (1..250)  cost 48.88  maintenances 71  231s
+policy cache: 77 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 33 scenarios already complete
+  cache loaded: 7363 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_1_policy.csv
+policy cache: 7508 decisions (145 copied from the other chunks)
+  cache loaded: 7508 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_1_policy.csv
+fluid_cg three_poles scenarios 1..250  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15
+scenario 34 (1..250)  cost 10.38  maintenances 73  76s
+policy cache: 9 decisions copied from the other chunks
+scenario 35 (1..250)  cost 22.00  maintenances 70  377s
+policy cache: 173 decisions copied from the other chunks
+ERROR: LoadError: SystemError: opening file "paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_1_solving.txt": Permission denied
+Stacktrace:
+  [1] systemerror(p::String, errno::Int32; extrainfo::Nothing)
+    @ Base .\error.jl:186
+  [2] open(fname::String; lock::Bool, read::Nothing, write::Nothing, create::Nothing, truncate::Bool, append::Nothing)
+    @ Base .\iostream.jl:317
+  [3] open
+    @ .\iostream.jl:296 [inlined]
+  [4] open(fname::String, mode::String; lock::Bool)
+    @ Base .\iostream.jl:380
+  [5] open(fname::String, mode::String)
+    @ Base .\iostream.jl:379
+  [6] open(::Base.var"#write##0#write##1"{String, Tuple{}}, ::String, ::Vararg{String}; kwargs::@Kwargs{})
+    @ Base .\io.jl:410
+  [7] open
+    @ .\io.jl:409 [inlined]
+  [8] write(::String, ::String)
+    @ Base .\io.jl:491
+  [9] pol(x::Vector{Int64}, k::Vector{Int64}, t_global::Int64)
+    @ Main C:\Users\sodel\MultiHorizonMaintenanceModel\paper_experiment\sim_range.jl:73
+ [10] simulate_scenario(fd::FluidData, policy::typeof(pol), scen::Int64; method::String, instance::String, periods_file::String, lp_cost::Nothing, seed_base::Int64)
+    @ Main C:\Users\sodel\MultiHorizonMaintenanceModel\paper_experiment\simulation.jl:130
+ [11] top-level scope
+    @ C:\Users\sodel\MultiHorizonMaintenanceModel\paper_experiment\sim_range.jl:87
+ [12] include(mod::Module, _path::String)
+    @ Base .\Base.jl:306
+ [13] exec_options(opts::Base.JLOptions)
+    @ Base .\client.jl:317
+ [14] _start()
+    @ Base .\client.jl:550
+in expression starting at C:\Users\sodel\MultiHorizonMaintenanceModel\paper_experiment\sim_range.jl:80
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 35 scenarios already complete
+  cache loaded: 7775 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_1_policy.csv
+policy cache: 7908 decisions (133 copied from the other chunks)
+  cache loaded: 7908 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_1_policy.csv
+fluid_cg three_poles scenarios 1..250  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15
+scenario 36 (1..250)  cost 73.62  maintenances 79  281s
+policy cache: 100 decisions copied from the other chunks
+scenario 37 (1..250)  cost 25.75  maintenances 70  200s
+policy cache: 94 decisions copied from the other chunks
+scenario 38 (1..250)  cost 49.12  maintenances 73  670s
+policy cache: 166 decisions copied from the other chunks
+scenario 39 (1..250)  cost 5.00  maintenances 72  710s
+policy cache: 187 decisions copied from the other chunks
+scenario 40 (1..250)  cost 33.00  maintenances 70  560s
+policy cache: 128 decisions copied from the other chunks
+scenario 41 (1..250)  cost 66.75  maintenances 78  523s
+policy cache: 142 decisions copied from the other chunks

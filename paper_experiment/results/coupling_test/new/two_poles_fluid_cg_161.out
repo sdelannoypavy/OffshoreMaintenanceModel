@@ -1,0 +1,48 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 471 decisions (471 copied from the other chunks)
+  cache loaded: 471 policies from paper_experiment/results/coupling_test/new/two_poles_fluid_cg_161_policy.csv
+fluid_cg two_poles scenarios 161..180  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 7 decisions copied from the other chunks
+scenario 161 (161..180)  cost 16.50  maintenances 79  66s
+policy cache: 124 decisions copied from the other chunks
+scenario 162 (161..180)  cost 94.75  maintenances 76  16s
+policy cache: 42 decisions copied from the other chunks
+scenario 163 (161..180)  cost 66.00  maintenances 76  3s
+policy cache: 12 decisions copied from the other chunks
+scenario 164 (161..180)  cost 49.50  maintenances 77  10s
+policy cache: 28 decisions copied from the other chunks
+scenario 165 (161..180)  cost 82.50  maintenances 78  17s
+policy cache: 69 decisions copied from the other chunks
+scenario 166 (161..180)  cost 64.50  maintenances 79  17s
+policy cache: 64 decisions copied from the other chunks
+scenario 167 (161..180)  cost 33.00  maintenances 78  0s
+policy cache: 3 decisions copied from the other chunks
+scenario 168 (161..180)  cost 33.00  maintenances 78  3s
+policy cache: 17 decisions copied from the other chunks
+scenario 169 (161..180)  cost 79.75  maintenances 76  4s
+policy cache: 30 decisions copied from the other chunks
+scenario 170 (161..180)  cost 16.50  maintenances 79  0s
+policy cache: 5 decisions copied from the other chunks
+scenario 171 (161..180)  cost 66.00  maintenances 76  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 172 (161..180)  cost 77.00  maintenances 77  2s
+policy cache: 20 decisions copied from the other chunks
+scenario 173 (161..180)  cost 49.50  maintenances 77  1s
+policy cache: 7 decisions copied from the other chunks
+scenario 174 (161..180)  cost 46.75  maintenances 78  2s
+policy cache: 18 decisions copied from the other chunks
+scenario 175 (161..180)  cost 49.50  maintenances 77  1s
+policy cache: 9 decisions copied from the other chunks
+scenario 176 (161..180)  cost 0.00  maintenances 80  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 177 (161..180)  cost 66.00  maintenances 76  2s
+policy cache: 20 decisions copied from the other chunks
+scenario 178 (161..180)  cost 84.00  maintenances 76  5s
+policy cache: 38 decisions copied from the other chunks
+scenario 179 (161..180)  cost 16.50  maintenances 79  1s
+policy cache: 10 decisions copied from the other chunks
+scenario 180 (161..180)  cost 0.00  maintenances 80  0s
+done

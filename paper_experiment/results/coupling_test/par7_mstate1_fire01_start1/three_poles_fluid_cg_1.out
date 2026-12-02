@@ -1,0 +1,17 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 1..1  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 0 scenarios already complete
+  cache loaded: 46 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_1_policy.csv
+policy cache: 46 decisions (0 copied from the other chunks)
+  cache loaded: 46 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_1_policy.csv
+fluid_cg three_poles scenarios 1..1  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..1)  cost 189.70  maintenances 58  692s
+done

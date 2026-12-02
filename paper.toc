@@ -18,7 +18,7 @@
 \contentsline {section}{\numberline {3}Fluid approximations}{10}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Exact LP}{10}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Bayesian network framework}{11}{subsection.3.2}%
-\contentsline {paragraph}{DAG of the trajectory.}{11}{section*.15}%
+\contentsline {paragraph}{Directed acyclic graph of the trajectory.}{11}{section*.15}%
 \contentsline {paragraph}{Cliques and marginals.}{11}{section*.16}%
 \contentsline {paragraph}{Marginal polytope.}{11}{section*.17}%
 \contentsline {paragraph}{Local polytope.}{11}{section*.18}%
@@ -27,11 +27,11 @@
 \contentsline {subsection}{\numberline {3.4}Intractability and approximation strategy}{13}{subsection.3.4}%
 \contentsline {paragraph}{Why the exact LP is intractable.}{13}{section*.21}%
 \contentsline {paragraph}{Approximation strategy.}{13}{section*.22}%
-\contentsline {paragraph}{Clique graph.}{13}{section*.24}%
 \contentsline {subsection}{\numberline {3.5}Joint fluid LP}{14}{subsection.3.5}%
-\contentsline {paragraph}{Cliques and marginals.}{14}{section*.26}%
-\contentsline {paragraph}{Cost approximation.}{14}{section*.28}%
-\contentsline {paragraph}{Joint fluid LP.}{16}{section*.29}%
+\contentsline {paragraph}{Cliques and marginals.}{14}{section*.24}%
+\contentsline {paragraph}{Cost approximation.}{14}{section*.26}%
+\contentsline {paragraph}{Joint fluid LP.}{15}{section*.27}%
+\contentsline {paragraph}{Clique graph.}{16}{section*.28}%
 \contentsline {paragraph}{Column generation.}{16}{section*.30}%
 \contentsline {subsection}{\numberline {3.6}Compact fluid LP}{17}{subsection.3.6}%
 \contentsline {subsection}{\numberline {3.7}Fluid LPs with a quota subsystem}{18}{subsection.3.7}%

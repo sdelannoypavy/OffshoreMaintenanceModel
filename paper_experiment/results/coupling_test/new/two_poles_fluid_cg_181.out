@@ -1,0 +1,48 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 467 decisions (467 copied from the other chunks)
+  cache loaded: 467 policies from paper_experiment/results/coupling_test/new/two_poles_fluid_cg_181_policy.csv
+fluid_cg two_poles scenarios 181..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 13 decisions copied from the other chunks
+scenario 181 (181..200)  cost 79.75  maintenances 76  65s
+policy cache: 123 decisions copied from the other chunks
+scenario 182 (181..200)  cost 64.50  maintenances 77  12s
+policy cache: 30 decisions copied from the other chunks
+scenario 183 (181..200)  cost 16.50  maintenances 79  1s
+policy cache: 4 decisions copied from the other chunks
+scenario 184 (181..200)  cost 33.00  maintenances 78  6s
+policy cache: 24 decisions copied from the other chunks
+scenario 185 (181..200)  cost 48.00  maintenances 78  4s
+policy cache: 13 decisions copied from the other chunks
+scenario 186 (181..200)  cost 87.00  maintenances 78  10s
+policy cache: 33 decisions copied from the other chunks
+scenario 187 (181..200)  cost 0.00  maintenances 80  0s
+policy cache: 5 decisions copied from the other chunks
+scenario 188 (181..200)  cost 81.00  maintenances 76  7s
+policy cache: 32 decisions copied from the other chunks
+scenario 189 (181..200)  cost 46.75  maintenances 78  1s
+policy cache: 14 decisions copied from the other chunks
+scenario 190 (181..200)  cost 82.50  maintenances 75  17s
+policy cache: 60 decisions copied from the other chunks
+scenario 191 (181..200)  cost 33.00  maintenances 78  2s
+policy cache: 10 decisions copied from the other chunks
+scenario 192 (181..200)  cost 48.25  maintenances 78  2s
+policy cache: 15 decisions copied from the other chunks
+scenario 193 (181..200)  cost 66.00  maintenances 76  3s
+policy cache: 25 decisions copied from the other chunks
+scenario 194 (181..200)  cost 64.50  maintenances 79  4s
+policy cache: 28 decisions copied from the other chunks
+scenario 195 (181..200)  cost 15.00  maintenances 80  4s
+policy cache: 28 decisions copied from the other chunks
+scenario 196 (181..200)  cost 49.50  maintenances 77  2s
+policy cache: 13 decisions copied from the other chunks
+scenario 197 (181..200)  cost 64.50  maintenances 79  2s
+policy cache: 19 decisions copied from the other chunks
+scenario 198 (181..200)  cost 81.00  maintenances 78  3s
+policy cache: 20 decisions copied from the other chunks
+scenario 199 (181..200)  cost 16.50  maintenances 79  1s
+policy cache: 11 decisions copied from the other chunks
+scenario 200 (181..200)  cost 16.50  maintenances 79  0s
+done

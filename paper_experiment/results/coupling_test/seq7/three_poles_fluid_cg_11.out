@@ -1,0 +1,35 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 11..20  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 11 (11..20)  cost 166.87  maintenances 82  1840s
+policy cache: 2098 decisions copied from the other chunks
+scenario 12 (11..20)  cost 266.75  maintenances 73  1942s
+policy cache: 1987 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4362 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_11_policy.csv
+policy cache: 5294 decisions (932 copied from the other chunks)
+  cache loaded: 5294 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_11_policy.csv
+fluid_cg three_poles scenarios 11..20  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 13 (11..20)  cost 123.62  maintenances 78  478s
+policy cache: 1039 decisions copied from the other chunks
+scenario 14 (11..20)  cost 200.38  maintenances 80  1360s
+policy cache: 2002 decisions copied from the other chunks
+scenario 15 (11..20)  cost 126.62  maintenances 81  2272s
+policy cache: 2228 decisions copied from the other chunks
+scenario 16 (11..20)  cost 165.00  maintenances 86  2396s
+policy cache: 2199 decisions copied from the other chunks
+scenario 17 (11..20)  cost 271.50  maintenances 87  2510s
+policy cache: 2129 decisions copied from the other chunks
+scenario 18 (11..20)  cost 375.00  maintenances 83  2074s
+policy cache: 2028 decisions copied from the other chunks
+scenario 19 (11..20)  cost 217.00  maintenances 91  3294s
+policy cache: 2017 decisions copied from the other chunks
+scenario 20 (11..20)  cost 417.75  maintenances 77  1854s
+done

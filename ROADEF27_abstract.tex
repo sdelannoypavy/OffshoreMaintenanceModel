@@ -1,0 +1,118 @@
+% ROADEF 2027 abstract -- to be pasted into exemple_ROADEF_en.tex
+% (the preamble below follows the usual ROADEF template; keep the one of exemple_ROADEF_en.tex if it differs)
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{roadef}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+
+\title{Optimization or reinforcement learning for a combinatorial MDP:\\ the maintenance of offshore substations}
+
+\author{Sol\`ene Delannoy-Pavy\inst{1,2}, [Co-authors]\inst{1}}
+
+\address{
+\inst{1} CERMICS, \'Ecole des Ponts, Marne-la-Vall\'ee, France \\
+\inst{2} RTE, France \\
+\email{solene.delannoy-pavy@enpc.fr}
+}
+
+\maketitle
+\thispagestyle{empty}
+
+\keywords{Markov decision processes, combinatorial action spaces, fluid approximation, column generation, structured reinforcement learning, maintenance}
+
+\section{Context}
+
+France plans to raise its offshore wind capacity from 1.5\,GW today to 45\,GW by 2050. The offshore substations,
+which export the power of the wind farms to the onshore grid, are owned and maintained by RTE, the French Transmission
+System Operator. When a component of a substation degrades or is under repair, RTE pays the producer a penalty
+proportional to the curtailed energy, except on a limited annual quota of penalty-free days, which must be declared at
+the beginning of each two-month period. Last year, we presented a first model of this problem, restricted to a single
+substation and open-loop strategies. We now consider a whole maintenance region: several substations, each made of
+several components that degrade independently, maintained by a shared team of technicians. Every two months, RTE
+decides which components to repair, on which days, and which days to declare penalty-free, so as to minimize the
+expected cost over the 20-year lifetime of the substations. The value of this problem is used to compare candidate
+substation designs, so a good policy must be computed quickly.
+
+\section{A combinatorial MDP}
+
+This problem is a Markov decision process (MDP) whose state is the degradation state of every component together with
+the remaining quota of every substation. It is hard to solve for three reasons. First, the state space grows
+exponentially with the number of components: a region of three substations has more than $10^{14}$ states. Second, the
+cost is not separable: a substation is shut down on every day when one of its components is under repair, so that
+repairs must be grouped and covered by penalty-free days. Third, the action is the full two-month schedule of the
+region, chosen in a set of feasible schedules defined by the constraints of a mixed-integer linear program (MILP)
+(technician capacity, quota, earliest start day). The action space is therefore exponentially large and cannot be
+enumerated. Following~\cite{Hoppe2025SRL}, we call such a problem a \emph{combinatorial MDP}. In such an MDP, the action
+set of each state is the feasible set of a combinatorial optimization problem. Standard dynamic programming and
+standard reinforcement learning (RL) do not apply directly, and the problem does not fit the classical structured
+frameworks of weakly coupled MDPs~\cite{AdelmanMersereau2008} and decomposable MDPs~\cite{bertsimas2016}. In this talk,
+we compare two approaches to this class of problems on the RTE case study: one from optimization and one from
+reinforcement learning.
+
+\section{Optimization: fluid approximation with combinatorial actions}
+
+We extend the fluid LPs of weakly coupled and decomposable MDPs to combinatorial actions. Following the theory of
+probabilistic graphical models, the random variables of a trajectory are grouped into small subsets, each containing
+the state and action of one component at two consecutive time steps, or the joint action. The intractable polytope
+of their joint marginals is replaced by the local polytope of locally consistent marginals, and the cost by a
+separable upper bound. The resulting \emph{Joint fluid LP} has one variable per joint action. It is solved by column
+generation, and its pricing problem is a MILP of the same structure as the single-period scheduling problem. We also
+propose a \emph{Compact} relaxation that avoids column generation, and two ways to tighten the Joint fluid LP:
+higher-order formulations, and a much lighter alternative with a few \emph{lift-and-project} cuts. The LP is then
+turned into a policy by reoptimization, in the spirit of model predictive control: at each period, it is solved from
+the current state over a one-year horizon, and its first-period action is applied.
+
+On instances with up to three substations of nine components, simulated over 20 years, the Joint fluid LP policy
+reduces the expected cost by about $18\%$ with respect to the two-step approach of the
+literature~\cite{Kingsman2020}, which optimizes each component separately. The improvement comes from grouping the
+repairs: about $97\%$ of them share a day with another repair, against $24\%$ for the baseline. Column generation is needed to scale to three substations, where a decision takes
+less than a second on a simplified model and about $12$\,s on the full model.
+
+\section{Reinforcement learning: structured RL}
+
+The second approach is the Structured Reinforcement Learning (SRL) method of~\cite{Hoppe2025SRL}. Its policy is a
+neural network followed by a \emph{combinatorial optimization layer}. Here, the network maps the current state to the
+scores of the repairs, and the layer returns a feasible schedule by solving the MILP of the single-period scheduling
+problem, with these scores in the objective. The actions are thus always feasible, and the policy can use the
+structure of the action space. The network is trained in an actor-critic scheme. Target actions are obtained by
+perturbing the scores and selecting the best schedule according to the critic, and the actor is updated with a
+Fenchel-Young loss, which makes the combinatorial layer differentiable. The same MILP is used by both approaches: it is
+the pricing problem of column generation in the fluid approach, and the optimization layer of the policy in SRL.
+
+\section{Comparison}
+
+Both approaches will be evaluated on the same instances (one to three substations, with and without the quota of
+penalty-free days) and the same $1000$ simulated scenarios of $20$ years. We will report the mean cost, the
+$\mathrm{CVaR}_{0.95}$, the ratio to the cost of the best anticipative policy, which knows all degradations in advance,
+and both the online time of a decision and the offline training time of SRL. The fluid approach requires no training and provides a
+bound, but relies on a separable approximation of the cost and on a relaxation that ignores the correlations between
+components. SRL learns directly from simulations of the true cost, at the price of a training phase. The talk will
+present the numerical comparison of the two approaches and discuss which one fits the needs of RTE best.
+
+\begin{thebibliography}{9}
+\bibitem{AdelmanMersereau2008}
+D.~Adelman and A.~J.~Mersereau.
+\newblock Relaxations of weakly coupled stochastic dynamic programs.
+\newblock \textit{Operations Research}, 56(3):712--727, 2008.
+
+\bibitem{bertsimas2016}
+D.~Bertsimas and V.~V.~Mi\v{s}i\'c.
+\newblock Decomposable {M}arkov decision processes: a fluid optimization approach.
+\newblock \textit{Operations Research}, 64(6):1537--1555, 2016.
+
+\bibitem{Hoppe2025SRL}
+H.~Hoppe, L.~Baty, L.~Bouvier, A.~Parmentier, and M.~Schiffer.
+\newblock Structured reinforcement learning for combinatorial decision-making.
+\newblock In \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2025.
+
+\bibitem{Kingsman2020}
+T.~K.~Kingsman.
+\newblock \textit{Optimisation of Scheduling and Routing for Offshore Wind Farm Maintenance}.
+\newblock PhD thesis, Lancaster University, 2020.
+\end{thebibliography}
+
+\end{document}

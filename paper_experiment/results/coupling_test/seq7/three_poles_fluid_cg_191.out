@@ -1,0 +1,36 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 191..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 191 (191..200)  cost 120.50  maintenances 78  1688s
+policy cache: 1994 decisions copied from the other chunks
+scenario 192 (191..200)  cost 165.12  maintenances 84  2088s
+policy cache: 2084 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4346 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_191_policy.csv
+policy cache: 5294 decisions (948 copied from the other chunks)
+  cache loaded: 5294 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_191_policy.csv
+fluid_cg three_poles scenarios 191..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 193 (191..200)  cost 143.00  maintenances 81  538s
+policy cache: 1154 decisions copied from the other chunks
+scenario 194 (191..200)  cost 147.75  maintenances 91  1443s
+policy cache: 2103 decisions copied from the other chunks
+scenario 195 (191..200)  cost 232.00  maintenances 79  2150s
+policy cache: 2040 decisions copied from the other chunks
+scenario 196 (191..200)  cost 210.37  maintenances 82  2299s
+policy cache: 2099 decisions copied from the other chunks
+scenario 197 (191..200)  cost 177.50  maintenances 86  1810s
+policy cache: 1952 decisions copied from the other chunks
+scenario 198 (191..200)  cost 240.50  maintenances 76  2232s
+policy cache: 1788 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 199 (191..200)  cost 157.75  maintenances 78  3038s
+policy cache: 1944 decisions copied from the other chunks
+scenario 200 (191..200)  cost 121.75  maintenances 70  2365s
+done

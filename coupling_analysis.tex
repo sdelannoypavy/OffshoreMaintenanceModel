@@ -1,0 +1,960 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+
+\title{Couplage entre sous-stations}
+\author{}
+\date{23 novembre 2026}
+
+\begin{document}
+\maketitle
+
+\section{Paramètres}
+
+L'analyse porte sur le modèle complet, avec les paramètres de la table~\ref{tab:params}. Chaque sous-station a
+les mêmes $9$ composants et un quota de $30$ jours sans pénalités par an. Une période compte $60$ jours, et la concession
+dure $20$ ans, soit $120$ périodes.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & Convertisseur & Circuit & Ventilateurs & Pompes 1 & Pompes 2 & Transfor- & Refroi- & Jeu de & Protection \\
+ & & d'eau & & & & mateur & dissement & barres & incendie \\
+\midrule
+$N_m$ & 12 & 3 & 8 & 3 & 3 & 3 & 3 & 3 & 3 \\
+$\rho_m$ & 1,0 & 0,5 & 0,5 & 1,0 & 1,0 & 1,0 & 0,5 & 0,5 & 0,5 \\
+$d_m$ (jours) & 30 & 15 & 15 & 30 & 30 & 15 & 15 & 15 & 15 \\
+$c^{\mathrm{rep}}_m$ & 2,00 & 0,25 & 0,125 & 0,25 & 0,25 & 3,00 & 0,50 & 0,25 & 0,00 \\
+MTBF (ans) & 588 & 43 & 43 & 43 & 20 & 3333 & 122 & 4762 & 20 \\
+\bottomrule
+\end{tabular}}
+\caption{Paramètres des composants du modèle complet (table 7 du papier). $N_m$ est le nombre d'états de
+dégradation, $\rho_m$ la part de l'équipe de techniciens mobilisée par la réparation, $d_m$ sa durée et
+$c^{\mathrm{rep}}_m$ son coût de remplacement. Les deux systèmes de pompes délivrent $90\,\%$ de la puissance dans
+leur état intermédiaire.}
+\label{tab:params}
+\end{table}
+
+Les sous-stations ne partagent que l'équipe de techniciens de la région, de capacité $R = 1$ ($100\,\%$ de
+l'équipe). Une réparation peut commencer dès le jour $1$ d'une période, mais les jours sans pénalité ne peuvent être
+déclarés qu'à partir du jour $16$. Les jours $16$ à $60$ offrent donc $45$ jours de travail de l'équipe couverts par
+les jours sans pénalités, soit $6 \times 45 = 270$ jours-équipe par an.
+
+Une réparation lourde ($\rho_m = 1$, $d_m = 30$, pompes et convertisseur) occupe toute l'équipe pendant $30$ jours.
+Une seule tient dans les jours $16$ à $60$. Deux réparations lourdes la même période se gênent donc, et l'une doit
+commencer avant le jour $16$, sans jours sans pénalités, ou attendre la période suivante. Les réparations légères
+($d_m = 15$, $\rho_m = 0{,}5$) se font deux à deux en parallèle, et les jours $16$ à $60$ en accueillent jusqu'à six.
+Les conflits viennent donc presque uniquement des réparations lourdes.
+
+\section{Résumé}
+
+On étudie deux leviers pour faire apparaitre des conflits entre les composants: baisser les MTBF
+ou augmenter le nombre de sous-stations.
+\begin{itemize}
+  \item Avec trois sous-stations, l'équipe n'est saturée en moyenne qu'avec des pompes de MTBF environ $3$ ans, ou
+  tous les MTBF divisés par environ $9$.
+  \item Avec les MTBF actuels, l'équipe n'est saturée en moyenne qu'au-delà d'une trentaine de sous-stations.
+\end{itemize}
+
+\section{Charge d'une sous-station}
+
+On appelle état dégradé d'un composant le premier état où l'on a intérêt à le réparer. C'est le premier état où la
+sous-station perd de la capacité, ou bien, pour un composant qui garde toute la puissance jusqu'à sa panne, le
+dernier état avant cette panne.
+
+On suppose qu'un composant est réparé, donc remis à neuf, chaque fois qu'il atteint son état dégradé. On note $T$ le
+temps moyen pour atteindre l'état dégradé depuis l'état neuf. Le composant atteint alors son état dégradé en
+moyenne $1/T$ fois par an, ce qui donne son nombre de réparations par an. Le MTBF est le temps moyen pour atteindre
+la panne depuis l'état neuf, et $T$ s'en déduit pour chaque composant.
+\begin{itemize}
+  \item Composant à trois états de même durée moyenne (eau, refroidissement, jeu de barres, incendie). L'état dégradé
+  est l'état $2$, encore à pleine puissance, après lequel vient la panne. Les états $1$ et $2$ durent chacun
+  $\mathrm{MTBF}/2$ en moyenne, d'où $T = \mathrm{MTBF}/2$ et $2/\mathrm{MTBF}$ réparations par an.
+  \item Systèmes de pompes, paire redondante. L'état dégradé est l'état $2$, une pompe en panne, où la sous-station
+  délivre $90\,\%$ de sa puissance. Si chaque pompe tombe en panne au taux $q$, l'une des deux tombe en panne en
+  $1/(2q)$ en moyenne, puis la seconde en $1/q$, d'où $\mathrm{MTBF} = 3/(2q)$. On obtient $T = 1/(2q) =
+  \mathrm{MTBF}/3$ et $3/\mathrm{MTBF}$ réparations par an.
+  \item Transformateurs, paire redondante. L'état dégradé est l'état $2$, un transformateur en panne. Le code prend le
+  MTBF de la table 7 comme celui d'un seul transformateur, $q = 1/\mathrm{MTBF}$. On obtient $T = 1/(2q) =
+  \mathrm{MTBF}/2$ et $2/\mathrm{MTBF}$ réparations par an.
+  \item Ventilateurs, chaîne de $8$ états, chaque état durant $\mathrm{MTBF}/7$ en moyenne. Les deux premières pannes
+  sont couvertes par la redondance, et l'état dégradé est l'état $4$, le premier où la sous-station perd de la
+  capacité. Il faut $3$ étapes pour l'atteindre, d'où $T = 3\,\mathrm{MTBF}/7$ et $7/(3\,\mathrm{MTBF})$ réparations
+  par an.
+  \item Convertisseur, chaîne de $12$ états, chaque état durant $\mathrm{MTBF}/11$ en moyenne. La sous-station garde
+  toute sa puissance dans les états $1$ à $11$, et l'état $12$ est la panne. L'état dégradé est donc l'état $11$. Il
+  faut $10$ étapes pour l'atteindre, d'où $T = 10\,\mathrm{MTBF}/11$ et $11/(10\,\mathrm{MTBF})$ réparations par an.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & & & \multicolumn{3}{c}{Par an} & & \\
+\cmidrule(lr){4-6}
+Composant & MTBF (ans) & $\rho_m d_m$ (jours) & Dégradations & Passages $1 \to 2$ & Passages $1 \to 2$ & Jours-équipe & Lourde \\
+ & & & (modèle) & (modèle) & constatés & par an (modèle) & \\
+\midrule
+Pompes 2        & 20   & 30  & 0,150  & 0,150  & 0,144  & 4,50  & oui \\
+Pompes 1        & 43   & 30  & 0,070  & 0,070  & 0,072  & 2,09  & oui \\
+Convertisseur   & 588  & 30  & 0,002  & 0,019  & 0,020  & 0,06  & oui \\
+Incendie        & 20   & 7,5 & 0,100  & 0,100  & 0,094  & 0,75  & non \\
+Ventilateurs    & 43   & 7,5 & 0,054  & 0,163  & 0,155  & 0,41  & non \\
+Circuit d'eau   & 43   & 7,5 & 0,047  & 0,047  & 0,047  & 0,35  & non \\
+Refroidissement & 122  & 7,5 & 0,016  & 0,016  & 0,017  & 0,12  & non \\
+Transformateur  & 3333 & 15  & 0,0006 & 0,0006 & 0,0006 & 0,01  & non \\
+Jeu de barres   & 4762 & 7,5 & 0,0004 & 0,0004 & 0,0003 & 0,003 & non \\
+\midrule
+Total           &      &     & 0,44   &        &        & 8,3   & \\
+\bottomrule
+\end{tabular}}
+\caption{Charge moyenne d'une sous-station avec les paramètres de la table 7, et passages de l'état $1$ à l'état $2$
+prévus par les chaînes du code et constatés sur 1000 scénarios simulés avec JFLP (CG).}
+\label{tab:charge}
+\end{table}
+
+\section{Levier 1. Baisser les MTBF avec trois sous-stations}
+
+Seules les réparations lourdes, celles des pompes, peuvent saturer l'équipe, car une seule tient dans une période.
+Avec trois sous-stations, l'équipe, qui peut en faire $6$ par an, n'est saturée en moyenne que si chaque sous-station
+en demande $2$ par an. Si les deux systèmes de pompes ont le même MTBF $M$, une sous-station en demande $6/M$ par an,
+et il faut donc des pompes à $M \approx 3$ ans (au lieu de $43$ et $20$).
+
+Le nombre de réparations lourdes demandées par une sous-station et par an est la somme des dégradations
+par an des trois composants associés à des réparations lourdes, les deux pompes et le convertisseur, soit $0{,}22$. Diviser tous les MTBF par un même facteur $s$ multiplie par $s$ les réparations par an de chaque composant, puisque
+chacune est inversement proportionnelle au MTBF (table~\ref{tab:charge}). Une sous-station demande alors $0{,}22\,s$
+réparation lourde. Avec trois sous-stations, les réparations lourdes saturent
+l'équipe quand $3 \times 0{,}22\,s = 6$, soit $s \approx 9$. 
+
+\section{Levier 2. Augmenter le nombre de sous-stations avec les MTBF actuels}
+
+
+L'équipe peut faire $6$ réparations lourdes par an, une par période. En moyenne, l'équipe est donc saturée au-delà de $6/0{,}22 \approx 27$ sous-stations.
+
+\section{Tests}
+
+\subsection{MTBF réduits}
+
+On part des paramètres de la table~\ref{tab:params} avec les modifications suivantes.
+\begin{itemize}
+  \item Le transformateur et le jeu de barres sont supprimés. Chaque sous-station a donc $7$ composants.
+  \item Le MTBF du convertisseur est divisé par $10$ et passe à $59$ ans. Les MTBF de tous les autres composants
+  sont divisés par $2$.
+\end{itemize}
+Les autres paramètres ($N_m$, $\rho_m$, $d_m$, $c^{\mathrm{rep}}_m$, quota annuel de $30$ jours sans pénalités,
+$R = 1$) sont inchangés. La table~\ref{tab:test1-params} donne les nouveaux MTBF.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & Convertisseur & Circuit & Ventilateurs & Pompes 1 & Pompes 2 & Refroi- & Protection \\
+ & & d'eau & & & & dissement & incendie \\
+\midrule
+MTBF (ans) & 59 & 21,5 & 21,5 & 21,5 & 10 & 61 & 10 \\
+\bottomrule
+\end{tabular}}
+\caption{MTBF des $7$ composants du test 1.}
+\label{tab:test1-params}
+\end{table}
+
+
+
+\FloatBarrier
+\subsection{Résultats sans interdiction des réparations simultanées sur une sous-station}
+
+Dans cette première version, plusieurs composants d'une même sous-station peuvent être réparés le même jour, dans
+la limite de la capacité de l'équipe. La table~\ref{tab:test1-par} donne les résultats. 
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Une sous-station & Trois sous-stations \\
+\midrule
+Méthode & JFLP (énumération) & JFLP (CG) \\
+Scénarios & $200$ & $200$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Coût par scénario}} \\
+Coût moyen & $52{,}31 \pm 2{,}73$ & $187{,}80 \pm 4{,}80$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Quotas}} \\
+Périodes à quota épuisé, par sous-station & $23{,}88$ & $24{,}75$ \\
+Périodes où tous les quotas sont épuisés & $23{,}88$ & $1{,}70$ \\
+Jours sans pénalités utilisés par an & $26{,}8$ & $24{,}5$ \\
+Quota entièrement utilisé ($30$ jours) & $81{,}2\,\%$ & $66{,}0\,\%$ \\
+$15$ jours utilisés & $16{,}5\,\%$ & $31{,}6\,\%$ \\
+Aucun jour utilisé & $2{,}3\,\%$ & $2{,}4\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Maintenances}} \\
+Périodes avec au moins une maintenance & $23{,}46$ & $49{,}79$ \\
+Maintenances groupées (mêmes jours, même sous-station) & $41{,}5\,\%$ & $31{,}5\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Saturation de l'équipe de techniciens}} \\
+Périodes où l'équipe est saturée & $13{,}50$ & $40{,}82$ \\
+\quad par une réparation lourde seule & $7{,}31$ & $22{,}95$ \\
+\quad par deux réparations légères & $6{,}17$ & $14{,}97$ \\
+\quad par les deux, selon les jours & $0{,}01$ & $2{,}90$ \\
+\bottomrule
+\end{tabular}
+\caption{Résultats du test 1 sans interdiction des réparations simultanées sur une sous-station, quota annuel. }
+\label{tab:test1-par}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Énumération} & \multicolumn{2}{c}{Génération de colonnes} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & Moyenne & Maximum & Moyenne & Maximum \\
+\midrule
+Une sous-station & $0{,}15$ s & $1{,}9$ s & $0{,}42$ s & $14{,}6$ s \\
+Trois sous-stations & $40{,}7$ s & $75{,}3$ s & $2{,}8$ s & $9{,}0$ s \\
+\bottomrule
+\end{tabular}
+\caption{Temps de calcul d'une décision de JFLP, sans interdiction des réparations simultanées sur une
+sous-station, quota annuel. Scénario $1$, calcul arrêté après $15$ minutes. Avec trois sous-stations,
+l'énumération n'a calculé que $13$ décisions, et la quatorzième durait encore après près de $10$ minutes.}
+\label{tab:time-par7}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{plots/schedules/par7_one_pole_scenario1.pdf}
+\caption{Maintenances du scénario $1$ sur $20$ ans, avec une sous-station, sans interdiction des réparations
+simultanées sur une sous-station et avec le quota annuel.}
+\label{fig:schedule-par7}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{plots/schedules/par7_three_poles_scenario1.pdf}
+\caption{Maintenances du scénario $1$ sur $20$ ans, avec trois sous-stations, sans interdiction des réparations
+simultanées sur une sous-station et avec le quota annuel.}
+\label{fig:schedule-par7-three}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{plots/histograms/par7.pdf}
+\caption{Histogrammes du test sans interdiction des réparations simultanées sur une sous-station, avec le quota annuel, avec une et trois sous-stations, sur $200$ scénarios. À gauche, nombre moyen
+de jours déclarés sans pénalités par sous-station et par an, selon la période de l'année. Au centre, taille des
+groupes de réparations d'une même sous-station dont les jours de réparation se chevauchent, en pourcentage des
+réparations. Une réparation isolée forme un groupe de taille $1$. La barre de taille $2$ donne la ligne Maintenances groupées de la table correspondante. À droite, nombre de réparations dans une même
+période, toutes sous-stations confondues, en pourcentage des périodes avec au moins une réparation.}
+\label{fig:hist-par7}
+\end{figure}
+
+\FloatBarrier
+\subsection{Résultats avec interdiction des réparations simultanées sur une sous-station}
+
+On ajoute maintenant la règle suivante. Deux composants d'une même sous-station ne peuvent jamais être en
+réparation le même jour. Deux composants de sous-stations différentes peuvent l'être. Deux composants d'une même
+sous-station peuvent être réparés pendant la même période si leurs jours de réparation sont disjoints.
+
+On compare aussi deux règles de renouvellement du quota de $30$ jours sans pénalités de chaque sous-station.
+\begin{itemize}
+  \item Quota annuel. Le quota est remis à $30$ jours au début de chaque année.
+  \item Quota quinquennal. Le quota est remis à $30$ jours tous les $5$ ans seulement.
+\end{itemize}
+Les tables~\ref{tab:test1-annual} et~\ref{tab:test1-quinq} donnent les résultats.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Une sous-station & Trois sous-stations \\
+\midrule
+Méthode & JFLP (énumération) & JFLP (CG) \\
+\midrule
+\multicolumn{3}{l}{\textit{Coût par scénario}} \\
+Coût moyen & $54{,}91 \pm 2{,}80$ & $196{,}42 \pm 5{,}02$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Quotas}} \\
+Périodes à quota épuisé, par sous-station & $25{,}11$ & $26{,}02$ \\
+Périodes où tous les quotas sont épuisés & $25{,}11$ & $2{,}00$ \\
+Jours sans pénalités utilisés par an & $25{,}4$ & $25{,}9$ \\
+Quota entièrement utilisé ($30$ jours) & $71{,}5\,\%$ & $74{,}7\,\%$ \\
+$15$ jours utilisés & $26{,}4\,\%$ & $23{,}2\,\%$ \\
+Aucun jour utilisé & $2{,}1\,\%$ & $2{,}1\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Maintenances}} \\
+Périodes avec au moins une maintenance & $23{,}11$ & $50{,}02$ \\
+Maintenances groupées (mêmes jours, même sous-station) & $0\,\%$ & $0\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Saturation de l'équipe de techniciens}} \\
+Périodes où l'équipe est saturée & $7{,}32$ & $34{,}16$ \\
+\quad par une réparation lourde seule & $7{,}32$ & $24{,}79$ \\
+\quad par deux réparations légères & $0$ & $8{,}40$ \\
+\quad par les deux, selon les jours & $0$ & $0{,}97$ \\
+\bottomrule
+\end{tabular}
+\caption{Résultats du test 1 avec interdiction des réparations simultanées sur une sous-station, quota annuel.
+$200$ scénarios.}
+\label{tab:test1-annual}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Énumération} & \multicolumn{2}{c}{Génération de colonnes} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & Moyenne & Maximum & Moyenne & Maximum \\
+\midrule
+Une sous-station & $0{,}07$ s & $1{,}1$ s & $0{,}19$ s & $6{,}5$ s \\
+Trois sous-stations & $29{,}2$ s & $229{,}5$ s & $3{,}5$ s & $9{,}1$ s \\
+\bottomrule
+\end{tabular}
+\caption{Temps de calcul d'une décision de JFLP, avec interdiction des réparations simultanées sur une
+sous-station, quota annuel. Scénarios $1$ à $3$. Avec trois sous-stations, l'énumération a été arrêtée avant la fin
+du premier scénario.}
+\label{tab:time-seq7}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{plots/histograms/seq7.pdf}
+\caption{Histogrammes du test avec interdiction des réparations simultanées sur une sous-station, avec le quota annuel, avec une et trois sous-stations, sur $200$ scénarios. À gauche, nombre moyen
+de jours déclarés sans pénalités par sous-station et par an, selon la période de l'année. Au centre, taille des
+groupes de réparations d'une même sous-station dont les jours de réparation se chevauchent, en pourcentage des
+réparations. Une réparation isolée forme un groupe de taille $1$. La barre de taille $2$ donne la ligne Maintenances groupées de la table correspondante. À droite, nombre de réparations dans une même
+période, toutes sous-stations confondues, en pourcentage des périodes avec au moins une réparation.}
+\label{fig:hist-seq7}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Une sous-station & Trois sous-stations \\
+\midrule
+Méthode & JFLP (énumération) & JFLP (CG) \\
+\midrule
+\multicolumn{3}{l}{\textit{Coût par scénario}} \\
+Coût moyen & $232{,}45 \pm 6{,}11$ & $758{,}06 \pm 9{,}99$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Quotas}} \\
+Périodes à quota épuisé, par sous-station & $80{,}23$ & $81{,}47$ \\
+Périodes où tous les quotas sont épuisés & $80{,}23$ & $52{,}23$ \\
+Jours sans pénalités utilisés par renouvellement & $29{,}9$ & $29{,}9$ \\
+Quota entièrement utilisé ($30$ jours) & $99{,}2\,\%$ & $99{,}5\,\%$ \\
+$15$ jours utilisés & $0{,}6\,\%$ & $0{,}3\,\%$ \\
+Aucun jour utilisé & $0{,}1\,\%$ & $0{,}1\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Maintenances}} \\
+Périodes avec au moins une maintenance & $11{,}74$ & $34{,}34$ \\
+Maintenances groupées (mêmes jours, même sous-station) & $0\,\%$ & $0\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Saturation de l'équipe de techniciens}} \\
+Périodes où l'équipe est saturée & $7{,}25$ & $23{,}66$ \\
+\quad par une réparation lourde seule & $7{,}25$ & $23{,}13$ \\
+\quad par deux réparations légères & $0$ & $0{,}34$ \\
+\quad par les deux, selon les jours & $0$ & $0{,}19$ \\
+\bottomrule
+\end{tabular}
+\caption{Résultats du test 1 avec interdiction des réparations simultanées sur une sous-station, quota
+quinquennal. L'usage du quota est compté par renouvellement, tous les $5$ ans.}
+\label{tab:test1-quinq}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Énumération} & \multicolumn{2}{c}{Génération de colonnes} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & Moyenne & Maximum & Moyenne & Maximum \\
+\midrule
+Une sous-station & $0{,}05$ s & $0{,}8$ s & $0{,}12$ s & $6{,}3$ s \\
+Trois sous-stations & $9{,}2$ s & $56{,}8$ s & $0{,}93$ s & $8{,}6$ s \\
+\bottomrule
+\end{tabular}
+\caption{Temps de calcul d'une décision de JFLP, avec interdiction des réparations simultanées sur une
+sous-station, quota quinquennal. Scénario $1$, calcul arrêté après $15$ minutes. Avec trois sous-stations,
+l'énumération n'a pas terminé le scénario.}
+\label{tab:time-seq7_renew5y}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{plots/histograms/seq7_renew5y.pdf}
+\caption{Histogrammes du test avec interdiction des réparations simultanées sur une sous-station, avec le quota quinquennal, avec une et trois sous-stations, sur $200$ scénarios. À gauche, nombre moyen
+de jours déclarés sans pénalités par sous-station et par an, selon la période de l'année. Au centre, taille des
+groupes de réparations d'une même sous-station dont les jours de réparation se chevauchent, en pourcentage des
+réparations. Une réparation isolée forme un groupe de taille $1$. La barre de taille $2$ donne la ligne Maintenances groupées de la table correspondante. À droite, nombre de réparations dans une même
+période, toutes sous-stations confondues, en pourcentage des périodes avec au moins une réparation.}
+\label{fig:hist-seq7_renew5y}
+\end{figure}
+
+\FloatBarrier
+\subsection{Résultats avec un coût de réparation de la protection incendie et une transition après maintenance}
+
+On reprend les paramètres de la table~\ref{tab:test1-par}, sans interdiction des réparations simultanées sur une
+sous-station et avec le quota annuel, avec deux modifications.
+\begin{itemize}
+  \item La réparation de la protection incendie coûte $0{,}1$ au lieu de $0$.
+  \item Un composant maintenu ne revient plus à l'état $1$ de façon certaine à la fin de la période. Il fait la même
+  transition qu'un composant à l'état $1$ qui n'est pas maintenu, et peut donc déjà être à l'état $2$ à la période
+  suivante.
+\end{itemize}
+Avec les paramètres de départ, la protection incendie était réparée presque chaque fin d'année à l'état neuf. La
+réparation ne coûtait rien, ses jours étaient couverts par le quota qui allait être perdu, et elle évitait de façon
+certaine la dégradation pendant une période. Les deux modifications suppriment ce gain gratuit.
+
+Les figures~\ref{fig:schedule-mstate1-one} et~\ref{fig:schedule-mstate1-three} donnent les maintenances du même
+scénario $1$ que les figures~\ref{fig:schedule-par7} et~\ref{fig:schedule-par7-three}. La protection incendie n'est
+plus réparée que lorsqu'elle est dégradée. Avec une sous-station, le scénario compte $16$ réparations au lieu de $29$,
+et avec trois sous-stations $58$ au lieu de $89$. Certaines années, des jours sans pénalités sont déclarés en fin
+d'année sans aucune réparation. C'est sans effet sur le coût, car le quota non utilisé est perdu au début de l'année
+suivante et ces jours ne couvrent aucune perte de capacité.
+
+La table~\ref{tab:test1-mstate1} donne les résultats.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Une sous-station & Trois sous-stations \\
+\midrule
+Méthode & JFLP (énumération) & JFLP (CG) \\
+Scénarios & $200$ & $200$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Coût par scénario}} \\
+Coût moyen & $62{,}07 \pm 3{,}26$ & $222{,}41 \pm 5{,}43$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Quotas}} \\
+Périodes à quota épuisé, par sous-station & $24{,}60$ & $25{,}72$ \\
+Périodes où tous les quotas sont épuisés & $24{,}60$ & $2{,}19$ \\
+Jours sans pénalités utilisés par an & $23{,}2$ & $18{,}6$ \\
+Quota entièrement utilisé ($30$ jours) & $65{,}4\,\%$ & $49{,}1\,\%$ \\
+$15$ jours utilisés & $23{,}7\,\%$ & $25{,}8\,\%$ \\
+Aucun jour utilisé & $10{,}9\,\%$ & $25{,}2\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Maintenances}} \\
+Périodes avec au moins une maintenance & $16{,}44$ & $44{,}70$ \\
+Maintenances groupées (mêmes jours, même sous-station) & $15{,}8\,\%$ & $13{,}7\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Saturation de l'équipe de techniciens}} \\
+Périodes où l'équipe est saturée & $8{,}98$ & $28{,}66$ \\
+\quad par une réparation lourde seule & $7{,}57$ & $23{,}45$ \\
+\quad par deux réparations légères & $1{,}41$ & $4{,}44$ \\
+\quad par les deux, selon les jours & $0{,}01$ & $0{,}78$ \\
+\bottomrule
+\end{tabular}
+\caption{Résultats du test 1 sans interdiction des réparations simultanées sur une sous-station, quota annuel,
+avec un coût de réparation de la protection incendie de $0{,}1$ et la transition de l'état $1$ après maintenance.}
+\label{tab:test1-mstate1}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{plots/histograms/par7_mstate1_fire01.pdf}
+\caption{Histogrammes du test sans interdiction des réparations simultanées sur une sous-station, avec le quota
+annuel, un coût de réparation de la protection incendie de $0{,}1$ et la transition de l'état $1$ après maintenance,
+avec une et trois sous-stations, sur $200$ scénarios. À
+gauche, nombre moyen de jours déclarés sans pénalités par sous-station et par an, selon la période de l'année. Au
+centre, taille des groupes de réparations d'une même sous-station dont les jours de réparation se chevauchent, en
+pourcentage des réparations. Une réparation isolée forme un groupe de taille $1$. La barre de taille $2$ donne la
+ligne Maintenances groupées de la table correspondante. À droite, nombre de réparations dans une même période,
+toutes sous-stations confondues, en pourcentage des périodes avec au moins une réparation.}
+\label{fig:hist-mstate1}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{plots/schedules/mstate1_fire01_one_pole_scenario1.pdf}
+\caption{Maintenances du scénario $1$ sur $20$ ans, avec une sous-station, sans interdiction des réparations
+simultanées sur une sous-station, avec le quota annuel, un coût de réparation de la protection incendie de $0{,}1$
+et la transition de l'état $1$ après maintenance.}
+\label{fig:schedule-mstate1-one}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{plots/schedules/mstate1_fire01_three_poles_scenario1.pdf}
+\caption{Maintenances du scénario $1$ sur $20$ ans, avec trois sous-stations, avec les mêmes paramètres que la
+figure~\ref{fig:schedule-mstate1-one}.}
+\label{fig:schedule-mstate1-three}
+\end{figure}
+
+\FloatBarrier
+\subsection{Résultats avec un quota renouvelé tous les deux ans et un horizon fluide de deux ans}
+
+On reprend les paramètres de la table~\ref{tab:test1-mstate1}, avec deux modifications.
+\begin{itemize}
+  \item Le quota de $30$ jours sans pénalités de chaque sous-station est renouvelé tous les $2$ ans au lieu de chaque
+  année.
+  \item L'horizon fluide passe de $6$ à $12$ périodes, soit $2$ ans. Il couvre donc un cycle entier du quota.
+\end{itemize}
+
+La table~\ref{tab:time-mstate1-r2H12} donne le temps de calcul d'une décision par énumération et par génération de
+colonnes. Avec un horizon de $12$ périodes, une décision avec trois sous-stations prend environ $24$ s par génération
+de colonnes, contre $3$ s environ avec un horizon de $6$ périodes. On utilise l'énumération avec une sous-station et
+la génération de colonnes avec trois sous-stations.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Énumération} & \multicolumn{2}{c}{Génération de colonnes} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & Moyenne & Maximum & Moyenne & Maximum \\
+\midrule
+Une sous-station & $0{,}43$ s & $1{,}6$ s & $1{,}0$ s & $6{,}7$ s \\
+Trois sous-stations & $74{,}1$ s & $150{,}9$ s & $24{,}0$ s & $69{,}0$ s \\
+\bottomrule
+\end{tabular}
+\caption{Temps de calcul d'une décision de JFLP, avec un quota renouvelé tous les $2$ ans et un horizon fluide de
+$12$ périodes. Scénario $1$, calcul arrêté après $15$ minutes. Avec trois sous-stations, aucune des deux méthodes n'a
+terminé le scénario.}
+\label{tab:time-mstate1-r2H12}
+\end{table}
+
+\FloatBarrier
+\subsection{Résultats avec des réparations possibles dès le premier jour de la période}
+
+On reprend les paramètres de la table~\ref{tab:test1-mstate1}, avec le quota annuel, un coût de réparation de la
+protection incendie de $0{,}1$ et la transition de l'état $1$ après maintenance, avec une modification. Une
+réparation peut commencer dès le jour $1$ de la période, et non plus seulement à partir du jour $16$. Les jours de
+début possibles sont donc $1$, $16$, $31$ et $46$. Les jours sans pénalités ne peuvent toujours être déclarés qu'à
+partir du jour $16$, car les producteurs doivent être prévenus à l'avance. Une réparation qui commence avant le jour
+$16$ est donc pénalisée sur ses jours $1$ à $15$.
+
+Avec un début possible au jour $1$, deux réparations lourdes de $30$ jours peuvent avoir lieu dans la même période,
+des jours $1$ à $30$ puis des jours $31$ à $60$. Avant, une seule réparation lourde par période était possible dans
+toute la région, puisqu'elle devait tenir entre les jours $16$ et $60$.
+
+Comme dans la sous-section précédente, la transition d'un composant maintenu à la fin de la période est celle d'un
+composant à l'état $1$ qui n'est pas maintenu, quel que soit son état avant la réparation, dégradé ou en panne. Cette
+transition est celle d'une période entière de $60$ jours, quel que soit le jour où la réparation se termine. Un
+composant réparé des jours $31$ à $60$ a donc la même probabilité d'être dégradé à la période suivante qu'un
+composant réparé des jours $1$ à $30$. Il n'y a pas de dégradation pendant la période. Après la fin de sa réparation,
+un composant est compté à l'état $1$ dans le calcul des pénalités.
+
+La table~\ref{tab:time-start1} donne le temps de calcul d'une décision par énumération et par génération de
+colonnes. Avec trois sous-stations, une décision prend $4{,}6$ s par génération de colonnes, contre $2{,}8$ s pour
+le modèle de la table~\ref{tab:time-par7}. Par énumération, elle prend plus de $2$ minutes en moyenne, et
+l'énumération n'a calculé que $5$ décisions en $15$ minutes. On utilise l'énumération avec une sous-station et la
+génération de colonnes avec trois sous-stations.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Énumération} & \multicolumn{2}{c}{Génération de colonnes} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & Moyenne & Maximum & Moyenne & Maximum \\
+\midrule
+Une sous-station & $0{,}08$ s & $0{,}9$ s & $0{,}23$ s & $7{,}1$ s \\
+Trois sous-stations & $124{,}1$ s & $217{,}8$ s & $4{,}6$ s & $15{,}0$ s \\
+\bottomrule
+\end{tabular}
+\caption{Temps de calcul d'une décision de JFLP, avec les paramètres de la table~\ref{tab:test1-start1}.
+Scénario $1$, calcul arrêté après $15$ minutes. Avec trois sous-stations, l'énumération n'a calculé que $5$
+décisions, et la sixième durait encore après $4$ minutes.}
+\label{tab:time-start1}
+\end{table}
+
+La table~\ref{tab:test1-start1} donne les résultats. Avec trois sous-stations, ils sont provisoires et portent sur
+les $156$ premiers scénarios terminés, le calcul des $44$ autres est en cours. Le coût avec trois sous-stations
+dépasse de $29{,}7 \pm 10{,}1$ le triple du coût avec une sous-station, soit un rapport de $1{,}17$. Avec les
+paramètres de la table~\ref{tab:test1-mstate1}, cet écart était de $36{,}2$. Les réparations possibles dès le jour
+$1$ baissent le coût, de $62{,}07$ à $56{,}59$ avec une sous-station et de $222{,}41$ à $199{,}45$ avec trois
+sous-stations.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Une sous-station & Trois sous-stations \\
+\midrule
+Méthode & JFLP (énumération) & JFLP (CG) \\
+Scénarios & $200$ & $156$ (en cours) \\
+\midrule
+\multicolumn{3}{l}{\textit{Coût par scénario}} \\
+Coût moyen & $56{,}59 \pm 2{,}87$ & $199{,}45 \pm 5{,}23$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Quotas}} \\
+Périodes à quota épuisé, par sous-station & $23{,}46$ & $24{,}41$ \\
+Périodes où tous les quotas sont épuisés & $23{,}46$ & $1{,}94$ \\
+Jours sans pénalités utilisés par an & $21{,}8$ & $17{,}8$ \\
+Quota entièrement utilisé ($30$ jours) & $62{,}7\,\%$ & $45{,}6\,\%$ \\
+$15$ jours utilisés & $20{,}2\,\%$ & $27{,}2\,\%$ \\
+Aucun jour utilisé & $17{,}1\,\%$ & $27{,}2\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Maintenances}} \\
+Périodes avec au moins une maintenance & $16{,}51$ & $44{,}31$ \\
+Maintenances groupées (mêmes jours, même sous-station) & $15{,}3\,\%$ & $13{,}1\,\%$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Saturation de l'équipe de techniciens}} \\
+Périodes où l'équipe est saturée & $8{,}92$ & $27{,}84$ \\
+\quad par une réparation lourde seule & $7{,}54$ & $22{,}63$ \\
+\quad par deux réparations légères & $1{,}35$ & $4{,}39$ \\
+\quad par les deux, selon les jours & $0{,}03$ & $0{,}82$ \\
+\bottomrule
+\end{tabular}
+\caption{Résultats du test 1 sans interdiction des réparations simultanées sur une sous-station, quota annuel,
+avec un coût de réparation de la protection incendie de $0{,}1$, la transition de l'état $1$ après maintenance et
+des réparations possibles dès le jour $1$. Avec trois sous-stations, résultats provisoires sur $156$ scénarios.}
+\label{tab:test1-start1}
+\end{table}
+
+La figure~\ref{fig:schedule-start1-three} donne les maintenances du scénario $1$ avec trois sous-stations. Le fond
+gris d'un composant dégradé se prolonge jusqu'à la fin de sa réparation. Sur ce scénario, $7$ réparations sur $58$
+commencent au jour $1$. Il s'agit de pompes dégradées et d'une protection incendie en panne.
+
+\paragraph{Discrétisation plus fine, $\Delta = 5$.} Jusqu'ici, les jours de début et les jours sans pénalités sont
+posés par pas de $\Delta = 15$ jours. On a refait la simulation à une sous-station avec un pas de $\Delta = 5$ jours,
+pour les jours de début comme pour le quota, avec les mêmes $200$ scénarios et les mêmes tirages, par énumération, avec
+$16$ calculs en parallèle et un thread Gurobi chacun dans les deux cas. Les jours de début possibles sont alors $1$,
+$6$, $11$, \dots, $46$, et le quota se déclare par blocs de $5$ jours. La table~\ref{tab:delta5} compare les deux pas.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & $\Delta = 15$ & $\Delta = 5$ \\
+\midrule
+Coût moyen & $56{,}59 \pm 2{,}87$ & $56{,}59 \pm 2{,}87$ \\
+Scénarios au même coût & \multicolumn{2}{c}{$200$ sur $200$} \\
+\midrule
+Temps moyen d'une décision & $0{,}17$ s & $5{,}31$ s \\
+\quad dont résolution du LP & $0{,}11$ s & $5{,}05$ s \\
+Temps maximum d'une décision & $2{,}3$ s & $84{,}1$ s \\
+Décisions calculées & $2304$ & $3062$ \\
+\bottomrule
+\end{tabular}
+\caption{Simulation à une sous-station avec les paramètres de la table~\ref{tab:test1-start1}, selon le pas
+$\Delta$ des jours de début et du quota. $200$ scénarios, mêmes tirages, énumération, $16$ calculs en parallèle avec
+un thread Gurobi chacun. Les décisions calculées sont les décisions nouvelles, les autres sont lues dans la réserve
+des décisions déjà calculées, qui est partagée entre $4$ groupes de scénarios avec $\Delta = 15$ et $16$ groupes avec
+$\Delta = 5$.}
+\label{tab:delta5}
+\end{table}
+
+Le pas de $5$ jours ne change rien au coût. Les $200$ scénarios ont exactement le même coût, les mêmes états et les
+mêmes quotas à chaque période, et les mêmes jours de début. Aucune réparation ne commence à un jour hors de la grille
+de $15$ jours, et les débuts restent aux jours $1$, $16$ et $31$. Seul le nombre de jours sans pénalités déclarés
+change, dans $1388$ des $24000$ périodes, par exemple $20$ jours au lieu de $30$. Ces écarts tombent tous à la
+dernière période de l'année, où le quota restant est perdu de toute façon, et le LP est alors indifférent entre
+plusieurs déclarations qui couvrent les mêmes jours de réparation. Ce résultat s'explique par les durées de
+réparation, $15$ et $30$ jours, et par la pénalité journalière uniforme sur la période. Commencer une réparation
+entre deux points de la grille de $15$ jours n'apporte rien, et la grille fine ne fait qu'ajouter des solutions
+équivalentes. En revanche, une décision prend $31$ fois plus de temps, et la résolution du LP $46$ fois plus. Le
+pas de $15$ jours est donc suffisant avec ces paramètres. Il ne le serait plus avec des durées de réparation qui ne
+sont pas des multiples de $15$ jours ou une pénalité qui varie au cours de la période.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{plots/schedules/mstate1_fire01_start1_three_poles_scenario1.pdf}
+\caption{Maintenances du scénario $1$ sur $20$ ans, avec trois sous-stations, avec les paramètres de la
+table~\ref{tab:test1-start1}.}
+\label{fig:schedule-start1-three}
+\end{figure}
+
+\FloatBarrier
+\subsection{Résultats avec des réparations dès le premier jour, un quota renouvelé tous les deux ans et un horizon fluide de deux ans}
+
+On reprend les paramètres de la table~\ref{tab:test1-start1}, avec des réparations possibles dès le jour $1$ et des
+jours sans pénalités déclarables à partir du jour $16$, avec deux modifications.
+\begin{itemize}
+  \item Le quota de $30$ jours sans pénalités de chaque sous-station est renouvelé tous les $2$ ans au lieu de chaque
+  année.
+  \item L'horizon fluide passe de $6$ à $12$ périodes, soit $2$ ans. Il couvre donc un cycle entier du quota.
+\end{itemize}
+
+\paragraph{Temps de calcul.} La table~\ref{tab:time-start1-r2H12} donne le temps de calcul d'une décision par
+énumération et par génération de colonnes, mesuré comme celui de la table~\ref{tab:time-mstate1-r2H12}. Avec trois
+sous-stations, une décision prend $32{,}8$ s en moyenne par génération de colonnes, contre $24{,}0$ s quand les
+réparations ne commencent qu'au jour $16$ (table~\ref{tab:time-mstate1-r2H12}) et $4{,}6$ s avec un horizon de $6$
+périodes (table~\ref{tab:time-start1}). L'énumération n'a calculé que $2$ décisions en $15$ minutes. On utilise donc
+l'énumération avec une sous-station et la génération de colonnes avec trois sous-stations.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Énumération} & \multicolumn{2}{c}{Génération de colonnes} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & Moyenne & Maximum & Moyenne & Maximum \\
+\midrule
+Une sous-station & $0{,}81$ s & $8{,}2$ s & $1{,}5$ s & $8{,}1$ s \\
+Trois sous-stations & $358{,}7$ s & $393{,}8$ s & $32{,}8$ s & $84{,}4$ s \\
+\bottomrule
+\end{tabular}
+\caption{Temps de calcul d'une décision de JFLP, avec les paramètres de la table~\ref{tab:test1-start1}, un quota
+renouvelé tous les $2$ ans et un horizon fluide de $12$ périodes. Scénario $1$, quatre calculs en parallèle avec
+un thread Gurobi chacun, arrêtés après $15$ minutes. Avec trois sous-stations, l'énumération n'a calculé que $2$
+décisions, et la génération de colonnes $27$.}
+\label{tab:time-start1-r2H12}
+\end{table}
+
+\paragraph{Où passe le temps de la génération de colonnes.} Pour trois sous-stations, on a résolu seul sur la
+machine, avec un thread Gurobi, les $27$ mêmes décisions que dans la table~\ref{tab:time-start1-r2H12}, dans le même
+ordre. Une décision prend alors $38{,}8$ s en moyenne. L'écart avec les $32{,}8$ s de la
+table~\ref{tab:time-start1-r2H12} vient probablement de la fréquence du processeur, qui varie d'une mesure à
+l'autre. Les $38{,}8$ s se répartissent ainsi.
+\begin{itemize}
+  \item La résolution du LP maître prend $34{,}1$ s, soit $88\,\%$ du temps.
+  \item Le pricing par programmation dynamique prend $4{,}1$ s.
+  \item Une décision demande $14{,}7$ itérations de génération de colonnes en moyenne.
+\end{itemize}
+Le temps du maître est concentré au début. Les itérations $1$ à $3$ en prennent $26{,}3$ s, les itérations $4$ à
+$6$ en prennent $3{,}6$ s et toutes les suivantes $4{,}2$ s. À l'itération $2$, le pricing ajoute d'un coup une
+centaine de colonnes, et le simplexe primal repart d'une base encore loin de l'optimum. Une seule résolution du
+maître peut alors durer jusqu'à $39$ s. Près de la convergence, une résolution du maître prend moins de $0{,}1$ s.
+
+\paragraph{Options testées pour accélérer.} La table~\ref{tab:cg-options} compare deux options déjà disponibles dans
+le code, sur les mêmes $27$ décisions, résolues l'une après l'autre seules sur la machine.
+\begin{itemize}
+  \item L'arrêt lagrangien arrête la génération de colonnes dès que la borne lagrangienne est à moins d'une
+  tolérance relative de la valeur du maître.
+  \item Le lissage de Wentges résout aussi le pricing en un point entre les meilleures valeurs duales trouvées et les
+  valeurs duales courantes, pour réduire le nombre d'itérations.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & Temps moyen & LP maître & Pricing & Itérations & Décisions différentes \\
+\midrule
+Référence & $38{,}8$ s & $34{,}1$ s & $4{,}1$ s & $14{,}7$ & \\
+Arrêt lagrangien, tolérance $10^{-3}$ & $38{,}5$ s & $34{,}0$ s & $3{,}9$ s & $14{,}4$ & $0$ sur $27$ \\
+Arrêt lagrangien, tolérance $10^{-4}$ & $38{,}2$ s & $33{,}6$ s & $4{,}0$ s & $14{,}7$ & $0$ sur $27$ \\
+Lissage de Wentges, $\alpha = 0{,}5$ & $37{,}8$ s & $32{,}8$ s & $4{,}5$ s & $13{,}9$ & $1$ sur $27$ \\
+Lissage de Wentges, $\alpha = 0{,}8$ & $42{,}6$ s & $37{,}4$ s & $4{,}6$ s & $12{,}9$ & $0$ sur $27$ \\
+\bottomrule
+\end{tabular}
+\caption{Temps moyen d'une décision de JFLP par génération de colonnes, avec trois sous-stations, selon les options
+de la génération de colonnes. Paramètres de la table~\ref{tab:time-start1-r2H12}, $27$ décisions du scénario $1$,
+un thread Gurobi, un seul calcul à la fois sur la machine.}
+\label{tab:cg-options}
+\end{table}
+
+Aucune des deux options n'accélère vraiment le calcul. Le gain reste de l'ordre de $1$ à $3\,\%$, du même ordre que
+les variations d'une mesure à l'autre. L'arrêt lagrangien ne coupe que les dernières itérations, car la borne
+lagrangienne ne s'approche de la valeur du maître qu'à la fin. Or ces itérations sont justement les moins chères.
+Avec $\alpha = 0{,}5$, le lissage enlève moins d'une itération par décision, et ces itérations sont aussi en fin de
+calcul. Avec $\alpha = 0{,}8$, il enlève près de $2$ itérations, mais chaque résolution du maître devient plus
+longue, et une décision prend $42{,}6$ s au lieu de $38{,}8$ s. La seule décision différente avec le lissage a
+presque la même valeur du LP ($47{,}3647$ contre $47{,}3645$). Les deux solutions sont quasi équivalentes, et la
+tolérance de convergence les départage.
+
+\paragraph{Un horizon de $12$ périodes suffit-il ?} Pour le savoir, on a résolu JFLP depuis un échantillon d'états
+représentatifs avec des horizons de $12$, $18$, $24$ et $36$ périodes, et comparé la décision du premier pas de
+temps, c'est-à-dire l'action de plus grand poids dans la solution du LP, qui est la décision de la politique fluide.
+\begin{itemize}
+  \item Avec une sous-station, l'échantillon compte $120$ états tirés parmi les périodes visitées par les $103$
+  scénarios terminés de la campagne, $10$ par position dans le cycle du quota. Les états sont pris aux périodes $1$ à
+  $84$, pour que l'horizon de $36$ périodes reste dans les $120$ périodes de la simulation.
+  \item Avec trois sous-stations, aucun scénario de la campagne n'est terminé. Chacun des $36$ états de
+  l'échantillon, $3$ par position dans le cycle, réunit les états de trois scénarios à une sous-station pris à la même
+  période. Les sous-stations ne sont couplées que par les techniciens, ce qui rend cette construction raisonnable.
+  \item Une sous-station est résolue par énumération et trois sous-stations par génération de colonnes, comme dans la
+  campagne. Chaque décision est résolue sans réserve de colonnes, avec $16$ calculs en parallèle et un thread Gurobi
+  chacun. Le test a été limité à $2$ heures. Avec trois sous-stations, l'horizon de $36$ périodes n'a donc pas été
+  calculé, et celui de $24$ périodes ne l'a été que pour $25$ des $36$ états.
+\end{itemize}
+La table~\ref{tab:horizon-test} compare chaque horizon à l'horizon le plus long calculé, $36$ périodes pour une
+sous-station et $24$ périodes pour trois sous-stations.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{llcccc}
+\toprule
+ & & & Maintenance & \multicolumn{2}{c}{Temps} \\
+\cmidrule(lr){5-6}
+ & Horizon & Même décision & différente & Moyenne & Maximum \\
+\midrule
+Une sous-station & $12$ & $115$ sur $120$ & $4$ & $1{,}2$ s & $3{,}6$ s \\
+ & $18$ & $116$ sur $120$ & $2$ & $5{,}3$ s & $25{,}9$ s \\
+ & $24$ & $118$ sur $120$ & $1$ & $12{,}5$ s & $103{,}0$ s \\
+ & $36$ & référence & référence & $40{,}0$ s & $400{,}3$ s \\
+\midrule
+Trois sous-stations & $12$ & $21$ sur $25$ & $2$ & $131{,}0$ s & $261{,}0$ s \\
+ & $18$ & $23$ sur $25$ & $1$ & $455{,}8$ s & $993{,}5$ s \\
+ & $24$ & référence & référence & $957{,}3$ s & $1889{,}1$ s \\
+\bottomrule
+\end{tabular}
+\caption{Décision du premier pas de temps de JFLP selon l'horizon fluide, avec les paramètres de cette section.
+\og Même décision\fg{} compte les états où les jours de début et les jours sans pénalités sont les mêmes qu'avec
+l'horizon de référence, et \og Maintenance différente\fg{} ceux où un seul des deux horizons décide une
+maintenance. Pour trois sous-stations, les temps sont ceux des $25$ états calculés avec les trois horizons. Sur les
+$36$ états, une décision prend en moyenne $123{,}5$ s avec $12$ périodes et $559{,}2$ s avec $18$ périodes, avec un
+maximum de $3075$ s. Seize calculs en parallèle, un thread Gurobi chacun, sans réserve de colonnes.}
+\label{tab:horizon-test}
+\end{table}
+
+La plupart des états ne demandent aucune maintenance, et tous les horizons s'accordent alors. Les écarts se
+concentrent sur les états où une maintenance est décidée.
+\begin{itemize}
+  \item Avec une sous-station, l'horizon de $36$ périodes décide une maintenance dans $10$ des $120$ états, et
+  l'horizon de $12$ périodes n'en retrouve que $6$. Dans les $4$ autres, l'horizon de $12$ périodes ne fait rien. Trois
+  de ces états ont un quota épuisé, en positions $7$, $9$ et $11$ du cycle, et l'horizon long répare tout de suite en
+  payant la pénalité. Dans le quatrième, en position $3$ avec un quota plein, l'horizon long répare deux composants avec
+  $15$ jours sans pénalités. Un dernier état garde les mêmes jours de début, mais l'horizon de $36$ périodes déclare
+  $15$ jours sans pénalités au lieu de $30$.
+  \item Avec trois sous-stations, l'horizon de $12$ périodes diffère de celui de $24$ périodes dans $4$ des $25$
+  états. Dans deux états, l'un en position $4$ avec des quotas pleins et l'autre en position $7$ avec des quotas
+  épuisés, il ne répare pas alors que l'horizon long répare. Dans les deux autres, il répare le même composant, mais
+  $15$ jours plus tard dans la période.
+\end{itemize}
+Tous les écarts vont dans le même sens. L'horizon court répare moins, ou plus tard. C'est un effet de fin
+d'horizon. Le LP ne compte aucun coût après sa dernière période, de sorte qu'un composant laissé dégradé en fin
+d'horizon ne coûte rien, et repousser une réparation paraît moins cher qu'il ne l'est. Avec $18$ périodes, le nombre
+d'écarts est divisé par deux environ, pour un temps de calcul multiplié par $3{,}5$ avec trois sous-stations et par
+$4{,}4$ avec une sous-station. Avec $24$ périodes, le temps est multiplié par $7{,}3$ avec trois sous-stations. À
+$38{,}8$ s par décision avec $12$ périodes seul sur la machine, une décision avec $24$ périodes prendrait donc près de
+$5$ minutes, soit environ $8$ heures pour la centaine de décisions nouvelles d'un scénario.
+
+L'horizon de $12$ périodes donne donc la même décision dans la grande majorité des états, mais il retarde une part
+importante des maintenances décidées par un horizon plus long, $4$ sur $10$ avec une sous-station. L'échantillon ne
+contient qu'une dizaine d'états avec une maintenance, et ce test ne dit pas ce que ces retards coûtent. Pour le
+savoir, il faudrait simuler quelques scénarios avec $18$ périodes. Une autre piste est d'ajouter au LP un coût
+terminal, par exemple les valeurs duales de JFLP résolu sur tout l'horizon, comme pour la borne par relaxation
+d'information, ce qui corrigerait l'effet de fin d'horizon sans allonger l'horizon.
+
+\paragraph{Simulation avec un horizon plus long, résultats intermédiaires.} Pour savoir ce que coûtent ces écarts, on
+a simulé une sous-station sur $20$ ans avec des horizons de $12$, $24$ et $36$ périodes, avec les paramètres de cette
+section et les mêmes tirages d'un horizon à l'autre. On peut donc comparer les coûts scénario par scénario. Le calcul a
+été arrêté avant la fin. La table~\ref{tab:horizon-sim} donne les résultats sur les scénarios terminés.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & $12$ périodes & $24$ périodes & $36$ périodes \\
+\midrule
+Scénarios terminés & $1000$ & $307$ & $145$ \\
+Coût moyen & $124{,}67 \pm 2{,}08$ & $131{,}37 \pm 3{,}71$ & $116{,}07 \pm 5{,}20$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Écart avec $12$ périodes, sur les mêmes scénarios}} \\
+Écart moyen & référence & $+3{,}78 \pm 0{,}55$ & $+5{,}64 \pm 0{,}91$ \\
+\quad dont pénalités & référence & $+3{,}74$ & $+5{,}60$ \\
+\quad dont remplacements & référence & $+0{,}03$ & $+0{,}04$ \\
+Scénarios plus chers & & $128$ & $70$ \\
+Scénarios moins chers & & $66$ & $24$ \\
+Scénarios au même coût & & $113$ & $51$ \\
+\bottomrule
+\end{tabular}
+\caption{Coût d'une sous-station sur $20$ ans selon l'horizon fluide, avec les paramètres de cette section,
+résultats intermédiaires. Les écarts sont calculés scénario par scénario, avec les mêmes tirages, sur les scénarios
+terminés avec les deux horizons. Les $\pm$ sont des erreurs standards.}
+\label{tab:horizon-sim}
+\end{table}
+
+Ces résultats sont provisoires, et les scénarios terminés ne sont pas tirés au hasard.
+\begin{itemize}
+  \item Avec $24$ périodes, Gurobi a déclaré à tort le LP infaisable sur deux états, et tous les calculs se sont
+  arrêtés dès qu'un scénario atteignait l'un d'eux. Les $307$ scénarios terminés sont donc ceux qui ne passent par
+  aucun de ces états. Ce problème est corrigé, en résolvant le LP par la méthode barrière sans presolve en dernier
+  recours.
+  \item Avec $36$ périodes, $4$ des $16$ calculs se sont arrêtés de la même façon, et les $145$ scénarios terminés
+  sont surtout les premiers de chaque groupe.
+  \item Sur ces sous-ensembles, le coût moyen avec $12$ périodes vaut $127{,}60$ pour les $307$ scénarios et
+  $110{,}43$ pour les $145$ scénarios, ce qui montre qu'ils ne sont pas représentatifs. Il faut donc comparer les
+  horizons scénario par scénario, et non les coûts moyens des colonnes de la table.
+\end{itemize}
+Sur les mêmes scénarios, un horizon plus long coûte plus cher, de $3{,}8$ avec $24$ périodes et de $5{,}6$ avec $36$
+périodes, et l'écart est nettement plus grand que son erreur standard. Il vient presque entièrement des pénalités.
+C'est cohérent avec le test précédent, où l'horizon long répare plus tôt, souvent avec un quota épuisé et donc en
+payant la pénalité. Le LP juge ces réparations rentables, mais elles ne le sont pas dans la simulation. Un horizon
+plus long ne donne donc pas une meilleure politique, et l'horizon de $12$ périodes semble suffire. Ce résultat reste à
+confirmer sur tous les scénarios.
+
+\paragraph{Calcul sur le cluster, premiers résultats.} La simulation de $1000$ scénarios avec trois sous-stations
+est en cours sur un nœud du cluster, avec les paramètres de cette section, $10$ calculs en parallèle et un thread
+Gurobi chacun. La figure~\ref{fig:schedule-cluster67-three} donne les maintenances du scénario $1$. Il coûte
+$390{,}22$, dont $379{,}50$ de pénalités et $10{,}73$ de remplacements. Il compte $55$ réparations réparties sur $33$
+périodes, dont $17$ pénalisées. Le quota de $30$ jours est souvent épuisé bien avant son renouvellement, parfois
+pendant plus d'un an, et les réparations décidées dans cet intervalle paient la pénalité. Le convertisseur de la
+première sous-station se dégrade à partir de la dixième année et n'est jamais réparé, ce qui s'explique par son coût de
+remplacement élevé. Ce scénario a demandé $6506$ s de calcul.
+
+La table~\ref{tab:cluster67} donne les résultats sur les $67$ scénarios terminés au moment du transfert, les premiers
+de chacun des $10$ groupes de scénarios. Le coût moyen est de $378{,}01 \pm 10{,}59$. Avec une sous-station et les
+mêmes paramètres, il est de $124{,}67 \pm 2{,}08$ sur $1000$ scénarios (table~\ref{tab:horizon-sim}), soit
+$374{,}00 \pm 6{,}23$ pour trois fois une sous-station. L'écart dû au partage des techniciens vaut donc
+$4{,}0 \pm 12{,}3$, ce qui n'est pas significatif à ce stade. Les scénarios ne sont pas tirés avec les mêmes aléas
+qu'à une sous-station, et l'écart ne peut donc pas être calculé scénario par scénario. Une décision prend en
+moyenne $69{,}0$ s, dont $64{,}1$ s de résolution du LP maître et $2{,}1$ s de pricing, avec un maximum de $850$ s,
+et un scénario prend $2{,}2$ heures. À ce rythme, les $1000$ scénarios demandent environ $9$ jours avec $10$ calculs
+en parallèle, un peu moins si les décisions partagées entre les groupes accélèrent les derniers scénarios.
+
+\textcolor{red}{\textbf{Remarque.} Le couplage est faible avec ces paramètres, $4{,}0 \pm 12{,}3$ contre $29{,}7 \pm
+10{,}1$ en section~6.6, car avec un quota de $30$ jours tous les deux ans chaque sous-station n'a des jours sans
+pénalités que dans quelques périodes, de sorte que les sous-stations se disputent rarement l'équipe pour les mêmes
+jours sans pénalités et ne perdent qu'un jour de quota par an et par sous-station, contre quatre en section~6.6.}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Une sous-station & Trois sous-stations \\
+\midrule
+\multicolumn{3}{l}{\textit{JFLP}} \\
+Scénarios terminés & $1000$ & $67$ (en cours) \\
+Coût moyen & $124{,}67 \pm 2{,}08$ & $378{,}01 \pm 10{,}59$ \\
+\quad dont pénalités & & $367{,}46$ \\
+\quad dont remplacements & & $10{,}55$ \\
+Périodes avec au moins une maintenance & & $37{,}85$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Heuristique en deux étapes (2SB)}} \\
+Scénarios & $1000$ & $1000$ \\
+Coût moyen & $148{,}12 \pm 2{,}00$ & $452{,}56 \pm 3{,}49$ \\
+\quad dont pénalités & $145{,}39$ & $444{,}40$ \\
+Écart avec JFLP, mêmes scénarios & $+23{,}46 \pm 0{,}71$ & $+76{,}70 \pm 4{,}50$ ($67$ scénarios) \\
+\midrule
+Temps moyen d'une décision & & $69{,}0$ s \\
+Temps maximum d'une décision & & $850$ s \\
+Temps moyen d'un scénario & & $2{,}2$ h \\
+\bottomrule
+\end{tabular}
+\caption{Résultats intermédiaires du calcul sur le cluster, avec trois sous-stations et les paramètres de cette
+section, comparés à la simulation à une sous-station de la table~\ref{tab:horizon-sim} (horizon de $12$ périodes)
+et à l'heuristique en deux étapes. $10$ calculs en parallèle, un thread Gurobi chacun. Pour l'heuristique, toutes
+les valeurs de $\gamma \in [0,1]$ donnent les mêmes seuils, $\theta = (12, 3, 4, 2, 2, 3, 3)$. L'écart avec JFLP
+est calculé scénario par scénario, avec les mêmes tirages, sur les scénarios terminés avec les deux méthodes. Les
+temps sont ceux de JFLP. Les $\pm$ sont des erreurs standards.}
+\label{tab:cluster67}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{plots/schedules/cluster67_three_poles_scenario1.pdf}
+\caption{Maintenances du scénario $1$ sur $20$ ans, avec trois sous-stations et les paramètres de cette section.}
+\label{fig:schedule-cluster67-three}
+\end{figure}
+
+\paragraph{Tests restants.}
+\begin{itemize}
+  \item Une réserve de colonnes limitée à $200$ colonnes n'a pas été testée. Elle devrait peu jouer, car la réserve
+  est rangée par période du cycle du quota, et les $12$ premières décisions d'un scénario n'en profitent pas.
+  \item Comme le temps est dans les premières résolutions du maître, il faudrait plutôt tester d'autres méthodes de
+  résolution du maître pour ces itérations (simplexe dual, méthode barrière), ou ajouter moins de colonnes par
+  itération au début.
+  \item Réduire la taille du maître reste l'autre piste. On peut fusionner les transitions de probabilité inférieure
+  à $10^{-5}$, regrouper deux par deux les $6$ dernières périodes de l'horizon, ou réduire les $12$ états du
+  convertisseur. Les deux dernières pistes changent le modèle.
+  \item La campagne de $200$ scénarios est arrêtée. Avec une sous-station, $103$ scénarios sont terminés. Le coût
+  moyen est de $117{,}86 \pm 6{,}42$, contre $56{,}59 \pm 2{,}87$ avec le quota annuel
+  (table~\ref{tab:test1-start1}), et $77{,}2\,\%$ des quotas sont entièrement utilisés. Elle est remplacée par la
+  simulation de $1000$ scénarios à une sous-station (table~\ref{tab:horizon-sim}) et par le calcul en cours sur le
+  cluster avec trois sous-stations (table~\ref{tab:cluster67}).
+\end{itemize}
+
+\end{document}

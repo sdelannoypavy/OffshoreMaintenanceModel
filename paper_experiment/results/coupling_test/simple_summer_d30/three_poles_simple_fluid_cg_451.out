@@ -1,0 +1,74 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles_simple scenarios 451..475  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 451 (451..475)  cost 2440.75  maintenances 165  303s
+policy cache: 2317 decisions copied from the other chunks
+scenario 452 (451..475)  cost 1909.38  maintenances 139  190s
+policy cache: 2103 decisions copied from the other chunks
+scenario 453 (451..475)  cost 2558.12  maintenances 172  236s
+policy cache: 2248 decisions copied from the other chunks
+scenario 454 (451..475)  cost 2732.88  maintenances 162  235s
+policy cache: 2334 decisions copied from the other chunks
+scenario 455 (451..475)  cost 2740.38  maintenances 166  241s
+policy cache: 2261 decisions copied from the other chunks
+scenario 456 (451..475)  cost 2485.50  maintenances 150  240s
+policy cache: 2183 decisions copied from the other chunks
+scenario 457 (451..475)  cost 2290.25  maintenances 147  241s
+policy cache: 2143 decisions copied from the other chunks
+scenario 458 (451..475)  cost 2477.00  maintenances 157  255s
+policy cache: 2219 decisions copied from the other chunks
+scenario 459 (451..475)  cost 2287.25  maintenances 156  330s
+policy cache: 2198 decisions copied from the other chunks
+scenario 460 (451..475)  cost 1968.62  maintenances 148  389s
+policy cache: 2509 decisions copied from the other chunks
+scenario 461 (451..475)  cost 2461.12  maintenances 139  409s
+policy cache: 2188 decisions copied from the other chunks
+scenario 462 (451..475)  cost 2478.38  maintenances 154  440s
+policy cache: 2309 decisions copied from the other chunks
+scenario 463 (451..475)  cost 2289.00  maintenances 158  450s
+policy cache: 2145 decisions copied from the other chunks
+scenario 464 (451..475)  cost 1975.12  maintenances 147  1052s
+policy cache: 2238 decisions copied from the other chunks
+scenario 465 (451..475)  cost 2119.50  maintenances 146  432s
+policy cache: 2411 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 15 scenarios already complete
+  cache loaded: 35673 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_451_policy.csv
+policy cache: 37579 decisions (1906 copied from the other chunks)
+  cache loaded: 37579 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_451_policy.csv
+fluid_cg three_poles_simple scenarios 451..475  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 466 (451..475)  cost 2439.00  maintenances 157  131s
+policy cache: 727 decisions copied from the other chunks
+scenario 467 (451..475)  cost 2492.38  maintenances 169  238s
+policy cache: 2204 decisions copied from the other chunks
+scenario 468 (451..475)  cost 2226.75  maintenances 152  208s
+policy cache: 2377 decisions copied from the other chunks
+scenario 469 (451..475)  cost 2046.25  maintenances 145  180s
+policy cache: 2045 decisions copied from the other chunks
+scenario 470 (451..475)  cost 2230.75  maintenances 167  208s
+policy cache: 2309 decisions copied from the other chunks
+scenario 471 (451..475)  cost 2325.38  maintenances 155  197s
+policy cache: 2160 decisions copied from the other chunks
+scenario 472 (451..475)  cost 2439.12  maintenances 150  201s
+policy cache: 2002 decisions copied from the other chunks
+scenario 473 (451..475)  cost 2271.38  maintenances 148  212s
+policy cache: 2106 decisions copied from the other chunks
+scenario 474 (451..475)  cost 2616.88  maintenances 144  240s
+policy cache: 2149 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 24 scenarios already complete
+  cache loaded: 56582 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_451_policy.csv
+policy cache: 57300 decisions (718 copied from the other chunks)
+  cache loaded: 57300 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_451_policy.csv
+fluid_cg three_poles_simple scenarios 451..475  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 475 (451..475)  cost 2740.88  maintenances 165  297s
+done

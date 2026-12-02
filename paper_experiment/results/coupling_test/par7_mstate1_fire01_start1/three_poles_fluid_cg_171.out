@@ -1,0 +1,10 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 15621 decisions (15621 copied from the other chunks)
+  cache loaded: 15621 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_171_policy.csv
+fluid_cg three_poles scenarios 171..180  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 12 decisions copied from the other chunks
+scenario 171 (171..180)  cost 215.43  maintenances 58  3523s
+policy cache: 1058 decisions copied from the other chunks

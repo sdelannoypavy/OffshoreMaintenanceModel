@@ -83,6 +83,7 @@
 \newlabel{fig:mdp-structure}{{3}{9}{One time step of the offshore substations maintenance MDP}{figure.caption.14}{}}
 \citation{parmentier2019integer}
 \citation{puterman1994}
+\citation{puterman1994}
 \citation{wainwright2008graphical}
 \citation{parmentier2019integer}
 \@writefile{toc}{\contentsline {section}{\numberline {3}Fluid approximations}{10}{section.3}\protected@file@percent }
@@ -95,64 +96,68 @@
 \newlabel{eq:LP1-initial}{{12c}{10}{Exact LP}{equation.3.12c}{}}
 \newlabel{eq:LP1-flow}{{12d}{10}{Exact LP}{equation.3.12d}{}}
 \newlabel{eq:LP1-nonneg}{{12e}{10}{Exact LP}{equation.3.12e}{}}
+\newlabel{prop:lp1-exact}{{3}{10}{\cite {puterman1994}}{proposition.3}{}}
 \citation{wainwright2008graphical}
 \citation{parmentier2019integer}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Bayesian network framework}{11}{subsection.3.2}\protected@file@percent }
 \newlabel{sec:dag}{{3.2}{11}{Bayesian network framework}{subsection.3.2}{}}
 \newlabel{sec:marginal-polytopes}{{3.2}{11}{Bayesian network framework}{subsection.3.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{DAG of the trajectory.}{11}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Directed acyclic graph of the trajectory.}{11}{section*.15}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Cliques and marginals.}{11}{section*.16}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Marginal polytope.}{11}{section*.17}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Local polytope.}{11}{section*.18}\protected@file@percent }
 \citation{parmentier2019integer}
-\citation{wainwright2008graphical}
+\citation{parmentier2019integer}
+\citation{parmentier2019integer}
+\citation{parmentier2019integer}
 \@writefile{toc}{\contentsline {paragraph}{Rooted junction tree and exactness.}{12}{section*.19}\protected@file@percent }
-\newlabel{def:rjt}{{3}{12}{Rooted junction tree~\cite {parmentier2019integer}}{proposition.3}{}}
-\newlabel{thm:rjt}{{4}{12}{\cite [Theorem~2]{parmentier2019integer}}{proposition.4}{}}
+\newlabel{def:rjt}{{4}{12}{Rooted junction tree~\cite {parmentier2019integer}}{proposition.4}{}}
+\newlabel{thm:rjt}{{5}{12}{\cite [Theorems~2 and~4]{parmentier2019integer}}{proposition.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The exact LP as a local polytope}{12}{subsection.3.3}\protected@file@percent }
 \newlabel{sec:exact-local}{{3.3}{12}{The exact LP as a local polytope}{subsection.3.3}{}}
 \newlabel{lem:chain-rjt}{{1}{12}{}{lemma.1}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces The cliques of the exact LP. An edge links two consecutive cliques and is labeled by the state they share.}}{12}{figure.caption.20}\protected@file@percent }
 \newlabel{fig:clique-chain}{{4}{12}{The cliques of the exact LP. An edge links two consecutive cliques and is labeled by the state they share}{figure.caption.20}{}}
-\newlabel{prop:exact-marginal}{{5}{12}{}{proposition.5}{}}
-\newlabel{cor:exact-lp}{{6}{12}{}{proposition.6}{}}
-\citation{bertsimas2016}
-\citation{AdelmanMersereau2008}
+\citation{parmentier2019integer}
+\newlabel{prop:exact-marginal}{{6}{13}{}{proposition.6}{}}
+\newlabel{cor:exact-lp}{{7}{13}{}{proposition.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Intractability and approximation strategy}{13}{subsection.3.4}\protected@file@percent }
 \newlabel{sec:approx-strategy}{{3.4}{13}{Intractability and approximation strategy}{subsection.3.4}{}}
 \@writefile{toc}{\contentsline {paragraph}{Why the exact LP is intractable.}{13}{section*.21}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Approximation strategy.}{13}{section*.22}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Clique graph.}{13}{section*.24}\protected@file@percent }
-\newlabel{prop:no-rjt}{{7}{13}{}{proposition.7}{}}
+\citation{bertsimas2016}
+\citation{AdelmanMersereau2008}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces The four fluid approximations, according to the decomposition of the MDP into subsystems (rows) and to the sufficient statistic of the joint action (columns).}}{14}{table.caption.23}\protected@file@percent }
 \newlabel{tab:approximations}{{2}{14}{The four fluid approximations, according to the decomposition of the MDP into subsystems (rows) and to the sufficient statistic of the joint action (columns)}{table.caption.23}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Clique graph of the Joint fluid LP, for two components of the same substation $s$. The node $B_t$ stands for the joint action clique $\{B_t, A_{1,t}, \ldots  , A_{M,t}\}$. An edge links two cliques that share variables, and is labeled by these variables.}}{14}{figure.caption.25}\protected@file@percent }
-\newlabel{fig:non-tree-graph}{{5}{14}{Clique graph of the Joint fluid LP, for two components of the same substation $s$. The node $B_t$ stands for the joint action clique $\{B_t, A_{1,t}, \ldots , A_{M,t}\}$. An edge links two cliques that share variables, and is labeled by these variables}{figure.caption.25}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Joint fluid LP}{14}{subsection.3.5}\protected@file@percent }
 \newlabel{sec:full-fluid}{{3.5}{14}{Joint fluid LP}{subsection.3.5}{}}
-\@writefile{toc}{\contentsline {paragraph}{Cliques and marginals.}{14}{section*.26}\protected@file@percent }
-\newlabel{sec:intro-approx}{{3.5}{14}{Cost approximation}{section*.28}{}}
-\@writefile{toc}{\contentsline {paragraph}{Cost approximation.}{14}{section*.28}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Cliques, sufficient statistics and marginals of the Joint fluid LP, for every component $m \in [M]$. The Compact fluid LP uses the statistic $B_t$ and the marginal $\bar  b_t$ for the joint action cliques, at every $t \in [T]$, and its local cliques start at $t = 1$ (Section~\ref {sec:compact}).}}{15}{table.caption.27}\protected@file@percent }
-\newlabel{tab:subsets-joint}{{3}{15}{Cliques, sufficient statistics and marginals of the Joint fluid LP, for every component $m \in [M]$. The Compact fluid LP uses the statistic $B_t$ and the marginal $\bar b_t$ for the joint action cliques, at every $t \in [T]$, and its local cliques start at $t = 1$ (Section~\ref {sec:compact})}{table.caption.27}{}}
-\newlabel{tab:subsets-compact}{{3}{15}{Cliques, sufficient statistics and marginals of the Joint fluid LP, for every component $m \in [M]$. The Compact fluid LP uses the statistic $B_t$ and the marginal $\bar b_t$ for the joint action cliques, at every $t \in [T]$, and its local cliques start at $t = 1$ (Section~\ref {sec:compact})}{table.caption.27}{}}
-\newlabel{eq:intro-maintenance-cost}{{13}{15}{Cost approximation}{equation.3.13}{}}
-\newlabel{eq:intro-failure-cost}{{14}{15}{Cost approximation}{equation.3.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Cliques and marginals.}{14}{section*.24}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Cliques, sufficient statistics and marginals of the Joint fluid LP, for every component $m \in [M]$. The Compact fluid LP uses the statistic $B_t$ and the marginal $\bar  b_t$ for the joint action cliques, at every $t \in [T]$, and its local cliques start at $t = 1$ (Section~\ref {sec:compact}).}}{14}{table.caption.25}\protected@file@percent }
+\newlabel{tab:subsets-joint}{{3}{14}{Cliques, sufficient statistics and marginals of the Joint fluid LP, for every component $m \in [M]$. The Compact fluid LP uses the statistic $B_t$ and the marginal $\bar b_t$ for the joint action cliques, at every $t \in [T]$, and its local cliques start at $t = 1$ (Section~\ref {sec:compact})}{table.caption.25}{}}
+\newlabel{tab:subsets-compact}{{3}{14}{Cliques, sufficient statistics and marginals of the Joint fluid LP, for every component $m \in [M]$. The Compact fluid LP uses the statistic $B_t$ and the marginal $\bar b_t$ for the joint action cliques, at every $t \in [T]$, and its local cliques start at $t = 1$ (Section~\ref {sec:compact})}{table.caption.25}{}}
+\newlabel{sec:intro-approx}{{3.5}{14}{Cost approximation}{section*.26}{}}
+\@writefile{toc}{\contentsline {paragraph}{Cost approximation.}{14}{section*.26}\protected@file@percent }
+\newlabel{eq:intro-maintenance-cost}{{13}{14}{Cost approximation}{equation.3.13}{}}
+\newlabel{eq:intro-failure-cost}{{14}{14}{Cost approximation}{equation.3.14}{}}
 \newlabel{eq:cost_approx}{{15}{15}{Cost approximation}{equation.3.15}{}}
 \newlabel{eq:intro-cost-approx}{{16}{15}{Cost approximation}{equation.3.16}{}}
 \newlabel{eq:cost_approx_expectation}{{17}{15}{Cost approximation}{equation.3.17}{}}
+\@writefile{toc}{\contentsline {paragraph}{Joint fluid LP.}{15}{section*.27}\protected@file@percent }
+\newlabel{eq:fluid}{{18}{15}{Joint fluid LP}{equation.3.18}{}}
+\newlabel{eq:fluid-obj}{{18a}{15}{Joint fluid LP}{equation.3.18a}{}}
+\newlabel{eq:fluid-first}{{18b}{15}{Joint fluid LP}{equation.3.18b}{}}
+\newlabel{eq:fluid-initial}{{18c}{15}{Joint fluid LP}{equation.3.18c}{}}
+\newlabel{eq:fluid-flow}{{18d}{15}{Joint fluid LP}{equation.3.18d}{}}
+\newlabel{eq:fluid-consistency}{{18e}{15}{Joint fluid LP}{equation.3.18e}{}}
+\newlabel{eq:fluid-copies}{{18f}{15}{Joint fluid LP}{equation.3.18f}{}}
+\newlabel{eq:fluid-nonneg}{{18g}{15}{Joint fluid LP}{equation.3.18g}{}}
+\newlabel{prop:fluid-relaxation}{{8}{15}{}{proposition.8}{}}
+\newlabel{eq:fluid-change}{{19}{15}{}{equation.3.19}{}}
 \citation{desrosiers2005primer}
-\@writefile{toc}{\contentsline {paragraph}{Joint fluid LP.}{16}{section*.29}\protected@file@percent }
-\newlabel{eq:fluid}{{18}{16}{Joint fluid LP}{equation.3.18}{}}
-\newlabel{eq:fluid-obj}{{18a}{16}{Joint fluid LP}{equation.3.18a}{}}
-\newlabel{eq:fluid-first}{{18b}{16}{Joint fluid LP}{equation.3.18b}{}}
-\newlabel{eq:fluid-initial}{{18c}{16}{Joint fluid LP}{equation.3.18c}{}}
-\newlabel{eq:fluid-flow}{{18d}{16}{Joint fluid LP}{equation.3.18d}{}}
-\newlabel{eq:fluid-consistency}{{18e}{16}{Joint fluid LP}{equation.3.18e}{}}
-\newlabel{eq:fluid-copies}{{18f}{16}{Joint fluid LP}{equation.3.18f}{}}
-\newlabel{eq:fluid-nonneg}{{18g}{16}{Joint fluid LP}{equation.3.18g}{}}
-\newlabel{prop:fluid-relaxation}{{8}{16}{}{proposition.8}{}}
-\newlabel{eq:fluid-change}{{19}{16}{}{equation.3.19}{}}
+\@writefile{toc}{\contentsline {paragraph}{Clique graph.}{16}{section*.28}\protected@file@percent }
+\newlabel{prop:no-rjt}{{9}{16}{}{proposition.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Clique graph of the Joint fluid LP, for two components of the same substation $s$. The node $B_t$ stands for the joint action clique $\{B_t, A_{1,t}, \ldots  , A_{M,t}\}$. An edge links two cliques that share variables, and is labeled by these variables.}}{16}{figure.caption.29}\protected@file@percent }
+\newlabel{fig:non-tree-graph}{{5}{16}{Clique graph of the Joint fluid LP, for two components of the same substation $s$. The node $B_t$ stands for the joint action clique $\{B_t, A_{1,t}, \ldots , A_{M,t}\}$. An edge links two cliques that share variables, and is labeled by these variables}{figure.caption.29}{}}
 \newlabel{sec:column-generation}{{3.5}{16}{Column generation}{section*.30}{}}
 \@writefile{toc}{\contentsline {paragraph}{Column generation.}{16}{section*.30}\protected@file@percent }
 \newlabel{eq:pricing-first}{{20}{17}{Column generation}{equation.3.20}{}}
@@ -170,7 +175,7 @@
 \citation{gast2022lpupdate}
 \citation{mayne2000}
 \citation{rawlings2017}
-\newlabel{prop:compactLP}{{9}{18}{}{proposition.9}{}}
+\newlabel{prop:compactLP}{{10}{18}{}{proposition.10}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Fluid LPs with a quota subsystem}{18}{subsection.3.7}\protected@file@percent }
 \newlabel{sec:quota-subsystem}{{3.7}{18}{Fluid LPs with a quota subsystem}{subsection.3.7}{}}
 \@writefile{toc}{\contentsline {paragraph}{Cliques and marginals.}{18}{section*.31}\protected@file@percent }
@@ -198,7 +203,7 @@
 \newlabel{eq:order-k-nested}{{24}{20}{Order $k$}{equation.4.24}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Lift-and-project inequalities}{20}{subsection.4.2}\protected@file@percent }
 \newlabel{sec:lift-and-project}{{4.2}{20}{Lift-and-project inequalities}{subsection.4.2}{}}
-\newlabel{prop:lift-cut}{{10}{20}{A lift-and-project cut}{proposition.10}{}}
+\newlabel{prop:lift-cut}{{11}{20}{A lift-and-project cut}{proposition.11}{}}
 \newlabel{eq:lift-cut}{{{C}}{20}{A lift-and-project cut}{AMS.40}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Numerical experiments}{21}{section.5}\protected@file@percent }
 \newlabel{sec:numerics}{{5}{21}{Numerical experiments}{section.5}{}}
@@ -334,10 +339,10 @@
 \newlabel{eq:dmdp-fluid-consistency}{{31d}{32}{Application to decomposable MDPs}{equation.E.31d}{}}
 \newlabel{eq:dmdp-fluid-nonneg}{{31e}{32}{Application to decomposable MDPs}{equation.E.31e}{}}
 \@writefile{toc}{\contentsline {paragraph}{The fluid approximation can be arbitrarily bad.}{32}{section*.58}\protected@file@percent }
-\newlabel{ex:heterogeneous-mismatch}{{11}{33}{A family of D-MDPs with homogeneous subsystems}{proposition.11}{}}
-\newlabel{prop:arbitrary-large}{{12}{33}{}{proposition.12}{}}
+\newlabel{ex:heterogeneous-mismatch}{{12}{33}{A family of D-MDPs with homogeneous subsystems}{proposition.12}{}}
+\newlabel{prop:arbitrary-large}{{13}{33}{}{proposition.13}{}}
 \@writefile{toc}{\contentsline {paragraph}{Improving the approximation.}{33}{section*.59}\protected@file@percent }
-\newlabel{prop:pairwise-gap}{{13}{33}{}{proposition.13}{}}
+\newlabel{prop:pairwise-gap}{{14}{33}{}{proposition.14}{}}
 \newlabel{eq:pairwise-fluid}{{32}{33}{Improving the approximation}{equation.E.32}{}}
 \newlabel{eq:pairwise-fluid-obj}{{32a}{33}{Improving the approximation}{equation.E.32a}{}}
 \newlabel{eq:pairwise-fluid-initial}{{32b}{33}{Improving the approximation}{equation.E.32b}{}}
@@ -346,5 +351,5 @@
 \newlabel{eq:pairwise-fluid-marg1}{{32e}{33}{Improving the approximation}{equation.E.32e}{}}
 \newlabel{eq:pairwise-fluid-joint}{{32f}{33}{Improving the approximation}{equation.E.32f}{}}
 \newlabel{eq:pairwise-fluid-nonneg}{{32g}{33}{Improving the approximation}{equation.E.32g}{}}
-\newlabel{prop:lift-cut-closes-gap}{{14}{34}{}{proposition.14}{}}
+\newlabel{prop:lift-cut-closes-gap}{{15}{34}{}{proposition.15}{}}
 \gdef \@abspage@last{35}

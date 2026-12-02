@@ -1,0 +1,37 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 1..10  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..10)  cost 127.38  maintenances 89  890s
+policy cache: 2048 decisions copied from the other chunks
+scenario 2 (1..10)  cost 180.62  maintenances 80  1030s
+policy cache: 1731 decisions copied from the other chunks
+scenario 3 (1..10)  cost 154.12  maintenances 88  1238s
+policy cache: 1931 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 4 (1..10)  cost 158.00  maintenances 93  1274s
+policy cache: 2054 decisions copied from the other chunks
+scenario 5 (1..10)  cost 233.37  maintenances 91  1272s
+policy cache: 1852 decisions copied from the other chunks
+scenario 6 (1..10)  cost 209.75  maintenances 90  1176s
+policy cache: 1726 decisions copied from the other chunks
+scenario 7 (1..10)  cost 240.75  maintenances 89  1298s
+policy cache: 1614 decisions copied from the other chunks
+scenario 8 (1..10)  cost 190.00  maintenances 83  2438s
+policy cache: 1624 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 8 scenarios already complete
+  cache loaded: 15397 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_1_policy.csv
+policy cache: 15444 decisions (47 copied from the other chunks)
+  cache loaded: 15444 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_1_policy.csv
+fluid_cg three_poles scenarios 1..10  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 9 (1..10)  cost 240.62  maintenances 89  913s
+policy cache: 1770 decisions copied from the other chunks
+scenario 10 (1..10)  cost 262.25  maintenances 84  1064s
+done

@@ -1,0 +1,56 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 12378 decisions (12378 copied from the other chunks)
+  cache loaded: 12378 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_241_policy.csv
+fluid_cg two_poles scenarios 241..260  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 241 (241..260)  cost 101.25  maintenances 46  279s
+policy cache: 633 decisions copied from the other chunks
+scenario 242 (241..260)  cost 73.87  maintenances 52  129s
+policy cache: 445 decisions copied from the other chunks
+scenario 243 (241..260)  cost 114.12  maintenances 51  122s
+policy cache: 448 decisions copied from the other chunks
+scenario 244 (241..260)  cost 45.75  maintenances 46  20s
+policy cache: 116 decisions copied from the other chunks
+scenario 245 (241..260)  cost 51.62  maintenances 47  185s
+policy cache: 450 decisions copied from the other chunks
+scenario 246 (241..260)  cost 129.25  maintenances 44  147s
+policy cache: 392 decisions copied from the other chunks
+scenario 247 (241..260)  cost 22.75  maintenances 50  358s
+policy cache: 778 decisions copied from the other chunks
+scenario 248 (241..260)  cost 158.62  maintenances 50  231s
+policy cache: 457 decisions copied from the other chunks
+scenario 249 (241..260)  cost 89.12  maintenances 45  387s
+policy cache: 658 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 9 scenarios already complete
+  cache loaded: 17111 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_241_policy.csv
+policy cache: 17724 decisions (613 copied from the other chunks)
+  cache loaded: 17724 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_241_policy.csv
+fluid_cg two_poles scenarios 241..260  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 250 (241..260)  cost 141.00  maintenances 49  153s
+policy cache: 332 decisions copied from the other chunks
+scenario 251 (241..260)  cost 59.87  maintenances 43  109s
+policy cache: 320 decisions copied from the other chunks
+scenario 252 (241..260)  cost 142.75  maintenances 53  386s
+policy cache: 951 decisions copied from the other chunks
+scenario 253 (241..260)  cost 196.50  maintenances 54  376s
+policy cache: 914 decisions copied from the other chunks
+scenario 254 (241..260)  cost 23.50  maintenances 50  335s
+policy cache: 853 decisions copied from the other chunks
+scenario 255 (241..260)  cost 85.00  maintenances 45  91s
+policy cache: 309 decisions copied from the other chunks
+scenario 256 (241..260)  cost 62.12  maintenances 48  196s
+policy cache: 528 decisions copied from the other chunks
+scenario 257 (241..260)  cost 144.50  maintenances 55  401s
+policy cache: 1173 decisions copied from the other chunks
+scenario 258 (241..260)  cost 154.00  maintenances 47  233s
+policy cache: 765 decisions copied from the other chunks
+scenario 259 (241..260)  cost 69.75  maintenances 47  160s
+policy cache: 544 decisions copied from the other chunks
+scenario 260 (241..260)  cost 59.50  maintenances 49  454s
+done

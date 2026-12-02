@@ -1,0 +1,132 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+state 31 H 12  0.4s  LP 21.7625  start 0-0-0-0-0-0-0
+state 32 H 12  1.0s  LP 6.8055  start 0-0-0-0-0-0-0
+state 33 H 12  0.5s  LP 13.5009  start 0-0-0-0-0-0-0
+state 34 H 12  0.4s  LP 20.5083  start 0-0-0-0-0-0-0
+state 35 H 12  0.5s  LP 13.5010  start 0-0-0-0-0-0-0
+state 36 H 12  1.4s  LP 6.8054  start 0-0-0-0-0-0-0
+state 37 H 12  1.2s  LP 6.8055  start 0-0-0-0-0-0-0
+state 38 H 12  1.0s  LP 6.8055  start 0-0-0-0-0-0-0
+state 39 H 12  1.2s  LP 6.8055  start 0-0-0-0-0-0-0
+state 40 H 12  1.2s  LP 6.8055  start 0-0-0-0-0-0-0
+state 41 H 12  0.3s  LP 18.3236  start 0-0-0-0-0-0-0
+state 42 H 12  0.6s  LP 12.1859  start 0-0-0-0-0-0-0
+state 43 H 12  0.3s  LP 21.5032  start 0-0-0-0-0-0-0
+state 44 H 12  0.5s  LP 12.1858  start 0-0-0-0-0-0-0
+state 45 H 12  1.4s  LP 6.5963  start 0-0-0-0-0-0-0
+state 46 H 12  1.1s  LP 6.1381  start 0-0-0-0-0-0-0
+state 47 H 12  1.6s  LP 6.1389  start 0-0-0-0-0-0-0
+state 48 H 12  2.7s  LP 6.1383  start 0-0-0-0-0-0-0
+state 49 H 12  1.4s  LP 6.1383  start 0-0-0-0-0-0-0
+state 50 H 12  0.3s  LP 21.5031  start 0-0-0-0-0-0-0
+state 51 H 12  0.9s  LP 5.7658  start 0-0-0-0-0-0-0
+state 52 H 12  0.5s  LP 46.6514  start 0-0-0-0-1-0-0
+state 53 H 12  0.4s  LP 16.4014  start 0-0-0-0-0-0-0
+state 54 H 12  0.9s  LP 11.5510  start 0-0-0-0-0-0-0
+state 55 H 12  1.2s  LP 6.1413  start 0-0-0-0-0-0-0
+state 56 H 12  0.6s  LP 15.2341  start 0-0-0-0-0-0-0
+state 57 H 12  0.9s  LP 5.7658  start 0-0-0-0-0-0-0
+state 58 H 12  0.5s  LP 16.4014  start 0-0-0-0-0-0-0
+state 59 H 12  0.5s  LP 16.4014  start 0-0-0-0-0-0-0
+state 60 H 12  1.3s  LP 9.6634  start 0-0-0-0-0-0-0
+state 31 H 18  1.4s  LP 31.3258  start 0-0-0-0-0-0-0
+state 32 H 18  4.0s  LP 13.6489  start 0-0-0-0-0-0-0
+state 33 H 18  1.9s  LP 21.0790  start 0-0-0-0-0-0-0
+state 34 H 18  1.4s  LP 29.4187  start 0-0-0-0-0-0-0
+state 35 H 18  2.6s  LP 21.0791  start 0-0-0-0-0-0-0
+state 36 H 18  5.9s  LP 13.6489  start 0-0-0-0-0-0-0
+state 37 H 18  3.2s  LP 13.6490  start 0-0-0-0-0-0-0
+state 38 H 18  3.8s  LP 13.6489  start 0-0-0-0-0-0-0
+state 39 H 18  3.9s  LP 13.6489  start 0-0-0-0-0-0-0
+state 40 H 18  3.7s  LP 13.6489  start 0-0-0-0-0-0-0
+state 41 H 18  1.7s  LP 28.2038  start 0-0-0-0-0-0-0
+state 42 H 18  3.0s  LP 20.5359  start 0-0-0-0-0-0-0
+state 43 H 18  1.3s  LP 32.6509  start 0-0-0-0-0-0-0
+state 44 H 18  2.5s  LP 20.5359  start 0-0-0-0-0-0-0
+state 45 H 18  3.7s  LP 14.4228  start 0-0-0-0-0-0-0
+state 46 H 18  4.4s  LP 13.7940  start 0-0-0-0-0-0-0
+state 47 H 18  6.0s  LP 13.8004  start 0-0-0-0-0-0-0
+state 48 H 18  4.0s  LP 13.7938  start 0-0-0-0-0-0-0
+state 49 H 18  19.3s  LP 13.7941  start 0-0-0-0-0-0-0
+  LP solved after a numerical failure, with ["Presolve" => 0]
+state 50 H 18  2.8s  LP 32.6510  start 0-0-0-0-0-0-0
+state 51 H 18  2.8s  LP 14.1640  start 0-0-0-0-0-0-0
+state 52 H 18  1.6s  LP 57.2839  start 0-0-0-0-1-0-0
+state 53 H 18  2.8s  LP 27.0339  start 0-0-0-0-0-0-0
+state 54 H 18  6.4s  LP 20.7322  start 0-0-0-0-0-0-0
+state 55 H 18  4.4s  LP 14.6875  start 0-0-0-0-0-0-0
+state 56 H 18  3.1s  LP 25.3729  start 0-0-0-0-0-0-0
+state 57 H 18  2.5s  LP 14.1640  start 0-0-0-0-0-0-0
+state 58 H 18  1.8s  LP 27.0339  start 0-0-0-0-0-0-0
+state 59 H 18  2.0s  LP 27.0337  start 0-0-0-0-0-0-0
+state 60 H 18  3.7s  LP 18.7406  start 0-0-0-0-0-0-0
+state 31 H 24  23.8s  LP 40.0071  start 0-0-0-0-0-0-0
+  LP solved after a numerical failure, with ["Presolve" => 0]
+state 32 H 24  6.6s  LP 21.1148  start 0-0-0-0-0-0-0
+state 33 H 24  6.1s  LP 28.6842  start 0-0-0-0-0-0-0
+state 34 H 24  4.7s  LP 37.6739  start 0-0-0-0-0-0-0
+state 35 H 24  6.4s  LP 28.6845  start 0-0-0-0-0-0-0
+state 36 H 24  10.1s  LP 21.1145  start 0-0-0-0-0-0-0
+state 37 H 24  9.5s  LP 21.1146  start 0-0-0-0-0-0-0
+  LP solved after a numerical failure, with ["Presolve" => 0]
+state 38 H 24  7.2s  LP 21.1148  start 0-0-0-0-0-0-0
+  LP solved after a numerical failure, with ["Presolve" => 0]
+state 39 H 24  7.1s  LP 21.1148  start 0-0-0-0-0-0-0
+  LP solved after a numerical failure, with ["Presolve" => 0]
+state 40 H 24  7.5s  LP 21.1148  start 0-0-0-0-0-0-0
+state 41 H 24  8.3s  LP 35.3039  start 0-0-0-0-0-0-0
+state 42 H 24  7.0s  LP 27.1584  start 0-0-0-0-0-0-0
+state 43 H 24  5.4s  LP 40.6626  start 0-0-0-0-0-0-0
+state 44 H 24  103.0s  LP 27.1584  start 0-0-0-0-0-0-0
+state 45 H 24  8.4s  LP 21.0721  start 0-0-0-0-0-0-0
+state 46 H 24  8.5s  LP 20.3294  start 0-0-0-0-0-0-0
+state 47 H 24  9.7s  LP 20.3507  start 0-0-0-0-0-0-0
+state 48 H 24  5.9s  LP 20.3294  start 0-0-0-0-0-0-0
+state 49 H 24  11.5s  LP 20.3295  start 0-0-0-0-0-0-0
+state 50 H 24  8.7s  LP 40.6627  start 0-0-0-0-0-0-0
+state 51 H 24  7.9s  LP 19.9086  start 0-0-0-0-0-0-0
+state 52 H 24  5.3s  LP 63.4151  start 0-0-0-0-1-0-0
+state 53 H 24  4.8s  LP 33.1650  start 0-0-0-0-0-0-0
+state 54 H 24  7.7s  LP 26.6177  start 0-0-0-0-0-0-0
+state 55 H 24  9.3s  LP 20.5072  start 0-0-0-0-0-0-0
+state 56 H 24  6.1s  LP 31.4708  start 0-0-0-0-0-0-0
+state 57 H 24  7.0s  LP 19.9086  start 0-0-0-0-0-0-0
+state 58 H 24  5.9s  LP 33.1651  start 0-0-0-0-0-0-0
+state 59 H 24  7.2s  LP 33.1653  start 0-0-0-0-0-0-0
+state 60 H 24  8.8s  LP 24.6794  start 0-0-0-0-0-0-0
+state 31 H 36  36.9s  LP 55.6991  start 0-0-0-0-0-0-0
+state 32 H 36  21.4s  LP 36.3286  start 0-0-0-0-0-0-0
+state 33 H 36  20.9s  LP 43.9391  start 0-0-0-0-0-0-0
+state 34 H 36  50.3s  LP 53.1032  start 0-0-0-0-0-0-0
+state 35 H 36  16.5s  LP 43.9392  start 0-0-0-0-0-0-0
+state 36 H 36  26.9s  LP 36.3282  start 0-0-0-0-0-0-0
+state 37 H 36  26.8s  LP 36.3285  start 0-0-0-0-0-0-0
+state 38 H 36  23.2s  LP 36.3286  start 0-0-0-0-0-0-0
+state 39 H 36  21.5s  LP 36.3286  start 0-0-0-0-0-0-0
+state 40 H 36  20.7s  LP 36.3286  start 0-0-0-0-0-0-0
+state 41 H 36  16.5s  LP 50.7157  start 0-0-0-0-0-0-0
+state 42 H 36  17.4s  LP 42.3991  start 0-0-0-0-0-0-0
+state 43 H 36  51.3s  LP 56.8172  start 0-0-0-0-0-0-0
+state 44 H 36  23.9s  LP 42.3990  start 0-0-0-0-0-0-0
+state 45 H 36  104.6s  LP 36.3163  start 0-0-0-0-0-0-0
+state 46 H 36  30.7s  LP 35.5368  start 0-0-0-0-0-0-0
+state 47 H 36  96.1s  LP 35.6445  start 0-0-0-0-0-0-0
+state 48 H 36  21.9s  LP 35.5371  start 0-0-0-0-0-0-0
+state 49 H 36  50.3s  LP 35.5369  start 0-0-0-0-0-0-0
+state 50 H 36  17.6s  LP 56.8172  start 0-0-0-0-0-0-0
+state 51 H 36  37.1s  LP 35.1140  start 0-0-0-0-0-0-0
+state 52 H 36  52.6s  LP 78.8049  start 0-0-0-0-1-0-0
+state 53 H 36  25.4s  LP 48.5549  start 0-0-0-0-0-0-0
+  LP solved after a numerical failure, with ["Presolve" => 0]
+state 54 H 36  21.2s  LP 41.8790  start 0-0-0-0-0-0-0
+state 55 H 36  67.7s  LP 35.7370  start 0-0-0-0-0-0-0
+state 56 H 36  23.3s  LP 46.8372  start 0-0-0-0-0-0-0
+state 57 H 36  37.7s  LP 35.1140  start 0-0-0-0-0-0-0
+state 58 H 36  15.2s  LP 48.5548  start 0-0-0-0-0-0-0
+state 59 H 36  27.0s  LP 48.5580  start 0-0-0-0-0-0-0
+  LP solved after a numerical failure, with ["Presolve" => 0]
+state 60 H 36  34.9s  LP 39.9531  start 0-0-0-0-0-0-0
+done

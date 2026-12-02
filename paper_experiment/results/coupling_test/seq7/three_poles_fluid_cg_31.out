@@ -1,0 +1,35 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 31..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 31 (31..40)  cost 195.37  maintenances 76  1452s
+policy cache: 1831 decisions copied from the other chunks
+scenario 32 (31..40)  cost 89.00  maintenances 76  2215s
+policy cache: 2039 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4153 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_31_policy.csv
+policy cache: 5294 decisions (1141 copied from the other chunks)
+  cache loaded: 5294 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_31_policy.csv
+fluid_cg three_poles scenarios 31..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 33 (31..40)  cost 149.62  maintenances 82  279s
+policy cache: 600 decisions copied from the other chunks
+scenario 34 (31..40)  cost 335.50  maintenances 81  1166s
+policy cache: 1893 decisions copied from the other chunks
+scenario 35 (31..40)  cost 164.75  maintenances 89  1633s
+policy cache: 2135 decisions copied from the other chunks
+scenario 36 (31..40)  cost 240.88  maintenances 81  2584s
+policy cache: 2096 decisions copied from the other chunks
+scenario 37 (31..40)  cost 243.50  maintenances 81  2079s
+policy cache: 2037 decisions copied from the other chunks
+scenario 38 (31..40)  cost 213.88  maintenances 87  2186s
+policy cache: 1856 decisions copied from the other chunks
+scenario 39 (31..40)  cost 104.87  maintenances 77  3183s
+policy cache: 2001 decisions copied from the other chunks
+scenario 40 (31..40)  cost 235.75  maintenances 83  2552s
+done

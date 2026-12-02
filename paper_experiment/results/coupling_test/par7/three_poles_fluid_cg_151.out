@@ -1,0 +1,35 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 151..160  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 151 (151..160)  cost 108.50  maintenances 80  917s
+policy cache: 2145 decisions copied from the other chunks
+scenario 152 (151..160)  cost 107.37  maintenances 100  1237s
+policy cache: 2053 decisions copied from the other chunks
+scenario 153 (151..160)  cost 194.00  maintenances 92  1345s
+policy cache: 2073 decisions copied from the other chunks
+scenario 154 (151..160)  cost 113.50  maintenances 89  1120s
+policy cache: 1864 decisions copied from the other chunks
+scenario 155 (151..160)  cost 216.50  maintenances 92  1214s
+policy cache: 1683 decisions copied from the other chunks
+scenario 156 (151..160)  cost 339.00  maintenances 88  1380s
+policy cache: 1918 decisions copied from the other chunks
+scenario 157 (151..160)  cost 125.13  maintenances 85  1115s
+policy cache: 1399 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 7 scenarios already complete
+  cache loaded: 13943 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_151_policy.csv
+policy cache: 15444 decisions (1501 copied from the other chunks)
+  cache loaded: 15444 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_151_policy.csv
+fluid_cg three_poles scenarios 151..160  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 158 (151..160)  cost 211.50  maintenances 85  145s
+policy cache: 240 decisions copied from the other chunks
+scenario 159 (151..160)  cost 208.25  maintenances 85  922s
+policy cache: 1836 decisions copied from the other chunks
+scenario 160 (151..160)  cost 189.25  maintenances 87  1036s
+done

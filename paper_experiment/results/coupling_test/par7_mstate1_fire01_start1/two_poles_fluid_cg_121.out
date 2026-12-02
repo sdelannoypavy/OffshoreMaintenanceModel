@@ -1,0 +1,34 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 643 decisions (643 copied from the other chunks)
+  cache loaded: 643 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_121_policy.csv
+fluid_cg two_poles scenarios 121..130  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 15 decisions copied from the other chunks
+scenario 121 (121..130)  cost 47.65  maintenances 38  259s
+policy cache: 1640 decisions copied from the other chunks
+scenario 122 (121..130)  cost 182.20  maintenances 36  144s
+policy cache: 997 decisions copied from the other chunks
+scenario 123 (121..130)  cost 132.32  maintenances 39  165s
+policy cache: 1122 decisions copied from the other chunks
+scenario 124 (121..130)  cost 112.42  maintenances 40  139s
+policy cache: 1103 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 4 scenarios already complete
+  cache loaded: 5848 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_121_policy.csv
+policy cache: 6014 decisions (166 copied from the other chunks)
+  cache loaded: 6014 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_121_policy.csv
+fluid_cg two_poles scenarios 121..130  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 125 (121..130)  cost 50.10  maintenances 26  194s
+policy cache: 374 decisions copied from the other chunks
+scenario 126 (121..130)  cost 165.07  maintenances 37  224s
+policy cache: 1238 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 6 scenarios already complete

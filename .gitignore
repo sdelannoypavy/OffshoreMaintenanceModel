@@ -1,3 +1,5 @@
 *.csv
 *.jld2
 simu*
+# simulation.jl is code, not a result: keep it under version control
+!simulation.jl

@@ -262,15 +262,16 @@ end
 mobilization_cost(col::Column) = any(>(0), col.start) ? MOBILIZATION_COST : 0.0
 
 "Joint cost f(b): penalty of the poles during the days of maintenance that are not free, plus the mobilization cost."
-function column_penalty(fd::FluidData, col::Column)
+function column_penalty(fd::FluidData, col::Column; cyc::Int = 0)
     inst = fd.inst; total = mobilization_cost(col)
+    shut = seasonal_loss(1.0, cyc)   # penalty factor of a day of shutdown (1 without seasonality)
     for k in 1:inst.n_poles
         free = falses(inst.T_period)
         for τ in col.free_days[k]; free[τ] = true; end
         for τ in 1:inst.T_period
             active = any(col.start[m] > 0 && col.start[m] <= τ <= col.start[m] + fd.d[m] - 1
                          for m in fd.comps_of_pole[k])
-            active && !free[τ] && (total += inst.poles[k].daily_penalty[τ])
+            active && !free[τ] && (total += inst.poles[k].daily_penalty[τ] * shut)
         end
     end
     return total
@@ -279,6 +280,9 @@ end
 "Capacity loss ℓ_m(n) ∈ [0,1] of component m in degradation state n (paper, Section 2.2)."
 capacity_loss(fd::FluidData, m::Int, n::Int) =
     (100.0 - fd.inst.poles[fd.pole_of[m]].P_evac[fd.comp_of[m], n]) / 100
+
+"Replacement cost of maintaining component m in degradation state n: cc_m, or only in the last state if CORRECTIVE_ONLY."
+rep_cost(fd::FluidData, m::Int, n::Int) = (!CORRECTIVE_ONLY || n == fd.n_states[m]) ? fd.cc[m] : 0.0
 
 """
     true_period_cost(fd, x, col) -> (penalty, replacement)
@@ -294,7 +298,7 @@ exempt every capacity loss, due to maintenance or to degradation). `penalty` is 
 the penalties of the poles and `replacement` the sum of the replacement costs of the
 components repaired, plus the mobilization cost (mobilization_cost), so that Tc = penalty + replacement.
 """
-function true_period_cost(fd::FluidData, x::Vector{Int}, col::Column)
+function true_period_cost(fd::FluidData, x::Vector{Int}, col::Column; cyc::Int = 0)
     inst = fd.inst; T = inst.T_period
     penalty = 0.0
     for p in 1:inst.n_poles
@@ -310,10 +314,10 @@ function true_period_cost(fd::FluidData, x::Vector{Int}, col::Column)
                 cl = maximum(capacity_loss(fd, m, (col.start[m] > 0 && τ >= col.start[m] + fd.d[m]) ? 1 : x[m])
                              for m in ms)
             end
-            penalty += inst.poles[p].daily_penalty[τ] * cl
+            penalty += inst.poles[p].daily_penalty[τ] * seasonal_loss(cl, cyc)
         end
     end
-    replacement = sum(fd.cc[m] for m in 1:fd.M if col.start[m] > 0; init = 0.0) + mobilization_cost(col)
+    replacement = sum(rep_cost(fd, m, x[m]) for m in 1:fd.M if col.start[m] > 0; init = 0.0) + mobilization_cost(col)
     return penalty, replacement
 end
 
@@ -359,6 +363,9 @@ end
 # The quota resets at the start of every year: stage t+1 is the first of a year iff
 # stage t is the last (6th) period of a year.
 stage_cyc(t::Int, t0_cyc::Int) = (t0_cyc - 1 + t - 1) % N_PERIODS_PER_YEAR + 1
+# Position of stage t in the quota cycle (QUOTA_CYCLE periods, instances.jl), t0_cyc being the position of stage 1.
+# The quota resets after the last stage of a cycle. With yearly renewal, quota_stage = stage_cyc.
+quota_stage(t::Int, t0_cyc::Int) = (t0_cyc - 1 + t - 1) % QUOTA_CYCLE + 1
 
 mutable struct MasterLP
     model::Model

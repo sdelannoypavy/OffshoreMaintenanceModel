@@ -1,0 +1,22 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+three_poles: 8 distinct threshold vectors for γ in [0, 1]
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.00: [10, 2, 3, 2, 2, 3, 2, 3, 1, 10, 2, 3, 2, 2, 3, 2, 3, 1, 10, 2, 3, 2, 2, 3, 2, 3, 1]
+γ in [0.000, 0.000]  θ = [10, 2, 3, 2, 2, 3, 2, 3, 1, 10, 2, 3, 2, 2, 3, 2, 3, 1, 10, 2, 3, 2, 2, 3, 2, 3, 1]  mean cost 3807.8419 (se 4.5534)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.01: [10, 2, 3, 2, 2, 3, 2, 3, 2, 10, 2, 3, 2, 2, 3, 2, 3, 2, 10, 2, 3, 2, 2, 3, 2, 3, 2]
+γ in [0.010, 0.078]  θ = [10, 2, 3, 2, 2, 3, 2, 3, 2, 10, 2, 3, 2, 2, 3, 2, 3, 2, 10, 2, 3, 2, 2, 3, 2, 3, 2]  mean cost 99.5269 (se 3.4045)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.08: [12, 2, 3, 2, 2, 3, 2, 3, 2, 12, 2, 3, 2, 2, 3, 2, 3, 2, 12, 2, 3, 2, 2, 3, 2, 3, 2]
+γ in [0.079, 0.083]  θ = [12, 2, 3, 2, 2, 3, 2, 3, 2, 12, 2, 3, 2, 2, 3, 2, 3, 2, 12, 2, 3, 2, 2, 3, 2, 3, 2]  mean cost 99.5269 (se 3.4045)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.08: [11, 2, 3, 2, 2, 3, 2, 3, 2, 11, 2, 3, 2, 2, 3, 2, 3, 2, 11, 2, 3, 2, 2, 3, 2, 3, 2]
+γ in [0.084, 0.116]  θ = [11, 2, 3, 2, 2, 3, 2, 3, 2, 11, 2, 3, 2, 2, 3, 2, 3, 2, 11, 2, 3, 2, 2, 3, 2, 3, 2]  mean cost 99.5269 (se 3.4045)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.12: [11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2]
+γ in [0.117, 0.228]  θ = [11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2]  mean cost 98.5794 (se 3.3416)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.23: [11, 2, 4, 2, 2, 3, 3, 3, 2, 11, 2, 4, 2, 2, 3, 3, 3, 2, 11, 2, 4, 2, 2, 3, 3, 3, 2]
+γ in [0.231, 0.350]  θ = [11, 2, 4, 2, 2, 3, 3, 3, 2, 11, 2, 4, 2, 2, 3, 3, 3, 2, 11, 2, 4, 2, 2, 3, 3, 3, 2]  mean cost 99.1369 (se 3.3300)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.35: [11, 3, 4, 2, 2, 3, 3, 3, 2, 11, 3, 4, 2, 2, 3, 3, 3, 2, 11, 3, 4, 2, 2, 3, 3, 3, 2]
+γ in [0.354, 0.595]  θ = [11, 3, 4, 2, 2, 3, 3, 3, 2, 11, 3, 4, 2, 2, 3, 3, 3, 2, 11, 3, 4, 2, 2, 3, 3, 3, 2]  mean cost 105.3731 (se 3.5167)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.60: [11, 3, 4, 2, 2, 3, 3, 3, 3, 11, 3, 4, 2, 2, 3, 3, 3, 3, 11, 3, 4, 2, 2, 3, 3, 3, 3]
+γ in [0.602, 1.000]  θ = [11, 3, 4, 2, 2, 3, 3, 3, 3, 11, 3, 4, 2, 2, 3, 3, 3, 3, 11, 3, 4, 2, 2, 3, 3, 3, 3]  mean cost 127.5206 (se 3.7486)
+
+three_poles best: θ = [11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2], γ in [0.117, 0.228], recommended γ = 0.1633, mean cost 98.5794 (se 3.3416)

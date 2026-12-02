@@ -1,0 +1,55 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 12378 decisions (12378 copied from the other chunks)
+  cache loaded: 12378 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_461_policy.csv
+fluid_cg two_poles scenarios 461..480  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 461 (461..480)  cost 45.87  maintenances 53  372s
+policy cache: 934 decisions copied from the other chunks
+scenario 462 (461..480)  cost 22.00  maintenances 50  141s
+policy cache: 475 decisions copied from the other chunks
+scenario 463 (461..480)  cost 128.37  maintenances 54  106s
+policy cache: 388 decisions copied from the other chunks
+scenario 464 (461..480)  cost 41.12  maintenances 47  178s
+policy cache: 416 decisions copied from the other chunks
+scenario 465 (461..480)  cost 212.87  maintenances 49  311s
+policy cache: 754 decisions copied from the other chunks
+scenario 466 (461..480)  cost 18.75  maintenances 47  230s
+policy cache: 409 decisions copied from the other chunks
+scenario 467 (461..480)  cost 204.50  maintenances 55  264s
+policy cache: 497 decisions copied from the other chunks
+scenario 468 (461..480)  cost 51.50  maintenances 44  253s
+policy cache: 457 decisions copied from the other chunks
+scenario 469 (461..480)  cost 89.62  maintenances 50  397s
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 9 scenarios already complete
+  cache loaded: 17688 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_461_policy.csv
+policy cache: 17724 decisions (36 copied from the other chunks)
+  cache loaded: 17724 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_461_policy.csv
+fluid_cg two_poles scenarios 461..480  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 470 (461..480)  cost 215.75  maintenances 52  211s
+policy cache: 471 decisions copied from the other chunks
+scenario 471 (461..480)  cost 84.87  maintenances 50  204s
+policy cache: 555 decisions copied from the other chunks
+scenario 472 (461..480)  cost 112.00  maintenances 50  382s
+policy cache: 946 decisions copied from the other chunks
+scenario 473 (461..480)  cost 83.75  maintenances 47  206s
+policy cache: 552 decisions copied from the other chunks
+scenario 474 (461..480)  cost 20.88  maintenances 50  325s
+policy cache: 824 decisions copied from the other chunks
+scenario 475 (461..480)  cost 62.13  maintenances 48  214s
+policy cache: 527 decisions copied from the other chunks
+scenario 476 (461..480)  cost 28.38  maintenances 45  96s
+policy cache: 346 decisions copied from the other chunks
+scenario 477 (461..480)  cost 52.62  maintenances 52  296s
+policy cache: 904 decisions copied from the other chunks
+scenario 478 (461..480)  cost 83.62  maintenances 51  512s
+policy cache: 1471 decisions copied from the other chunks
+scenario 479 (461..480)  cost 40.12  maintenances 50  99s
+policy cache: 413 decisions copied from the other chunks
+scenario 480 (461..480)  cost 41.62  maintenances 47  321s
+done

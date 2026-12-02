@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 8311 decisions (8311 copied from the other chunks)
+  cache loaded: 8311 policies from paper_experiment/results/coupling_test/simple_summer_d30/one_pole_simple_fluid_cg_651_policy.csv
+fluid_cg one_pole_simple scenarios 651..700  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 651 (651..700)  cost 477.88  maintenances 68  98s
+scenario 652 (651..700)  cost 766.25  maintenances 59  1s
+scenario 653 (651..700)  cost 534.25  maintenances 58  2s
+scenario 654 (651..700)  cost 677.38  maintenances 66  2s
+scenario 655 (651..700)  cost 700.88  maintenances 60  2s
+scenario 656 (651..700)  cost 760.88  maintenances 63  1s
+scenario 657 (651..700)  cost 908.00  maintenances 64  1s
+scenario 658 (651..700)  cost 661.38  maintenances 61  1s
+scenario 659 (651..700)  cost 646.75  maintenances 57  1s
+scenario 660 (651..700)  cost 941.38  maintenances 67  3s
+scenario 661 (651..700)  cost 620.38  maintenances 61  2s
+scenario 662 (651..700)  cost 811.00  maintenances 56  2s
+scenario 663 (651..700)  cost 766.50  maintenances 58  2s
+scenario 664 (651..700)  cost 638.62  maintenances 68  2s
+scenario 665 (651..700)  cost 620.75  maintenances 64  2s
+scenario 666 (651..700)  cost 599.38  maintenances 61  2s
+scenario 667 (651..700)  cost 608.62  maintenances 62  2s
+scenario 668 (651..700)  cost 712.25  maintenances 66  2s
+scenario 669 (651..700)  cost 520.12  maintenances 64  0s
+scenario 670 (651..700)  cost 932.50  maintenances 64  2s
+scenario 671 (651..700)  cost 1038.75  maintenances 77  2s
+scenario 672 (651..700)  cost 476.50  maintenances 58  1s
+scenario 673 (651..700)  cost 832.38  maintenances 66  1s
+scenario 674 (651..700)  cost 752.25  maintenances 61  1s
+scenario 675 (651..700)  cost 567.75  maintenances 56  1s
+scenario 676 (651..700)  cost 325.88  maintenances 57  1s
+scenario 677 (651..700)  cost 559.62  maintenances 55  1s
+scenario 678 (651..700)  cost 624.88  maintenances 67  2s
+scenario 679 (651..700)  cost 776.62  maintenances 62  1s
+scenario 680 (651..700)  cost 518.50  maintenances 52  1s
+scenario 681 (651..700)  cost 478.00  maintenances 52  2s
+scenario 682 (651..700)  cost 557.38  maintenances 54  2s
+scenario 683 (651..700)  cost 790.00  maintenances 63  2s
+scenario 684 (651..700)  cost 793.12  maintenances 65  3s
+scenario 685 (651..700)  cost 559.88  maintenances 49  2s
+scenario 686 (651..700)  cost 690.75  maintenances 54  1s
+scenario 687 (651..700)  cost 834.62  maintenances 66  2s
+scenario 688 (651..700)  cost 792.25  maintenances 63  2s
+scenario 689 (651..700)  cost 956.75  maintenances 65  1s
+scenario 690 (651..700)  cost 786.62  maintenances 78  2s
+scenario 691 (651..700)  cost 881.88  maintenances 58  3s
+scenario 692 (651..700)  cost 760.38  maintenances 58  4s
+scenario 693 (651..700)  cost 709.25  maintenances 54  4s
+scenario 694 (651..700)  cost 764.62  maintenances 56  2s
+scenario 695 (651..700)  cost 582.75  maintenances 59  2s
+scenario 696 (651..700)  cost 882.25  maintenances 54  1s
+scenario 697 (651..700)  cost 742.25  maintenances 57  2s
+scenario 698 (651..700)  cost 814.75  maintenances 61  2s
+scenario 699 (651..700)  cost 883.38  maintenances 59  2s
+scenario 700 (651..700)  cost 526.50  maintenances 55  1s
+done

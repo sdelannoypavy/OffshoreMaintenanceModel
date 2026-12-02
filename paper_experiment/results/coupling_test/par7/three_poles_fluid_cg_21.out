@@ -1,0 +1,39 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 21..30  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 21 (21..30)  cost 117.00  maintenances 91  881s
+policy cache: 2042 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 22 (21..30)  cost 164.87  maintenances 97  1195s
+policy cache: 2010 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 23 (21..30)  cost 313.62  maintenances 91  1328s
+policy cache: 2065 decisions copied from the other chunks
+scenario 24 (21..30)  cost 308.25  maintenances 88  1271s
+policy cache: 2136 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 25 (21..30)  cost 175.87  maintenances 94  1518s
+policy cache: 2113 decisions copied from the other chunks
+scenario 26 (21..30)  cost 170.38  maintenances 92  1395s
+policy cache: 1897 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 27 (21..30)  cost 115.00  maintenances 96  2860s
+policy cache: 2157 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 7 scenarios already complete
+  cache loaded: 15175 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_21_policy.csv
+policy cache: 15444 decisions (269 copied from the other chunks)
+  cache loaded: 15444 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_21_policy.csv
+fluid_cg three_poles scenarios 21..30  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 28 (21..30)  cost 99.25  maintenances 98  832s
+policy cache: 1656 decisions copied from the other chunks
+scenario 29 (21..30)  cost 79.13  maintenances 82  1067s
+policy cache: 1853 decisions copied from the other chunks
+scenario 30 (21..30)  cost 167.62  maintenances 91  627s
+done

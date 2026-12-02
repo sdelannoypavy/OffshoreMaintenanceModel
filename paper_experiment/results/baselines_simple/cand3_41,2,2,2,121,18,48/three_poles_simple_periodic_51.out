@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+  periodic intervals T_m (periods, 121 = corrective only), gamma = 1.000: [41, 2, 2, 2, 121, 18, 48, 41, 2, 2, 2, 121, 18, 48, 41, 2, 2, 2, 121, 18, 48]
+periodic three_poles_simple scenarios 51..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 51 (51..100)  cost 3470.12  maintenances 386  16s
+scenario 52 (51..100)  cost 3374.25  maintenances 388  3s
+scenario 53 (51..100)  cost 4130.25  maintenances 391  3s
+scenario 54 (51..100)  cost 3805.00  maintenances 391  2s
+scenario 55 (51..100)  cost 4327.25  maintenances 389  3s
+scenario 56 (51..100)  cost 4233.12  maintenances 384  5s
+scenario 57 (51..100)  cost 3936.75  maintenances 388  2s
+scenario 58 (51..100)  cost 3299.75  maintenances 389  2s
+scenario 59 (51..100)  cost 4281.25  maintenances 390  2s
+scenario 60 (51..100)  cost 3203.88  maintenances 392  3s
+scenario 61 (51..100)  cost 3753.88  maintenances 384  2s
+scenario 62 (51..100)  cost 4386.00  maintenances 393  1s
+scenario 63 (51..100)  cost 4401.75  maintenances 390  2s
+scenario 64 (51..100)  cost 4461.50  maintenances 390  3s
+scenario 65 (51..100)  cost 3864.75  maintenances 390  1s
+scenario 66 (51..100)  cost 3378.12  maintenances 385  2s
+scenario 67 (51..100)  cost 3557.25  maintenances 387  2s
+scenario 68 (51..100)  cost 4395.25  maintenances 388  2s
+scenario 69 (51..100)  cost 3900.50  maintenances 388  2s
+scenario 70 (51..100)  cost 3396.25  maintenances 387  2s
+scenario 71 (51..100)  cost 4739.62  maintenances 390  2s
+scenario 72 (51..100)  cost 3296.75  maintenances 387  1s
+scenario 73 (51..100)  cost 3588.00  maintenances 391  1s
+scenario 74 (51..100)  cost 3188.25  maintenances 389  2s
+scenario 75 (51..100)  cost 4389.50  maintenances 389  1s
+scenario 76 (51..100)  cost 4954.75  maintenances 389  1s
+scenario 77 (51..100)  cost 3150.75  maintenances 388  1s
+scenario 78 (51..100)  cost 3542.25  maintenances 391  1s
+scenario 79 (51..100)  cost 3397.50  maintenances 390  2s
+scenario 80 (51..100)  cost 4159.62  maintenances 390  1s
+scenario 81 (51..100)  cost 5031.62  maintenances 390  2s
+scenario 82 (51..100)  cost 3989.00  maintenances 387  1s
+scenario 83 (51..100)  cost 3204.00  maintenances 388  1s
+scenario 84 (51..100)  cost 3356.00  maintenances 390  2s
+scenario 85 (51..100)  cost 3911.25  maintenances 389  1s
+scenario 86 (51..100)  cost 3665.50  maintenances 387  1s
+scenario 87 (51..100)  cost 3261.75  maintenances 388  2s
+scenario 88 (51..100)  cost 2992.00  maintenances 386  1s
+scenario 89 (51..100)  cost 4526.25  maintenances 390  1s
+scenario 90 (51..100)  cost 3204.00  maintenances 389  1s
+scenario 91 (51..100)  cost 3539.00  maintenances 389  1s
+scenario 92 (51..100)  cost 4500.00  maintenances 388  2s
+scenario 93 (51..100)  cost 4487.25  maintenances 395  2s
+scenario 94 (51..100)  cost 4201.25  maintenances 392  1s
+scenario 95 (51..100)  cost 3113.25  maintenances 389  2s
+scenario 96 (51..100)  cost 3832.00  maintenances 389  1s
+scenario 97 (51..100)  cost 3811.00  maintenances 387  1s
+scenario 98 (51..100)  cost 4439.00  maintenances 387  2s
+scenario 99 (51..100)  cost 4097.25  maintenances 391  1s
+scenario 100 (51..100)  cost 4145.75  maintenances 390  1s
+done

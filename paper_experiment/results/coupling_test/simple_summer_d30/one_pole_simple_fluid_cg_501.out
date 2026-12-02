@@ -1,0 +1,107 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 4784 decisions (4784 copied from the other chunks)
+  cache loaded: 4784 policies from paper_experiment/results/coupling_test/simple_summer_d30/one_pole_simple_fluid_cg_501_policy.csv
+fluid_cg one_pole_simple scenarios 501..550  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 501 (501..550)  cost 751.75  maintenances 61  80s
+policy cache: 114 decisions copied from the other chunks
+scenario 502 (501..550)  cost 712.50  maintenances 67  3s
+policy cache: 77 decisions copied from the other chunks
+scenario 503 (501..550)  cost 676.50  maintenances 55  3s
+policy cache: 67 decisions copied from the other chunks
+scenario 504 (501..550)  cost 489.88  maintenances 45  3s
+policy cache: 77 decisions copied from the other chunks
+scenario 505 (501..550)  cost 558.62  maintenances 54  1s
+policy cache: 62 decisions copied from the other chunks
+scenario 506 (501..550)  cost 834.12  maintenances 65  2s
+policy cache: 72 decisions copied from the other chunks
+scenario 507 (501..550)  cost 719.38  maintenances 56  2s
+policy cache: 61 decisions copied from the other chunks
+scenario 508 (501..550)  cost 535.25  maintenances 53  2s
+policy cache: 80 decisions copied from the other chunks
+scenario 509 (501..550)  cost 733.62  maintenances 69  2s
+policy cache: 65 decisions copied from the other chunks
+scenario 510 (501..550)  cost 625.88  maintenances 56  2s
+policy cache: 58 decisions copied from the other chunks
+scenario 511 (501..550)  cost 456.12  maintenances 59  2s
+policy cache: 58 decisions copied from the other chunks
+scenario 512 (501..550)  cost 839.75  maintenances 65  2s
+policy cache: 83 decisions copied from the other chunks
+scenario 513 (501..550)  cost 731.38  maintenances 55  2s
+policy cache: 45 decisions copied from the other chunks
+scenario 514 (501..550)  cost 715.25  maintenances 65  2s
+policy cache: 59 decisions copied from the other chunks
+scenario 515 (501..550)  cost 627.88  maintenances 61  2s
+policy cache: 55 decisions copied from the other chunks
+scenario 516 (501..550)  cost 659.62  maintenances 66  2s
+policy cache: 49 decisions copied from the other chunks
+scenario 517 (501..550)  cost 703.38  maintenances 55  1s
+policy cache: 60 decisions copied from the other chunks
+scenario 518 (501..550)  cost 485.50  maintenances 57  2s
+policy cache: 62 decisions copied from the other chunks
+scenario 519 (501..550)  cost 549.25  maintenances 54  1s
+policy cache: 52 decisions copied from the other chunks
+scenario 520 (501..550)  cost 714.62  maintenances 63  1s
+policy cache: 43 decisions copied from the other chunks
+scenario 521 (501..550)  cost 636.38  maintenances 60  1s
+policy cache: 50 decisions copied from the other chunks
+scenario 522 (501..550)  cost 660.25  maintenances 67  2s
+policy cache: 53 decisions copied from the other chunks
+scenario 523 (501..550)  cost 727.25  maintenances 64  2s
+policy cache: 55 decisions copied from the other chunks
+scenario 524 (501..550)  cost 489.25  maintenances 61  3s
+policy cache: 38 decisions copied from the other chunks
+scenario 525 (501..550)  cost 680.00  maintenances 50  2s
+policy cache: 49 decisions copied from the other chunks
+scenario 526 (501..550)  cost 618.25  maintenances 53  1s
+policy cache: 39 decisions copied from the other chunks
+scenario 527 (501..550)  cost 716.88  maintenances 65  2s
+policy cache: 50 decisions copied from the other chunks
+scenario 528 (501..550)  cost 842.00  maintenances 63  3s
+policy cache: 59 decisions copied from the other chunks
+scenario 529 (501..550)  cost 834.62  maintenances 62  2s
+policy cache: 44 decisions copied from the other chunks
+scenario 530 (501..550)  cost 750.25  maintenances 67  2s
+policy cache: 42 decisions copied from the other chunks
+scenario 531 (501..550)  cost 496.38  maintenances 54  1s
+policy cache: 58 decisions copied from the other chunks
+scenario 532 (501..550)  cost 1150.88  maintenances 71  3s
+policy cache: 36 decisions copied from the other chunks
+scenario 533 (501..550)  cost 592.75  maintenances 59  1s
+policy cache: 42 decisions copied from the other chunks
+scenario 534 (501..550)  cost 548.25  maintenances 61  2s
+policy cache: 36 decisions copied from the other chunks
+scenario 535 (501..550)  cost 654.12  maintenances 59  3s
+policy cache: 41 decisions copied from the other chunks
+scenario 536 (501..550)  cost 420.88  maintenances 49  1s
+policy cache: 42 decisions copied from the other chunks
+scenario 537 (501..550)  cost 939.88  maintenances 60  2s
+policy cache: 35 decisions copied from the other chunks
+scenario 538 (501..550)  cost 789.38  maintenances 75  3s
+policy cache: 39 decisions copied from the other chunks
+scenario 539 (501..550)  cost 605.62  maintenances 61  1s
+policy cache: 40 decisions copied from the other chunks
+scenario 540 (501..550)  cost 836.38  maintenances 68  1s
+policy cache: 38 decisions copied from the other chunks
+scenario 541 (501..550)  cost 705.88  maintenances 55  1s
+policy cache: 40 decisions copied from the other chunks
+scenario 542 (501..550)  cost 570.38  maintenances 58  1s
+policy cache: 44 decisions copied from the other chunks
+scenario 543 (501..550)  cost 546.75  maintenances 55  1s
+policy cache: 40 decisions copied from the other chunks
+scenario 544 (501..550)  cost 664.00  maintenances 59  2s
+policy cache: 48 decisions copied from the other chunks
+scenario 545 (501..550)  cost 627.88  maintenances 60  1s
+policy cache: 44 decisions copied from the other chunks
+scenario 546 (501..550)  cost 961.88  maintenances 64  1s
+policy cache: 42 decisions copied from the other chunks
+scenario 547 (501..550)  cost 610.75  maintenances 57  1s
+policy cache: 37 decisions copied from the other chunks
+scenario 548 (501..550)  cost 898.38  maintenances 63  3s
+policy cache: 17 decisions copied from the other chunks
+scenario 549 (501..550)  cost 718.75  maintenances 68  1s
+policy cache: 13 decisions copied from the other chunks
+scenario 550 (501..550)  cost 647.00  maintenances 58  1s
+done

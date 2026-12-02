@@ -1,0 +1,48 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 37382 decisions (37382 copied from the other chunks)
+  cache loaded: 37382 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_961_policy.csv
+fluid_cg two_poles scenarios 961..980  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 215 decisions copied from the other chunks
+scenario 961 (961..980)  cost 93.62  maintenances 51  319s
+policy cache: 863 decisions copied from the other chunks
+scenario 962 (961..980)  cost 73.87  maintenances 49  136s
+policy cache: 458 decisions copied from the other chunks
+scenario 963 (961..980)  cost 57.00  maintenances 50  180s
+policy cache: 578 decisions copied from the other chunks
+scenario 964 (961..980)  cost 43.75  maintenances 48  206s
+policy cache: 597 decisions copied from the other chunks
+scenario 965 (961..980)  cost 162.75  maintenances 53  -293s
+policy cache: 328 decisions copied from the other chunks
+scenario 966 (961..980)  cost 52.00  maintenances 55  62s
+policy cache: 217 decisions copied from the other chunks
+scenario 967 (961..980)  cost 68.37  maintenances 52  82s
+policy cache: 243 decisions copied from the other chunks
+scenario 968 (961..980)  cost 10.50  maintenances 49  89s
+policy cache: 229 decisions copied from the other chunks
+scenario 969 (961..980)  cost 101.25  maintenances 51  46s
+policy cache: 123 decisions copied from the other chunks
+scenario 970 (961..980)  cost 58.87  maintenances 48  72s
+policy cache: 177 decisions copied from the other chunks
+scenario 971 (961..980)  cost 93.87  maintenances 53  134s
+policy cache: 207 decisions copied from the other chunks
+scenario 972 (961..980)  cost 105.75  maintenances 48  91s
+policy cache: 164 decisions copied from the other chunks
+scenario 973 (961..980)  cost 158.25  maintenances 53  186s
+policy cache: 227 decisions copied from the other chunks
+scenario 974 (961..980)  cost 153.87  maintenances 45  40s
+policy cache: 87 decisions copied from the other chunks
+scenario 975 (961..980)  cost 117.37  maintenances 49  56s
+policy cache: 76 decisions copied from the other chunks
+scenario 976 (961..980)  cost 51.00  maintenances 47  41s
+policy cache: 91 decisions copied from the other chunks
+scenario 977 (961..980)  cost 80.00  maintenances 48  106s
+policy cache: 123 decisions copied from the other chunks
+scenario 978 (961..980)  cost 23.38  maintenances 51  49s
+policy cache: 66 decisions copied from the other chunks
+scenario 979 (961..980)  cost 29.62  maintenances 51  82s
+policy cache: 102 decisions copied from the other chunks
+scenario 980 (961..980)  cost 186.62  maintenances 55  96s
+done

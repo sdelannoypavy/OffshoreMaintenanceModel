@@ -1,0 +1,32 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum one_pole scenarios 144..156  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=5  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 144 (144..156)  cost 40.27  maintenances 22  666s
+policy cache: 752 decisions copied from the other chunks
+scenario 145 (144..156)  cost 100.47  maintenances 19  61s
+policy cache: 148 decisions copied from the other chunks
+scenario 146 (144..156)  cost 95.75  maintenances 22  32s
+policy cache: 55 decisions copied from the other chunks
+scenario 147 (144..156)  cost 32.72  maintenances 14  8s
+policy cache: 28 decisions copied from the other chunks
+scenario 148 (144..156)  cost 42.35  maintenances 19  2s
+policy cache: 5 decisions copied from the other chunks
+scenario 149 (144..156)  cost 59.62  maintenances 16  224s
+policy cache: 535 decisions copied from the other chunks
+scenario 150 (144..156)  cost 19.27  maintenances 21  40s
+policy cache: 141 decisions copied from the other chunks
+scenario 151 (144..156)  cost 113.25  maintenances 19  18s
+policy cache: 79 decisions copied from the other chunks
+scenario 152 (144..156)  cost 22.20  maintenances 22  60s
+policy cache: 130 decisions copied from the other chunks
+scenario 153 (144..156)  cost 52.32  maintenances 24  10s
+policy cache: 12 decisions copied from the other chunks
+scenario 154 (144..156)  cost 14.67  maintenances 14  0s
+scenario 155 (144..156)  cost 83.80  maintenances 24  15s
+policy cache: 33 decisions copied from the other chunks
+scenario 156 (144..156)  cost 96.03  maintenances 21  11s
+done

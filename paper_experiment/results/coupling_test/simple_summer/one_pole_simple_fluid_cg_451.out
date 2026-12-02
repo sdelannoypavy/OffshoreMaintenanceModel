@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 5722 decisions (5722 copied from the other chunks)
+  cache loaded: 5722 policies from paper_experiment/results/coupling_test/simple_summer/one_pole_simple_fluid_cg_451_policy.csv
+fluid_cg one_pole_simple scenarios 451..500  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 451 (451..500)  cost 779.25  maintenances 73  137s
+scenario 452 (451..500)  cost 405.00  maintenances 66  10s
+scenario 453 (451..500)  cost 661.12  maintenances 68  5s
+scenario 454 (451..500)  cost 795.75  maintenances 78  3s
+scenario 455 (451..500)  cost 649.88  maintenances 79  8s
+scenario 456 (451..500)  cost 753.38  maintenances 83  3s
+scenario 457 (451..500)  cost 521.62  maintenances 66  3s
+scenario 458 (451..500)  cost 459.75  maintenances 69  3s
+scenario 459 (451..500)  cost 768.88  maintenances 78  5s
+scenario 460 (451..500)  cost 552.12  maintenances 77  3s
+scenario 461 (451..500)  cost 416.62  maintenances 56  2s
+scenario 462 (451..500)  cost 555.62  maintenances 78  2s
+scenario 463 (451..500)  cost 570.62  maintenances 71  3s
+scenario 464 (451..500)  cost 380.62  maintenances 66  1s
+scenario 465 (451..500)  cost 530.75  maintenances 76  4s
+scenario 466 (451..500)  cost 676.12  maintenances 84  5s
+scenario 467 (451..500)  cost 566.00  maintenances 73  8s
+scenario 468 (451..500)  cost 403.75  maintenances 75  4s
+scenario 469 (451..500)  cost 293.38  maintenances 65  3s
+scenario 470 (451..500)  cost 450.00  maintenances 64  3s
+scenario 471 (451..500)  cost 558.62  maintenances 70  1s
+scenario 472 (451..500)  cost 478.88  maintenances 84  3s
+scenario 473 (451..500)  cost 496.38  maintenances 64  2s
+scenario 474 (451..500)  cost 454.88  maintenances 68  2s
+scenario 475 (451..500)  cost 684.50  maintenances 83  2s
+scenario 476 (451..500)  cost 424.50  maintenances 66  3s
+scenario 477 (451..500)  cost 505.75  maintenances 74  2s
+scenario 478 (451..500)  cost 428.38  maintenances 63  3s
+scenario 479 (451..500)  cost 639.38  maintenances 87  3s
+scenario 480 (451..500)  cost 588.88  maintenances 72  3s
+scenario 481 (451..500)  cost 483.25  maintenances 75  4s
+scenario 482 (451..500)  cost 613.12  maintenances 56  6s
+scenario 483 (451..500)  cost 644.38  maintenances 74  4s
+scenario 484 (451..500)  cost 525.00  maintenances 66  3s
+scenario 485 (451..500)  cost 754.62  maintenances 81  2s
+scenario 486 (451..500)  cost 575.50  maintenances 76  1s
+scenario 487 (451..500)  cost 555.50  maintenances 66  2s
+scenario 488 (451..500)  cost 755.50  maintenances 66  3s
+scenario 489 (451..500)  cost 551.25  maintenances 72  3s
+scenario 490 (451..500)  cost 801.38  maintenances 71  3s
+scenario 491 (451..500)  cost 493.12  maintenances 80  2s
+scenario 492 (451..500)  cost 586.62  maintenances 73  3s
+scenario 493 (451..500)  cost 523.38  maintenances 59  4s
+scenario 494 (451..500)  cost 526.75  maintenances 83  4s
+scenario 495 (451..500)  cost 589.88  maintenances 72  3s
+scenario 496 (451..500)  cost 414.00  maintenances 56  4s
+scenario 497 (451..500)  cost 652.38  maintenances 81  1s
+scenario 498 (451..500)  cost 530.00  maintenances 63  2s
+scenario 499 (451..500)  cost 477.88  maintenances 66  2s
+scenario 500 (451..500)  cost 575.75  maintenances 66  5s
+done

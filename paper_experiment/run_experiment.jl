@@ -83,7 +83,20 @@ ALPHA = 1.0                   # scales δ (build_fluid_data's `alpha`), --alpha=
 MODEL_VERSION = (QUOTA_STEP == 15 ? "paper" : QUOTA_STEP == 1 ? "paperexact" : "paper_q$(QUOTA_STEP)") *
                 (MTBF_SCALE == 1.0 ? "" : "_mtbf$(MTBF_SCALE)") *   # MTBF_SCALE: build_MC_utils.jl
                 (MOBILIZATION_COST == 0.0 ? "" : "_mob$(MOBILIZATION_COST)") *   # instances.jl
+                (MAINTAINED_AS_STATE1 ? "_mstate1" : "") *                        # instances.jl
+                (FIRE_PROTECTION_COST == 0.0 ? "" : "_fire$(FIRE_PROTECTION_COST)") *   # instances.jl
                 (get(ENV, "MTBF_FROM_SIMPLE", "0") == "1" ? "_mtbfsimple" : "") *   # instances.jl
+                (isnothing(STATE1_SHARE) ? "" : "_s1share$(STATE1_SHARE)") *   # instances.jl
+                (FREE_QUOTA == 30 ? "" : "_quota$(FREE_QUOTA)") *   # instances.jl
+                (CORRECTIVE_ONLY ? "_corr" : "") *   # instances.jl
+                (haskey(ENV, "MTBF_FULL") ? "_mtbf" * replace(ENV["MTBF_FULL"], "," => "-") : "") *   # instances.jl
+                (haskey(ENV, "MAX_MTBF") ? "_maxmtbf$(ENV["MAX_MTBF"])" : "") *   # instances.jl
+                (haskey(ENV, "DROP_COMPONENTS") ? "_drop" * replace(ENV["DROP_COMPONENTS"], "," => "-") : "") *   # instances.jl
+                (SEQUENTIAL_POLE ? "_seq" : "") *   # instances.jl
+                (QUOTA_RENEWAL_YEARS == 1 ? "" : "_renew$(QUOTA_RENEWAL_YEARS)y") *   # instances.jl
+                (haskey(ENV, "REPAIR_DURATIONS") ? "_dur" * replace(ENV["REPAIR_DURATIONS"], "," => "-") : "") *   # instances.jl
+                (haskey(ENV, "SIMPLE_DURATIONS") ? "_sdur" * replace(ENV["SIMPLE_DURATIONS"], "," => "-") : "") *   # instances.jl
+                (SUMMER_PRODUCTION == 1.0 ? "" : "_summer$(SUMMER_PRODUCTION)") *   # instances.jl
                 "_start$(FIRST_START_DAY)"   # earliest start day (instances.jl): caches of other models are not reused
 GAMMA = 1.0                   # baseline1: weight of the maintenance days in the per-component
                                # policies (baseline1.jl, baseline_greedy_paper.jl), --gamma=<value> to override

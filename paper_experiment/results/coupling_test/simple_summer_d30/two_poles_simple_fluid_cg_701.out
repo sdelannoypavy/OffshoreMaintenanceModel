@@ -1,0 +1,73 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 53338 decisions (53338 copied from the other chunks)
+  cache loaded: 53338 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_701_policy.csv
+fluid_cg two_poles_simple scenarios 701..725  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+policy cache: 302 decisions copied from the other chunks
+scenario 701 (701..725)  cost 1202.38  maintenances 103  377s
+policy cache: 1875 decisions copied from the other chunks
+scenario 702 (701..725)  cost 1331.25  maintenances 108  135s
+policy cache: 1326 decisions copied from the other chunks
+scenario 703 (701..725)  cost 1899.62  maintenances 115  121s
+policy cache: 1273 decisions copied from the other chunks
+scenario 704 (701..725)  cost 1660.25  maintenances 116  44s
+policy cache: 1394 decisions copied from the other chunks
+scenario 705 (701..725)  cost 1493.62  maintenances 104  45s
+policy cache: 1367 decisions copied from the other chunks
+scenario 706 (701..725)  cost 1638.25  maintenances 119  53s
+policy cache: 1122 decisions copied from the other chunks
+scenario 707 (701..725)  cost 1638.00  maintenances 119  50s
+policy cache: 1144 decisions copied from the other chunks
+scenario 708 (701..725)  cost 1337.88  maintenances 102  110s
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 8 scenarios already complete
+  cache loaded: 64650 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_701_policy.csv
+policy cache: 64706 decisions (56 copied from the other chunks)
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 8 scenarios already complete
+  cache loaded: 64705 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_701_policy.csv
+policy cache: 67511 decisions (2806 copied from the other chunks)
+  cache loaded: 67511 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_701_policy.csv
+fluid_cg two_poles_simple scenarios 701..725  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 709 (701..725)  cost 1806.38  maintenances 114  213s
+policy cache: 1287 decisions copied from the other chunks
+scenario 710 (701..725)  cost 1574.25  maintenances 103  82s
+policy cache: 1267 decisions copied from the other chunks
+scenario 711 (701..725)  cost 1507.00  maintenances 108  50s
+policy cache: 1239 decisions copied from the other chunks
+scenario 712 (701..725)  cost 1867.38  maintenances 126  50s
+policy cache: 1149 decisions copied from the other chunks
+scenario 713 (701..725)  cost 1332.88  maintenances 107  50s
+policy cache: 1213 decisions copied from the other chunks
+scenario 714 (701..725)  cost 1311.62  maintenances 98  50s
+policy cache: 1187 decisions copied from the other chunks
+scenario 715 (701..725)  cost 1430.75  maintenances 106  45s
+policy cache: 1144 decisions copied from the other chunks
+scenario 716 (701..725)  cost 1414.62  maintenances 102  58s
+policy cache: 1153 decisions copied from the other chunks
+scenario 717 (701..725)  cost 1264.12  maintenances 106  50s
+policy cache: 1158 decisions copied from the other chunks
+scenario 718 (701..725)  cost 1262.62  maintenances 106  64s
+policy cache: 1085 decisions copied from the other chunks
+scenario 719 (701..725)  cost 1397.00  maintenances 99  62s
+policy cache: 1078 decisions copied from the other chunks
+scenario 720 (701..725)  cost 1869.12  maintenances 119  59s
+policy cache: 1077 decisions copied from the other chunks
+scenario 721 (701..725)  cost 1636.12  maintenances 109  49s
+policy cache: 1109 decisions copied from the other chunks
+scenario 722 (701..725)  cost 1476.38  maintenances 111  46s
+policy cache: 1097 decisions copied from the other chunks
+scenario 723 (701..725)  cost 1444.38  maintenances 98  49s
+policy cache: 1109 decisions copied from the other chunks
+scenario 724 (701..725)  cost 1940.62  maintenances 114  55s
+policy cache: 1128 decisions copied from the other chunks
+scenario 725 (701..725)  cost 1498.25  maintenances 100  35s
+done

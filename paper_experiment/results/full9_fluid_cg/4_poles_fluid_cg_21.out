@@ -1,0 +1,53 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 0 scenarios already complete
+  cache loaded: 74 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+policy cache: 334 decisions (260 copied from the other chunks)
+  cache loaded: 334 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+fluid_cg 4_poles scenarios 21..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 21 (21..40)  cost 62.37  maintenances 97  534s
+policy cache: 90 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 1 scenarios already complete
+  cache loaded: 513 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+policy cache: 786 decisions (273 copied from the other chunks)
+  cache loaded: 786 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+fluid_cg 4_poles scenarios 21..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 22 (21..40)  cost 50.38  maintenances 90  748s
+policy cache: 124 decisions copied from the other chunks
+scenario 23 (21..40)  cost 141.37  maintenances 98  9036s
+policy cache: 316 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 3 scenarios already complete
+  cache loaded: 1358 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+policy cache: 1446 decisions (88 copied from the other chunks)
+  cache loaded: 1446 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+fluid_cg 4_poles scenarios 21..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 3 scenarios already complete
+  cache loaded: 1455 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+policy cache: 1499 decisions (44 copied from the other chunks)
+  cache loaded: 1499 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+fluid_cg 4_poles scenarios 21..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 3 scenarios already complete
+  cache loaded: 1499 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+policy cache: 1499 decisions (0 copied from the other chunks)
+  cache loaded: 1499 policies from paper_experiment/results/full9_fluid_cg/4_poles_fluid_cg_21_policy.csv
+fluid_cg 4_poles scenarios 21..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 24 (21..40)  cost 126.88  maintenances 97  2390s
+policy cache: 306 decisions copied from the other chunks

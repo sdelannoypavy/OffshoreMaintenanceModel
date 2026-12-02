@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+  periodic intervals T_m (periods, 121 = corrective only), gamma = 1.000: [41, 2, 2, 2, 121, 18, 48, 41, 2, 2, 2, 121, 18, 48, 41, 2, 2, 2, 121, 18, 48]
+periodic three_poles_simple scenarios 1..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..50)  cost 4263.25  maintenances 389  13s
+scenario 2 (1..50)  cost 4697.50  maintenances 393  2s
+scenario 3 (1..50)  cost 3251.25  maintenances 388  2s
+scenario 4 (1..50)  cost 3976.62  maintenances 389  2s
+scenario 5 (1..50)  cost 3138.75  maintenances 388  2s
+scenario 6 (1..50)  cost 3921.50  maintenances 387  1s
+scenario 7 (1..50)  cost 4289.75  maintenances 387  1s
+scenario 8 (1..50)  cost 3545.88  maintenances 386  2s
+scenario 9 (1..50)  cost 3252.75  maintenances 387  1s
+scenario 10 (1..50)  cost 3826.88  maintenances 390  1s
+scenario 11 (1..50)  cost 4193.25  maintenances 388  1s
+scenario 12 (1..50)  cost 3910.00  maintenances 389  1s
+scenario 13 (1..50)  cost 4078.00  maintenances 389  1s
+scenario 14 (1..50)  cost 3256.75  maintenances 390  2s
+scenario 15 (1..50)  cost 4045.00  maintenances 390  1s
+scenario 16 (1..50)  cost 4199.75  maintenances 390  1s
+scenario 17 (1..50)  cost 3788.50  maintenances 392  1s
+scenario 18 (1..50)  cost 3235.00  maintenances 388  1s
+scenario 19 (1..50)  cost 4276.75  maintenances 389  2s
+scenario 20 (1..50)  cost 4409.00  maintenances 391  1s
+scenario 21 (1..50)  cost 3401.00  maintenances 391  1s
+scenario 22 (1..50)  cost 4621.62  maintenances 387  2s
+scenario 23 (1..50)  cost 3670.25  maintenances 389  1s
+scenario 24 (1..50)  cost 3905.00  maintenances 391  2s
+scenario 25 (1..50)  cost 4369.50  maintenances 389  2s
+scenario 26 (1..50)  cost 4139.50  maintenances 389  1s
+scenario 27 (1..50)  cost 3427.25  maintenances 388  1s
+scenario 28 (1..50)  cost 4313.25  maintenances 388  1s
+scenario 29 (1..50)  cost 3308.00  maintenances 387  1s
+scenario 30 (1..50)  cost 4117.62  maintenances 388  2s
+scenario 31 (1..50)  cost 4235.25  maintenances 387  1s
+scenario 32 (1..50)  cost 4555.00  maintenances 391  1s
+scenario 33 (1..50)  cost 3084.75  maintenances 385  1s
+scenario 34 (1..50)  cost 4373.50  maintenances 392  1s
+scenario 35 (1..50)  cost 3576.75  maintenances 388  1s
+scenario 36 (1..50)  cost 3680.25  maintenances 389  1s
+scenario 37 (1..50)  cost 3247.25  maintenances 389  1s
+scenario 38 (1..50)  cost 4504.00  maintenances 392  1s
+scenario 39 (1..50)  cost 3255.00  maintenances 388  1s
+scenario 40 (1..50)  cost 4396.75  maintenances 389  1s
+scenario 41 (1..50)  cost 4110.62  maintenances 389  1s
+scenario 42 (1..50)  cost 4200.75  maintenances 391  0s
+scenario 43 (1..50)  cost 4644.50  maintenances 390  1s
+scenario 44 (1..50)  cost 3759.25  maintenances 388  0s
+scenario 45 (1..50)  cost 3935.88  maintenances 388  0s
+scenario 46 (1..50)  cost 4632.25  maintenances 393  1s
+scenario 47 (1..50)  cost 3472.25  maintenances 390  0s
+scenario 48 (1..50)  cost 4545.75  maintenances 392  0s
+scenario 49 (1..50)  cost 3564.50  maintenances 388  1s
+scenario 50 (1..50)  cost 4389.50  maintenances 385  0s
+done

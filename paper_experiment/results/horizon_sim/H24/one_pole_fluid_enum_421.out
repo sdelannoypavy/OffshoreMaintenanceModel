@@ -1,0 +1,75 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum one_pole scenarios 421..504  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 421 (421..504)  cost 240.00  maintenances 22  1052s
+policy cache: 673 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 422 (421..504)  cost 167.88  maintenances 24  435s
+policy cache: 575 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 423 (421..504)  cost 84.08  maintenances 15  354s
+policy cache: 445 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 424 (421..504)  cost 153.80  maintenances 17  221s
+policy cache: 310 decisions copied from the other chunks
+scenario 425 (421..504)  cost 8.15  maintenances 17  132s
+policy cache: 237 decisions copied from the other chunks
+scenario 426 (421..504)  cost 117.42  maintenances 17  50s
+policy cache: 79 decisions copied from the other chunks
+scenario 427 (421..504)  cost 83.55  maintenances 14  62s
+policy cache: 65 decisions copied from the other chunks
+scenario 428 (421..504)  cost 19.55  maintenances 10  6s
+policy cache: 7 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 429 (421..504)  cost 55.10  maintenances 17  63s
+policy cache: 110 decisions copied from the other chunks
+scenario 430 (421..504)  cost 130.85  maintenances 14  66s
+policy cache: 77 decisions copied from the other chunks
+scenario 431 (421..504)  cost 140.07  maintenances 17  300s
+policy cache: 385 decisions copied from the other chunks
+scenario 432 (421..504)  cost 84.25  maintenances 17  103s
+policy cache: 133 decisions copied from the other chunks
+scenario 433 (421..504)  cost 22.55  maintenances 10  50s
+policy cache: 77 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 434 (421..504)  cost 123.08  maintenances 14  78s
+policy cache: 110 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 435 (421..504)  cost 187.50  maintenances 23  33s
+policy cache: 55 decisions copied from the other chunks
+scenario 436 (421..504)  cost 17.80  maintenances 9  7s
+policy cache: 16 decisions copied from the other chunks
+scenario 437 (421..504)  cost 70.33  maintenances 22  132s
+policy cache: 145 decisions copied from the other chunks
+scenario 438 (421..504)  cost 238.72  maintenances 20  107s
+policy cache: 98 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 439 (421..504)  cost 99.15  maintenances 16  26s
+policy cache: 18 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 440 (421..504)  cost 53.58  maintenances 12  87s
+policy cache: 127 decisions copied from the other chunks
+scenario 441 (421..504)  cost 185.47  maintenances 22  40s
+policy cache: 35 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 21 scenarios already complete
+  cache loaded: 4320 policies from paper_experiment/results/horizon_sim/H24/one_pole_fluid_enum_421_policy.csv
+policy cache: 5912 decisions (1592 copied from the other chunks)
+  cache loaded: 5912 policies from paper_experiment/results/horizon_sim/H24/one_pole_fluid_enum_421_policy.csv
+fluid_enum one_pole scenarios 421..504  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing

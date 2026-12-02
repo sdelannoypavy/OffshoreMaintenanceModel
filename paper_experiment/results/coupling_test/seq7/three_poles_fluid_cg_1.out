@@ -1,0 +1,36 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 1..10  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..10)  cost 133.38  maintenances 84  1960s
+policy cache: 2187 decisions copied from the other chunks
+scenario 2 (1..10)  cost 201.75  maintenances 74  1817s
+policy cache: 1886 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4347 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_1_policy.csv
+policy cache: 5294 decisions (947 copied from the other chunks)
+  cache loaded: 5294 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_1_policy.csv
+fluid_cg three_poles scenarios 1..10  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 3 (1..10)  cost 154.12  maintenances 83  478s
+policy cache: 1038 decisions copied from the other chunks
+scenario 4 (1..10)  cost 175.75  maintenances 84  1359s
+policy cache: 1996 decisions copied from the other chunks
+scenario 5 (1..10)  cost 276.50  maintenances 82  2094s
+policy cache: 1984 decisions copied from the other chunks
+scenario 6 (1..10)  cost 209.63  maintenances 82  1667s
+policy cache: 1649 decisions copied from the other chunks
+scenario 7 (1..10)  cost 240.50  maintenances 80  1848s
+policy cache: 1705 decisions copied from the other chunks
+scenario 8 (1..10)  cost 189.75  maintenances 75  2090s
+policy cache: 1867 decisions copied from the other chunks
+scenario 9 (1..10)  cost 237.50  maintenances 81  2149s
+policy cache: 1879 decisions copied from the other chunks
+scenario 10 (1..10)  cost 267.37  maintenances 78  3404s
+done

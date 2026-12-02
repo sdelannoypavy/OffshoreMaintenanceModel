@@ -1,0 +1,95 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 501..750  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15
+scenario 501 (501..750)  cost 93.00  maintenances 75  1148s
+policy cache: 315 decisions copied from the other chunks
+scenario 502 (501..750)  cost 37.12  maintenances 67  336s
+policy cache: 125 decisions copied from the other chunks
+scenario 503 (501..750)  cost 40.62  maintenances 76  651s
+policy cache: 257 decisions copied from the other chunks
+scenario 504 (501..750)  cost 116.50  maintenances 66  646s
+policy cache: 237 decisions copied from the other chunks
+scenario 505 (501..750)  cost 104.25  maintenances 72  459s
+policy cache: 174 decisions copied from the other chunks
+scenario 506 (501..750)  cost 43.87  maintenances 69  968s
+policy cache: 274 decisions copied from the other chunks
+scenario 507 (501..750)  cost 60.87  maintenances 69  641s
+policy cache: 240 decisions copied from the other chunks
+scenario 508 (501..750)  cost 44.50  maintenances 69  335s
+policy cache: 108 decisions copied from the other chunks
+scenario 509 (501..750)  cost 26.87  maintenances 73  402s
+policy cache: 141 decisions copied from the other chunks
+scenario 510 (501..750)  cost 75.37  maintenances 72  672s
+policy cache: 226 decisions copied from the other chunks
+scenario 511 (501..750)  cost 100.00  maintenances 72  4023s
+policy cache: 159 decisions copied from the other chunks
+scenario 512 (501..750)  cost 38.25  maintenances 72  561s
+policy cache: 106 decisions copied from the other chunks
+scenario 513 (501..750)  cost 112.38  maintenances 69  898s
+policy cache: 153 decisions copied from the other chunks
+scenario 514 (501..750)  cost 36.62  maintenances 66  102s
+policy cache: 15 decisions copied from the other chunks
+scenario 515 (501..750)  cost 154.12  maintenances 69  953s
+policy cache: 239 decisions copied from the other chunks
+scenario 516 (501..750)  cost 36.37  maintenances 84  1056s
+policy cache: 262 decisions copied from the other chunks
+scenario 517 (501..750)  cost 112.00  maintenances 64  -1032s
+policy cache: 133 decisions copied from the other chunks
+scenario 518 (501..750)  cost 56.12  maintenances 73  852s
+policy cache: 259 decisions copied from the other chunks
+scenario 519 (501..750)  cost 56.00  maintenances 74  612s
+policy cache: 189 decisions copied from the other chunks
+scenario 520 (501..750)  cost 24.00  maintenances 65  499s
+policy cache: 162 decisions copied from the other chunks
+scenario 521 (501..750)  cost 86.75  maintenances 70  488s
+policy cache: 157 decisions copied from the other chunks
+scenario 522 (501..750)  cost 31.37  maintenances 68  370s
+policy cache: 120 decisions copied from the other chunks
+scenario 523 (501..750)  cost 170.25  maintenances 75  3861s
+policy cache: 204 decisions copied from the other chunks
+scenario 524 (501..750)  cost 22.00  maintenances 71  133s
+policy cache: 39 decisions copied from the other chunks
+scenario 525 (501..750)  cost 42.62  maintenances 74  453s
+policy cache: 153 decisions copied from the other chunks
+scenario 526 (501..750)  cost 87.00  maintenances 72  528s
+policy cache: 160 decisions copied from the other chunks
+scenario 527 (501..750)  cost 49.87  maintenances 66  397s
+policy cache: 119 decisions copied from the other chunks
+scenario 528 (501..750)  cost 51.87  maintenances 74  976s
+policy cache: 299 decisions copied from the other chunks
+scenario 529 (501..750)  cost 105.37  maintenances 71  731s
+policy cache: 242 decisions copied from the other chunks
+scenario 530 (501..750)  cost 52.87  maintenances 66  587s
+policy cache: 187 decisions copied from the other chunks
+scenario 531 (501..750)  cost 28.12  maintenances 73  449s
+policy cache: 145 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 2
+resume: 31 scenarios already complete
+  cache loaded: 7492 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_501_policy.csv
+policy cache: 7508 decisions (16 copied from the other chunks)
+  cache loaded: 7508 policies from paper_experiment/results/full9_fluid_cg/three_poles_fluid_cg_501_policy.csv
+fluid_cg three_poles scenarios 501..750  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15
+scenario 532 (501..750)  cost 45.12  maintenances 74  402s
+policy cache: 145 decisions copied from the other chunks
+scenario 533 (501..750)  cost 34.62  maintenances 66  66s
+policy cache: 41 decisions copied from the other chunks
+scenario 534 (501..750)  cost 79.50  maintenances 67  504s
+policy cache: 169 decisions copied from the other chunks
+scenario 535 (501..750)  cost 31.50  maintenances 73  434s
+policy cache: 174 decisions copied from the other chunks
+scenario 536 (501..750)  cost 37.75  maintenances 70  177s
+policy cache: 48 decisions copied from the other chunks
+scenario 537 (501..750)  cost 44.00  maintenances 67  791s
+policy cache: 196 decisions copied from the other chunks
+scenario 538 (501..750)  cost 23.37  maintenances 67  109s
+policy cache: 30 decisions copied from the other chunks
+scenario 539 (501..750)  cost 33.75  maintenances 71  582s
+policy cache: 130 decisions copied from the other chunks
+scenario 540 (501..750)  cost 52.62  maintenances 69  235s
+policy cache: 58 decisions copied from the other chunks

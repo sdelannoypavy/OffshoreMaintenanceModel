@@ -1,0 +1,12 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+state 28 H 12  98.1s  LP 25.3073  start 0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0
+state 29 H 12  97.2s  LP 28.7373  start 0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0
+state 30 H 12  201.8s  LP 65.0488  start 0-0-0-0-0-0-0-0-0-0-1-31-0-0-0-0-0-0-0-0-0
+state 28 H 18  363.4s  LP 46.7080  start 0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0
+  master LP solved after a numerical failure, attempt 2 ["Method" => 0]
+state 29 H 18  3075.3s  LP 51.7215  start 0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0
+state 30 H 18  437.9s  LP 89.8471  start 0-0-0-0-0-0-0-0-0-0-1-31-0-0-0-0-0-0-0-0-0
+state 28 H 24  861.4s  LP 69.0874  start 0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0

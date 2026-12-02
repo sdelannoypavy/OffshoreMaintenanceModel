@@ -1,0 +1,106 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 5108 decisions (5108 copied from the other chunks)
+  cache loaded: 5108 policies from paper_experiment/results/coupling_test/simple_summer/one_pole_simple_fluid_cg_351_policy.csv
+fluid_cg one_pole_simple scenarios 351..400  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 351 (351..400)  cost 584.25  maintenances 67  91s
+scenario 352 (351..400)  cost 437.62  maintenances 74  4s
+policy cache: 1 decisions copied from the other chunks
+scenario 353 (351..400)  cost 639.38  maintenances 76  5s
+policy cache: 7 decisions copied from the other chunks
+scenario 354 (351..400)  cost 424.75  maintenances 71  3s
+policy cache: 8 decisions copied from the other chunks
+scenario 355 (351..400)  cost 696.25  maintenances 80  3s
+policy cache: 7 decisions copied from the other chunks
+scenario 356 (351..400)  cost 783.00  maintenances 81  4s
+policy cache: 8 decisions copied from the other chunks
+scenario 357 (351..400)  cost 399.25  maintenances 68  2s
+policy cache: 6 decisions copied from the other chunks
+scenario 358 (351..400)  cost 423.00  maintenances 60  3s
+policy cache: 3 decisions copied from the other chunks
+scenario 359 (351..400)  cost 552.25  maintenances 67  3s
+policy cache: 8 decisions copied from the other chunks
+scenario 360 (351..400)  cost 522.62  maintenances 56  2s
+policy cache: 3 decisions copied from the other chunks
+scenario 361 (351..400)  cost 550.50  maintenances 64  2s
+policy cache: 7 decisions copied from the other chunks
+scenario 362 (351..400)  cost 516.25  maintenances 68  2s
+policy cache: 4 decisions copied from the other chunks
+scenario 363 (351..400)  cost 559.50  maintenances 73  3s
+policy cache: 7 decisions copied from the other chunks
+scenario 364 (351..400)  cost 782.62  maintenances 72  2s
+policy cache: 8 decisions copied from the other chunks
+scenario 365 (351..400)  cost 510.50  maintenances 67  5s
+policy cache: 7 decisions copied from the other chunks
+scenario 366 (351..400)  cost 396.12  maintenances 64  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 367 (351..400)  cost 560.75  maintenances 63  4s
+policy cache: 9 decisions copied from the other chunks
+scenario 368 (351..400)  cost 615.62  maintenances 70  7s
+policy cache: 8 decisions copied from the other chunks
+scenario 369 (351..400)  cost 490.38  maintenances 67  4s
+policy cache: 8 decisions copied from the other chunks
+scenario 370 (351..400)  cost 395.75  maintenances 67  2s
+policy cache: 8 decisions copied from the other chunks
+scenario 371 (351..400)  cost 429.62  maintenances 58  2s
+policy cache: 8 decisions copied from the other chunks
+scenario 372 (351..400)  cost 429.50  maintenances 81  3s
+policy cache: 4 decisions copied from the other chunks
+scenario 373 (351..400)  cost 457.00  maintenances 61  2s
+policy cache: 5 decisions copied from the other chunks
+scenario 374 (351..400)  cost 406.12  maintenances 85  2s
+policy cache: 6 decisions copied from the other chunks
+scenario 375 (351..400)  cost 808.00  maintenances 78  3s
+policy cache: 6 decisions copied from the other chunks
+scenario 376 (351..400)  cost 473.25  maintenances 62  3s
+policy cache: 7 decisions copied from the other chunks
+scenario 377 (351..400)  cost 510.62  maintenances 71  2s
+policy cache: 3 decisions copied from the other chunks
+scenario 378 (351..400)  cost 537.00  maintenances 69  3s
+policy cache: 11 decisions copied from the other chunks
+scenario 379 (351..400)  cost 537.12  maintenances 68  3s
+policy cache: 6 decisions copied from the other chunks
+scenario 380 (351..400)  cost 566.50  maintenances 76  3s
+policy cache: 9 decisions copied from the other chunks
+scenario 381 (351..400)  cost 665.00  maintenances 77  4s
+policy cache: 11 decisions copied from the other chunks
+scenario 382 (351..400)  cost 576.50  maintenances 62  3s
+policy cache: 5 decisions copied from the other chunks
+scenario 383 (351..400)  cost 417.38  maintenances 66  2s
+policy cache: 6 decisions copied from the other chunks
+scenario 384 (351..400)  cost 826.12  maintenances 87  3s
+policy cache: 4 decisions copied from the other chunks
+scenario 385 (351..400)  cost 556.38  maintenances 67  4s
+policy cache: 5 decisions copied from the other chunks
+scenario 386 (351..400)  cost 421.50  maintenances 69  3s
+policy cache: 7 decisions copied from the other chunks
+scenario 387 (351..400)  cost 758.38  maintenances 79  5s
+policy cache: 5 decisions copied from the other chunks
+scenario 388 (351..400)  cost 631.25  maintenances 79  2s
+policy cache: 3 decisions copied from the other chunks
+scenario 389 (351..400)  cost 323.50  maintenances 59  3s
+policy cache: 5 decisions copied from the other chunks
+scenario 390 (351..400)  cost 562.38  maintenances 62  3s
+policy cache: 4 decisions copied from the other chunks
+scenario 391 (351..400)  cost 563.00  maintenances 83  2s
+policy cache: 3 decisions copied from the other chunks
+scenario 392 (351..400)  cost 374.38  maintenances 69  3s
+policy cache: 12 decisions copied from the other chunks
+scenario 393 (351..400)  cost 530.75  maintenances 75  1s
+policy cache: 4 decisions copied from the other chunks
+scenario 394 (351..400)  cost 639.00  maintenances 78  2s
+policy cache: 6 decisions copied from the other chunks
+scenario 395 (351..400)  cost 522.50  maintenances 60  3s
+policy cache: 6 decisions copied from the other chunks
+scenario 396 (351..400)  cost 571.62  maintenances 70  1s
+policy cache: 3 decisions copied from the other chunks
+scenario 397 (351..400)  cost 525.88  maintenances 63  1s
+policy cache: 3 decisions copied from the other chunks
+scenario 398 (351..400)  cost 494.50  maintenances 70  1s
+policy cache: 8 decisions copied from the other chunks
+scenario 399 (351..400)  cost 836.50  maintenances 89  3s
+policy cache: 6 decisions copied from the other chunks
+scenario 400 (351..400)  cost 339.38  maintenances 65  1s
+done

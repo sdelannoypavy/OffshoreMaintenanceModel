@@ -1,0 +1,16 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum two_poles scenarios 1..5  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..5)  cost 72.00  maintenances 40  51s
+policy cache: 59 decisions copied from the other chunks
+scenario 2 (1..5)  cost 130.50  maintenances 42  9s
+policy cache: 27 decisions copied from the other chunks
+scenario 3 (1..5)  cost 60.50  maintenances 41  5s
+policy cache: 42 decisions copied from the other chunks
+scenario 4 (1..5)  cost 118.75  maintenances 42  3s
+policy cache: 16 decisions copied from the other chunks
+scenario 5 (1..5)  cost 109.50  maintenances 43  3s
+done

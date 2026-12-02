@@ -1,0 +1,106 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 4395 decisions (4395 copied from the other chunks)
+  cache loaded: 4395 policies from paper_experiment/results/coupling_test/mtbf_low/one_pole_fluid_cg_701_policy.csv
+fluid_cg one_pole scenarios 701..750  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 6 decisions copied from the other chunks
+scenario 701 (701..750)  cost 7.63  maintenances 22  86s
+policy cache: 16 decisions copied from the other chunks
+scenario 702 (701..750)  cost 92.62  maintenances 26  3s
+scenario 703 (701..750)  cost 40.87  maintenances 25  19s
+scenario 704 (701..750)  cost 46.50  maintenances 25  3s
+policy cache: 3 decisions copied from the other chunks
+scenario 705 (701..750)  cost 28.87  maintenances 24  13s
+policy cache: 2 decisions copied from the other chunks
+scenario 706 (701..750)  cost 83.00  maintenances 28  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 707 (701..750)  cost 82.37  maintenances 24  11s
+policy cache: 13 decisions copied from the other chunks
+scenario 708 (701..750)  cost 54.13  maintenances 25  4s
+policy cache: 3 decisions copied from the other chunks
+scenario 709 (701..750)  cost 75.87  maintenances 25  1s
+policy cache: 5 decisions copied from the other chunks
+scenario 710 (701..750)  cost 80.75  maintenances 24  3s
+policy cache: 10 decisions copied from the other chunks
+scenario 711 (701..750)  cost 42.62  maintenances 26  1s
+policy cache: 5 decisions copied from the other chunks
+scenario 712 (701..750)  cost 134.75  maintenances 28  1s
+policy cache: 16 decisions copied from the other chunks
+scenario 713 (701..750)  cost 7.25  maintenances 23  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 714 (701..750)  cost 11.50  maintenances 24  2s
+policy cache: 11 decisions copied from the other chunks
+scenario 715 (701..750)  cost 21.12  maintenances 23  0s
+policy cache: 12 decisions copied from the other chunks
+scenario 716 (701..750)  cost 21.00  maintenances 24  1s
+policy cache: 13 decisions copied from the other chunks
+scenario 717 (701..750)  cost 39.25  maintenances 23  0s
+policy cache: 16 decisions copied from the other chunks
+scenario 718 (701..750)  cost 24.62  maintenances 24  2s
+policy cache: 6 decisions copied from the other chunks
+scenario 719 (701..750)  cost 27.50  maintenances 27  9s
+policy cache: 31 decisions copied from the other chunks
+scenario 720 (701..750)  cost 7.38  maintenances 23  0s
+policy cache: 12 decisions copied from the other chunks
+scenario 721 (701..750)  cost 54.25  maintenances 24  1s
+policy cache: 14 decisions copied from the other chunks
+scenario 722 (701..750)  cost 53.00  maintenances 23  1s
+policy cache: 12 decisions copied from the other chunks
+scenario 723 (701..750)  cost 71.37  maintenances 22  1s
+policy cache: 7 decisions copied from the other chunks
+scenario 724 (701..750)  cost 38.25  maintenances 27  12s
+policy cache: 19 decisions copied from the other chunks
+scenario 725 (701..750)  cost 54.75  maintenances 26  4s
+policy cache: 14 decisions copied from the other chunks
+scenario 726 (701..750)  cost 59.75  maintenances 25  2s
+policy cache: 4 decisions copied from the other chunks
+scenario 727 (701..750)  cost 80.37  maintenances 26  1s
+policy cache: 5 decisions copied from the other chunks
+scenario 728 (701..750)  cost 75.88  maintenances 27  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 729 (701..750)  cost 37.00  maintenances 27  0s
+policy cache: 10 decisions copied from the other chunks
+scenario 730 (701..750)  cost 86.00  maintenances 25  3s
+policy cache: 13 decisions copied from the other chunks
+scenario 731 (701..750)  cost 53.37  maintenances 25  1s
+policy cache: 11 decisions copied from the other chunks
+scenario 732 (701..750)  cost 101.25  maintenances 23  1s
+policy cache: 5 decisions copied from the other chunks
+scenario 733 (701..750)  cost 30.62  maintenances 25  2s
+policy cache: 11 decisions copied from the other chunks
+scenario 734 (701..750)  cost 16.62  maintenances 27  11s
+policy cache: 28 decisions copied from the other chunks
+scenario 735 (701..750)  cost 95.25  maintenances 27  2s
+policy cache: 13 decisions copied from the other chunks
+scenario 736 (701..750)  cost 36.00  maintenances 22  1s
+policy cache: 7 decisions copied from the other chunks
+scenario 737 (701..750)  cost 12.38  maintenances 25  1s
+policy cache: 5 decisions copied from the other chunks
+scenario 738 (701..750)  cost 58.38  maintenances 29  6s
+policy cache: 21 decisions copied from the other chunks
+scenario 739 (701..750)  cost 76.25  maintenances 23  0s
+policy cache: 7 decisions copied from the other chunks
+scenario 740 (701..750)  cost 27.88  maintenances 24  6s
+policy cache: 18 decisions copied from the other chunks
+scenario 741 (701..750)  cost 34.62  maintenances 24  1s
+policy cache: 7 decisions copied from the other chunks
+scenario 742 (701..750)  cost 40.00  maintenances 24  1s
+policy cache: 11 decisions copied from the other chunks
+scenario 743 (701..750)  cost 26.12  maintenances 22  0s
+policy cache: 17 decisions copied from the other chunks
+scenario 744 (701..750)  cost 14.50  maintenances 26  2s
+policy cache: 18 decisions copied from the other chunks
+scenario 745 (701..750)  cost 103.25  maintenances 25  3s
+policy cache: 15 decisions copied from the other chunks
+scenario 746 (701..750)  cost 61.00  maintenances 26  16s
+policy cache: 30 decisions copied from the other chunks
+scenario 747 (701..750)  cost 8.75  maintenances 20  1s
+policy cache: 3 decisions copied from the other chunks
+scenario 748 (701..750)  cost 64.25  maintenances 25  3s
+policy cache: 5 decisions copied from the other chunks
+scenario 749 (701..750)  cost 35.62  maintenances 26  0s
+policy cache: 14 decisions copied from the other chunks
+scenario 750 (701..750)  cost 101.12  maintenances 28  15s
+done

@@ -1,0 +1,30 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+\definecolor{onecol}{RGB}{140,200,235}
+\definecolor{threecol}{RGB}{250,170,100}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=1.6cm}, width=6cm, height=4.6cm, ybar,
+  ymin=0, enlarge x limits=0.12, tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small}, area legend, legend style={font=\scriptsize, at={(0.97,0.97)}, anchor=north east},
+  /pgf/bar width=5pt, ymajorgrids, grid style={gray!25}]
+\nextgroupplot[title={Penalty-free days declared}, ylabel={days per substation and year},
+  xtick={1,...,6}, xticklabels={{Jan--Feb},{Mar--Apr},{May--Jun},{Jul--Aug},{Sep--Oct},{Nov--Dec}}, x tick label style={rotate=45, anchor=east}]
+\addplot[fill=onecol, draw=black, line width=0.3pt] coordinates {(1,4.451) (2,1.972) (3,2.378) (4,1.841) (5,2.441) (6,12.315)};
+\addplot[fill=threecol, draw=black, line width=0.3pt] coordinates {(1,4.316) (2,2.496) (3,2.428) (4,1.922) (5,2.394) (6,12.344)};
+\nextgroupplot[title={Repairs on the same days}, ylabel={\% of the repairs}, xlabel={group size (same substation)},
+  xtick={1,...,3}, xmin=0.5, xmax=3.5, enlarge x limits=false]
+\addplot[fill=onecol, draw=black, line width=0.3pt] coordinates {(1,100.0) (2,0.0) (3,0.0)};
+\addplot[fill=threecol, draw=black, line width=0.3pt] coordinates {(1,100.0) (2,0.0) (3,0.0)};
+\legend{one substation, three substations}
+\nextgroupplot[title={Repairs in the same period}, ylabel={\% of the periods with a repair},
+  xlabel={repairs in the period (all substations)}, xtick={1,...,6}, xmin=0.5, xmax=6.5, enlarge x limits=false]
+\addplot[fill=onecol, draw=black, line width=0.3pt] coordinates {(1,81.913) (2,18.087) (3,0.0) (4,0.0) (5,0.0) (6,0.0)};
+\addplot[fill=threecol, draw=black, line width=0.3pt] coordinates {(1,63.131) (2,20.334) (3,9.787) (4,4.889) (5,1.6) (6,0.26)};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

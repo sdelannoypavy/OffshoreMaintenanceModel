@@ -1,0 +1,68 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum one_pole scenarios 170..182  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 0 scenarios already complete
+  cache loaded: 7 policies from paper_experiment/results/horizon_sim/H36/one_pole_fluid_enum_170_policy.csv
+policy cache: 52 decisions (45 copied from the other chunks)
+  cache loaded: 52 policies from paper_experiment/results/horizon_sim/H36/one_pole_fluid_enum_170_policy.csv
+fluid_enum one_pole scenarios 170..182  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 170 (170..182)  cost 156.07  maintenances 18  1652s
+policy cache: 430 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 171 (170..182)  cost 116.15  maintenances 17  564s
+policy cache: 227 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0, "NumericFocus" => 3]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 172 (170..182)  cost 220.00  maintenances 20  1438s
+policy cache: 1099 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 173 (170..182)  cost 82.25  maintenances 15  993s
+policy cache: 731 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 174 (170..182)  cost 179.72  maintenances 24  317s
+policy cache: 220 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 175 (170..182)  cost 218.78  maintenances 20  680s
+policy cache: 454 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 176 (170..182)  cost 155.47  maintenances 21  284s
+policy cache: 184 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 177 (170..182)  cost 120.90  maintenances 20  533s
+policy cache: 330 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 178 (170..182)  cost 193.10  maintenances 21  73s
+policy cache: 55 decisions copied from the other chunks
+scenario 179 (170..182)  cost 21.27  maintenances 11  61s
+policy cache: 25 decisions copied from the other chunks
+scenario 180 (170..182)  cost 6.23  maintenances 8  188s
+policy cache: 136 decisions copied from the other chunks
+scenario 181 (170..182)  cost 206.70  maintenances 20  314s
+policy cache: 212 decisions copied from the other chunks

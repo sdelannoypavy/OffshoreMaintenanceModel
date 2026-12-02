@@ -1,0 +1,79 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 59560 decisions (59560 copied from the other chunks)
+  cache loaded: 59560 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_626_policy.csv
+fluid_cg three_poles_simple scenarios 626..650  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+policy cache: 134 decisions copied from the other chunks
+scenario 626 (626..650)  cost 2383.50  maintenances 155  346s
+policy cache: 1045 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 1 scenarios already complete
+  cache loaded: 60888 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_626_policy.csv
+policy cache: 61508 decisions (620 copied from the other chunks)
+  cache loaded: 61508 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_626_policy.csv
+fluid_cg three_poles_simple scenarios 626..650  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 627 (626..650)  cost 2399.88  maintenances 167  360s
+policy cache: 1680 decisions copied from the other chunks
+scenario 628 (626..650)  cost 2177.88  maintenances 151  177s
+policy cache: 2125 decisions copied from the other chunks
+scenario 629 (626..650)  cost 2348.00  maintenances 151  334s
+policy cache: 2177 decisions copied from the other chunks
+scenario 630 (626..650)  cost 2456.00  maintenances 154  336s
+policy cache: 2230 decisions copied from the other chunks
+scenario 631 (626..650)  cost 2273.12  maintenances 152  292s
+policy cache: 2234 decisions copied from the other chunks
+scenario 632 (626..650)  cost 2525.88  maintenances 164  371s
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 7 scenarios already complete
+  cache loaded: 72629 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_626_policy.csv
+policy cache: 74711 decisions (2082 copied from the other chunks)
+  cache loaded: 74711 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_626_policy.csv
+fluid_cg three_poles_simple scenarios 626..650  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 633 (626..650)  cost 2115.88  maintenances 134  740s
+policy cache: 2059 decisions copied from the other chunks
+scenario 634 (626..650)  cost 2409.62  maintenances 156  436s
+policy cache: 2246 decisions copied from the other chunks
+scenario 635 (626..650)  cost 2357.75  maintenances 143  415s
+policy cache: 2257 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 81732 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_626_policy.csv
+policy cache: 83319 decisions (1587 copied from the other chunks)
+  cache loaded: 83319 policies from paper_experiment/results/coupling_test/simple_summer_d30/three_poles_simple_fluid_cg_626_policy.csv
+fluid_cg three_poles_simple scenarios 626..650  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 636 (626..650)  cost 2533.25  maintenances 146  82s
+policy cache: 913 decisions copied from the other chunks
+scenario 637 (626..650)  cost 2393.50  maintenances 152  284s
+policy cache: 2271 decisions copied from the other chunks
+scenario 638 (626..650)  cost 2285.12  maintenances 152  302s
+policy cache: 2319 decisions copied from the other chunks
+scenario 639 (626..650)  cost 2466.25  maintenances 168  288s
+policy cache: 2096 decisions copied from the other chunks
+scenario 640 (626..650)  cost 2107.75  maintenances 152  367s
+policy cache: 2439 decisions copied from the other chunks
+scenario 641 (626..650)  cost 2639.12  maintenances 160  247s
+policy cache: 1994 decisions copied from the other chunks
+scenario 642 (626..650)  cost 2370.38  maintenances 154  2200s
+policy cache: 2276 decisions copied from the other chunks
+scenario 643 (626..650)  cost 2496.75  maintenances 147  248s
+policy cache: 1843 decisions copied from the other chunks
+scenario 644 (626..650)  cost 2124.12  maintenances 154  604s
+policy cache: 2236 decisions copied from the other chunks
+scenario 645 (626..650)  cost 2343.00  maintenances 144  722s
+policy cache: 2187 decisions copied from the other chunks
+scenario 646 (626..650)  cost 2301.00  maintenances 160  4879s
+policy cache: 2229 decisions copied from the other chunks
+scenario 647 (626..650)  cost 2313.38  maintenances 150  638s
+policy cache: 2100 decisions copied from the other chunks
+scenario 648 (626..650)  cost 3100.62  maintenances 163  441s

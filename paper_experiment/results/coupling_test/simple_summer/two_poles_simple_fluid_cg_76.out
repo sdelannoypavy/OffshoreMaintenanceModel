@@ -1,0 +1,41 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg two_poles_simple scenarios 76..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 76 (76..100)  cost 1447.12  maintenances 140  314s
+policy cache: 1463 decisions copied from the other chunks
+scenario 77 (76..100)  cost 780.12  maintenances 124  133s
+policy cache: 1425 decisions copied from the other chunks
+scenario 78 (76..100)  cost 1249.38  maintenances 144  139s
+policy cache: 1388 decisions copied from the other chunks
+scenario 79 (76..100)  cost 1029.88  maintenances 130  134s
+policy cache: 1345 decisions copied from the other chunks
+scenario 80 (76..100)  cost 1263.50  maintenances 133  133s
+policy cache: 1700 decisions copied from the other chunks
+scenario 81 (76..100)  cost 1270.12  maintenances 145  119s
+policy cache: 1711 decisions copied from the other chunks
+scenario 82 (76..100)  cost 907.12  maintenances 137  163s
+policy cache: 1670 decisions copied from the other chunks
+scenario 83 (76..100)  cost 981.75  maintenances 131  161s
+policy cache: 1755 decisions copied from the other chunks
+scenario 84 (76..100)  cost 961.62  maintenances 144  204s
+policy cache: 1554 decisions copied from the other chunks
+scenario 85 (76..100)  cost 943.38  maintenances 137  184s
+policy cache: 1693 decisions copied from the other chunks
+scenario 86 (76..100)  cost 880.62  maintenances 139  211s
+policy cache: 1591 decisions copied from the other chunks
+scenario 87 (76..100)  cost 1018.62  maintenances 145  249s
+policy cache: 1703 decisions copied from the other chunks
+scenario 88 (76..100)  cost 881.38  maintenances 135  212s
+policy cache: 1518 decisions copied from the other chunks
+scenario 89 (76..100)  cost 1086.88  maintenances 142  198s
+policy cache: 1558 decisions copied from the other chunks
+scenario 90 (76..100)  cost 1029.00  maintenances 144  239s
+policy cache: 1613 decisions copied from the other chunks
+scenario 91 (76..100)  cost 1052.62  maintenances 149  261s
+policy cache: 1572 decisions copied from the other chunks
+scenario 92 (76..100)  cost 1163.50  maintenances 144  267s
+policy cache: 1600 decisions copied from the other chunks
+scenario 93 (76..100)  cost 1265.12  maintenances 136  323s

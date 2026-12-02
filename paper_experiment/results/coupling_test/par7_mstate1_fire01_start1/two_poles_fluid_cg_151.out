@@ -1,0 +1,32 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 659 decisions (659 copied from the other chunks)
+  cache loaded: 659 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_151_policy.csv
+fluid_cg two_poles scenarios 151..160  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 9 decisions copied from the other chunks
+scenario 151 (151..160)  cost 134.37  maintenances 36  297s
+policy cache: 1952 decisions copied from the other chunks
+scenario 152 (151..160)  cost 72.70  maintenances 42  225s
+policy cache: 1500 decisions copied from the other chunks
+scenario 153 (151..160)  cost 158.85  maintenances 47  164s
+policy cache: 1268 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 3 scenarios already complete
+  cache loaded: 5697 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_151_policy.csv
+policy cache: 6014 decisions (317 copied from the other chunks)
+  cache loaded: 6014 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/two_poles_fluid_cg_151_policy.csv
+fluid_cg two_poles scenarios 151..160  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 154 (151..160)  cost 86.35  maintenances 32  194s
+policy cache: 379 decisions copied from the other chunks
+scenario 155 (151..160)  cost 136.62  maintenances 39  139s
+policy cache: 723 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 5 scenarios already complete

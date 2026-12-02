@@ -1,0 +1,35 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 71..80  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 71 (71..80)  cost 139.00  maintenances 90  853s
+policy cache: 1940 decisions copied from the other chunks
+scenario 72 (71..80)  cost 205.25  maintenances 88  1090s
+policy cache: 1885 decisions copied from the other chunks
+scenario 73 (71..80)  cost 175.38  maintenances 88  1494s
+policy cache: 2339 decisions copied from the other chunks
+scenario 74 (71..80)  cost 135.50  maintenances 84  1198s
+policy cache: 1995 decisions copied from the other chunks
+scenario 75 (71..80)  cost 311.12  maintenances 88  1409s
+policy cache: 1950 decisions copied from the other chunks
+scenario 76 (71..80)  cost 184.12  maintenances 87  1445s
+policy cache: 2000 decisions copied from the other chunks
+scenario 77 (71..80)  cost 73.50  maintenances 95  1280s
+policy cache: 1510 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 7 scenarios already complete
+  cache loaded: 14384 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_71_policy.csv
+policy cache: 15444 decisions (1060 copied from the other chunks)
+  cache loaded: 15444 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_71_policy.csv
+fluid_cg three_poles scenarios 71..80  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 78 (71..80)  cost 183.50  maintenances 88  447s
+policy cache: 930 decisions copied from the other chunks
+scenario 79 (71..80)  cost 245.25  maintenances 86  1022s
+policy cache: 1809 decisions copied from the other chunks
+scenario 80 (71..80)  cost 167.50  maintenances 88  858s
+done

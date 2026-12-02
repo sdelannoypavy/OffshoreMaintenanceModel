@@ -1,0 +1,4 @@
+1005 paper_experiment/results/coupling_test/seq7_timing/one_pole_fluid_enum_1
+1006 paper_experiment/results/coupling_test/seq7_timing/one_pole_fluid_cg_1
+1007 paper_experiment/results/coupling_test/seq7_timing/three_poles_fluid_enum_1
+1008 paper_experiment/results/coupling_test/seq7_timing/three_poles_fluid_cg_1

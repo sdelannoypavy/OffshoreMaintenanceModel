@@ -26,7 +26,8 @@
 #     remaining last days (no maintenance, every repair is complete). On every block b, the capacity
 #     loss of a pole is Cl_b = 1 if one of its components is under repair, else the largest loss
 #     ℓ_m(n_m) of its components whose repair is not complete (eq:intro-capacity-loss).
-#   * f_b declared penalty-free days in block b, Σ_b f_b = κ_t = Δ q_t (multiple of Δ, as in the
+#   * f_b declared penalty-free days in block b, at most its number of declarable days (none in the
+#     lead time), Σ_b f_b = κ_t = Δ q_t (multiple of Δ, as in the
 #     simulations), Σ_{t in a year} κ_t ≤ K0. The penalty of block b is π (|b| Cl_b − f_b Cl_b), the
 #     product f_b Cl_b being written with the binary expansion of f_b (exact).
 #   * technician capacity on every slot, replacement cost Rc_m and mobilization cost.
@@ -157,7 +158,8 @@ function build_anticipative_full(fd::FluidData, scen::Int)
                 nb = floor(Int, log2(len)) + 1
                 bits = [@variable(model, binary = true) for _ in 1:nb]
                 f = sum(2^(i - 1) * bits[i] for i in 1:nb)
-                @constraint(model, f <= len)
+                # no more declared days than declarable days in the block (none in the lead time 1..LEAD_MARGIN)
+                @constraint(model, f <= count(is_declarable_day, d1:d2))
                 z = [@variable(model, lower_bound = 0) for _ in 1:nb]
                 for i in 1:nb
                     @constraint(model, z[i] <= bits[i]); @constraint(model, z[i] <= Cl)

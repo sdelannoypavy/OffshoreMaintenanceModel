@@ -1,0 +1,55 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 12378 decisions (12378 copied from the other chunks)
+  cache loaded: 12378 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_321_policy.csv
+fluid_cg two_poles scenarios 321..340  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 321 (321..340)  cost 175.75  maintenances 47  251s
+policy cache: 537 decisions copied from the other chunks
+scenario 322 (321..340)  cost 47.12  maintenances 49  126s
+policy cache: 433 decisions copied from the other chunks
+scenario 323 (321..340)  cost 99.62  maintenances 46  127s
+policy cache: 437 decisions copied from the other chunks
+scenario 324 (321..340)  cost 136.75  maintenances 53  303s
+policy cache: 785 decisions copied from the other chunks
+scenario 325 (321..340)  cost 79.75  maintenances 49  308s
+policy cache: 764 decisions copied from the other chunks
+scenario 326 (321..340)  cost 117.75  maintenances 52  494s
+policy cache: 828 decisions copied from the other chunks
+scenario 327 (321..340)  cost 75.25  maintenances 52  352s
+policy cache: 591 decisions copied from the other chunks
+scenario 328 (321..340)  cost 60.62  maintenances 54  214s
+policy cache: 342 decisions copied from the other chunks
+scenario 329 (321..340)  cost 25.00  maintenances 47  146s
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 9 scenarios already complete
+  cache loaded: 17466 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_321_policy.csv
+policy cache: 17724 decisions (258 copied from the other chunks)
+  cache loaded: 17724 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_321_policy.csv
+fluid_cg two_poles scenarios 321..340  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 330 (321..340)  cost 29.62  maintenances 51  177s
+policy cache: 392 decisions copied from the other chunks
+scenario 331 (321..340)  cost 76.50  maintenances 51  190s
+policy cache: 510 decisions copied from the other chunks
+scenario 332 (321..340)  cost 20.50  maintenances 46  194s
+policy cache: 524 decisions copied from the other chunks
+scenario 333 (321..340)  cost 13.38  maintenances 50  195s
+policy cache: 532 decisions copied from the other chunks
+scenario 334 (321..340)  cost 108.12  maintenances 49  198s
+policy cache: 508 decisions copied from the other chunks
+scenario 335 (321..340)  cost 29.37  maintenances 46  199s
+policy cache: 544 decisions copied from the other chunks
+scenario 336 (321..340)  cost 77.75  maintenances 56  254s
+policy cache: 678 decisions copied from the other chunks
+scenario 337 (321..340)  cost 115.62  maintenances 54  382s
+policy cache: 1006 decisions copied from the other chunks
+scenario 338 (321..340)  cost 14.88  maintenances 47  255s
+policy cache: 801 decisions copied from the other chunks
+scenario 339 (321..340)  cost 74.75  maintenances 51  282s
+policy cache: 904 decisions copied from the other chunks
+scenario 340 (321..340)  cost 118.25  maintenances 53  183s
+done

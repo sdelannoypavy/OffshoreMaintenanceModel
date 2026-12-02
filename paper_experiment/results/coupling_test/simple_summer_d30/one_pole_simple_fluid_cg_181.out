@@ -1,0 +1,46 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg one_pole_simple scenarios 181..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 181 (181..200)  cost 634.00  maintenances 65  92s
+policy cache: 637 decisions copied from the other chunks
+scenario 182 (181..200)  cost 505.75  maintenances 56  7s
+policy cache: 349 decisions copied from the other chunks
+scenario 183 (181..200)  cost 796.50  maintenances 66  7s
+policy cache: 397 decisions copied from the other chunks
+scenario 184 (181..200)  cost 576.50  maintenances 62  4s
+policy cache: 255 decisions copied from the other chunks
+scenario 185 (181..200)  cost 688.38  maintenances 60  5s
+policy cache: 240 decisions copied from the other chunks
+scenario 186 (181..200)  cost 559.12  maintenances 57  6s
+policy cache: 236 decisions copied from the other chunks
+scenario 187 (181..200)  cost 709.75  maintenances 57  4s
+policy cache: 153 decisions copied from the other chunks
+scenario 188 (181..200)  cost 954.62  maintenances 69  6s
+policy cache: 178 decisions copied from the other chunks
+scenario 189 (181..200)  cost 523.75  maintenances 65  6s
+policy cache: 197 decisions copied from the other chunks
+scenario 190 (181..200)  cost 709.62  maintenances 64  4s
+policy cache: 140 decisions copied from the other chunks
+scenario 191 (181..200)  cost 739.25  maintenances 58  4s
+policy cache: 177 decisions copied from the other chunks
+scenario 192 (181..200)  cost 797.75  maintenances 60  7s
+policy cache: 183 decisions copied from the other chunks
+scenario 193 (181..200)  cost 803.38  maintenances 65  5s
+policy cache: 159 decisions copied from the other chunks
+scenario 194 (181..200)  cost 574.88  maintenances 51  6s
+policy cache: 153 decisions copied from the other chunks
+scenario 195 (181..200)  cost 598.50  maintenances 58  2s
+policy cache: 146 decisions copied from the other chunks
+scenario 196 (181..200)  cost 986.75  maintenances 69  3s
+policy cache: 133 decisions copied from the other chunks
+scenario 197 (181..200)  cost 766.12  maintenances 58  3s
+policy cache: 121 decisions copied from the other chunks
+scenario 198 (181..200)  cost 638.50  maintenances 66  2s
+policy cache: 108 decisions copied from the other chunks
+scenario 199 (181..200)  cost 534.75  maintenances 48  2s
+policy cache: 136 decisions copied from the other chunks
+scenario 200 (181..200)  cost 627.88  maintenances 59  2s
+done

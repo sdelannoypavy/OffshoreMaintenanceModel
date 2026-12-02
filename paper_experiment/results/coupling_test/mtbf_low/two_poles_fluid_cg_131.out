@@ -1,0 +1,33 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg two_poles scenarios 131..143  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 131 (131..143)  cost 144.62  maintenances 50  1042s
+policy cache: 1429 decisions copied from the other chunks
+scenario 132 (131..143)  cost 62.50  maintenances 49  751s
+policy cache: 1338 decisions copied from the other chunks
+scenario 133 (131..143)  cost 74.50  maintenances 60  473s
+policy cache: 861 decisions copied from the other chunks
+scenario 134 (131..143)  cost 61.50  maintenances 48  562s
+policy cache: 966 decisions copied from the other chunks
+scenario 135 (131..143)  cost 42.00  maintenances 44  406s
+policy cache: 776 decisions copied from the other chunks
+scenario 136 (131..143)  cost 28.00  maintenances 49  259s
+policy cache: 463 decisions copied from the other chunks
+scenario 137 (131..143)  cost 60.00  maintenances 49  422s
+policy cache: 761 decisions copied from the other chunks
+scenario 138 (131..143)  cost 71.25  maintenances 54  334s
+policy cache: 661 decisions copied from the other chunks
+scenario 139 (131..143)  cost 96.37  maintenances 51  485s
+policy cache: 924 decisions copied from the other chunks
+scenario 140 (131..143)  cost 224.13  maintenances 48  353s
+policy cache: 685 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 141 (131..143)  cost 114.50  maintenances 53  273s
+policy cache: 500 decisions copied from the other chunks
+scenario 142 (131..143)  cost 94.38  maintenances 50  180s
+policy cache: 367 decisions copied from the other chunks
+scenario 143 (131..143)  cost 247.37  maintenances 54  486s
+done

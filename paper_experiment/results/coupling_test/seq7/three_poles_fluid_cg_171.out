@@ -1,0 +1,36 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 171..180  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 171 (171..180)  cost 281.25  maintenances 79  1807s
+policy cache: 2075 decisions copied from the other chunks
+scenario 172 (171..180)  cost 161.12  maintenances 82  1993s
+policy cache: 2039 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4394 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_171_policy.csv
+policy cache: 5294 decisions (900 copied from the other chunks)
+  cache loaded: 5294 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_171_policy.csv
+fluid_cg three_poles scenarios 171..180  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 173 (171..180)  cost 178.12  maintenances 83  565s
+policy cache: 1209 decisions copied from the other chunks
+scenario 174 (171..180)  cost 222.62  maintenances 81  1477s
+policy cache: 2127 decisions copied from the other chunks
+scenario 175 (171..180)  cost 122.62  maintenances 80  2004s
+policy cache: 1863 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 176 (171..180)  cost 196.75  maintenances 79  1882s
+policy cache: 1798 decisions copied from the other chunks
+scenario 177 (171..180)  cost 242.88  maintenances 88  2079s
+policy cache: 2103 decisions copied from the other chunks
+scenario 178 (171..180)  cost 169.25  maintenances 78  2370s
+policy cache: 1924 decisions copied from the other chunks
+scenario 179 (171..180)  cost 192.12  maintenances 78  2847s
+policy cache: 1731 decisions copied from the other chunks
+scenario 180 (171..180)  cost 124.62  maintenances 81  2634s
+done

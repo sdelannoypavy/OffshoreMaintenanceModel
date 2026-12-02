@@ -1,0 +1,107 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 2458 decisions (2458 copied from the other chunks)
+  cache loaded: 2458 policies from paper_experiment/results/coupling_test/mtbf_low/one_pole_fluid_cg_301_policy.csv
+fluid_cg one_pole scenarios 301..350  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 301 (301..350)  cost 107.87  maintenances 29  80s
+policy cache: 74 decisions copied from the other chunks
+scenario 302 (301..350)  cost 19.00  maintenances 24  3s
+policy cache: 22 decisions copied from the other chunks
+scenario 303 (301..350)  cost 24.00  maintenances 23  1s
+policy cache: 14 decisions copied from the other chunks
+scenario 304 (301..350)  cost 100.88  maintenances 28  10s
+policy cache: 52 decisions copied from the other chunks
+scenario 305 (301..350)  cost 13.37  maintenances 22  0s
+policy cache: 9 decisions copied from the other chunks
+scenario 306 (301..350)  cost 26.88  maintenances 21  4s
+policy cache: 17 decisions copied from the other chunks
+scenario 307 (301..350)  cost 33.62  maintenances 27  3s
+policy cache: 26 decisions copied from the other chunks
+scenario 308 (301..350)  cost 40.62  maintenances 23  11s
+policy cache: 38 decisions copied from the other chunks
+scenario 309 (301..350)  cost 42.25  maintenances 21  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 310 (301..350)  cost 30.62  maintenances 23  1s
+policy cache: 10 decisions copied from the other chunks
+scenario 311 (301..350)  cost 7.38  maintenances 23  1s
+policy cache: 13 decisions copied from the other chunks
+scenario 312 (301..350)  cost 47.62  maintenances 25  8s
+policy cache: 46 decisions copied from the other chunks
+scenario 313 (301..350)  cost 80.62  maintenances 27  1s
+policy cache: 9 decisions copied from the other chunks
+scenario 314 (301..350)  cost 114.38  maintenances 29  7s
+policy cache: 38 decisions copied from the other chunks
+scenario 315 (301..350)  cost 78.87  maintenances 25  0s
+policy cache: 7 decisions copied from the other chunks
+scenario 316 (301..350)  cost 65.00  maintenances 24  1s
+policy cache: 13 decisions copied from the other chunks
+scenario 317 (301..350)  cost 41.37  maintenances 24  2s
+policy cache: 17 decisions copied from the other chunks
+scenario 318 (301..350)  cost 27.37  maintenances 24  5s
+policy cache: 22 decisions copied from the other chunks
+scenario 319 (301..350)  cost 31.12  maintenances 28  3s
+policy cache: 21 decisions copied from the other chunks
+scenario 320 (301..350)  cost 60.12  maintenances 26  7s
+policy cache: 26 decisions copied from the other chunks
+scenario 321 (301..350)  cost 78.50  maintenances 22  1s
+policy cache: 16 decisions copied from the other chunks
+scenario 322 (301..350)  cost 27.50  maintenances 23  0s
+policy cache: 8 decisions copied from the other chunks
+scenario 323 (301..350)  cost 37.38  maintenances 24  3s
+policy cache: 11 decisions copied from the other chunks
+scenario 324 (301..350)  cost 69.75  maintenances 29  2s
+policy cache: 7 decisions copied from the other chunks
+scenario 325 (301..350)  cost 6.13  maintenances 23  2s
+policy cache: 16 decisions copied from the other chunks
+scenario 326 (301..350)  cost 99.50  maintenances 29  9s
+policy cache: 37 decisions copied from the other chunks
+scenario 327 (301..350)  cost 69.25  maintenances 26  4s
+policy cache: 16 decisions copied from the other chunks
+scenario 328 (301..350)  cost 49.12  maintenances 29  2s
+policy cache: 18 decisions copied from the other chunks
+scenario 329 (301..350)  cost 19.37  maintenances 22  0s
+policy cache: 10 decisions copied from the other chunks
+scenario 330 (301..350)  cost 21.37  maintenances 25  2s
+policy cache: 12 decisions copied from the other chunks
+scenario 331 (301..350)  cost 63.50  maintenances 25  0s
+policy cache: 11 decisions copied from the other chunks
+scenario 332 (301..350)  cost 2.50  maintenances 23  0s
+policy cache: 14 decisions copied from the other chunks
+scenario 333 (301..350)  cost 3.88  maintenances 22  0s
+policy cache: 14 decisions copied from the other chunks
+scenario 334 (301..350)  cost 72.25  maintenances 22  6s
+policy cache: 21 decisions copied from the other chunks
+scenario 335 (301..350)  cost 23.75  maintenances 23  1s
+policy cache: 6 decisions copied from the other chunks
+scenario 336 (301..350)  cost 56.88  maintenances 28  4s
+policy cache: 19 decisions copied from the other chunks
+scenario 337 (301..350)  cost 25.62  maintenances 26  12s
+policy cache: 48 decisions copied from the other chunks
+scenario 338 (301..350)  cost 4.00  maintenances 23  0s
+policy cache: 13 decisions copied from the other chunks
+scenario 339 (301..350)  cost 41.12  maintenances 25  2s
+policy cache: 9 decisions copied from the other chunks
+scenario 340 (301..350)  cost 73.12  maintenances 29  4s
+policy cache: 29 decisions copied from the other chunks
+scenario 341 (301..350)  cost 82.62  maintenances 29  10s
+policy cache: 23 decisions copied from the other chunks
+scenario 342 (301..350)  cost 5.38  maintenances 23  0s
+policy cache: 10 decisions copied from the other chunks
+scenario 343 (301..350)  cost 103.75  maintenances 26  2s
+policy cache: 7 decisions copied from the other chunks
+scenario 344 (301..350)  cost 17.62  maintenances 24  2s
+policy cache: 11 decisions copied from the other chunks
+scenario 345 (301..350)  cost 8.88  maintenances 22  1s
+policy cache: 5 decisions copied from the other chunks
+scenario 346 (301..350)  cost 10.88  maintenances 26  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 347 (301..350)  cost 172.37  maintenances 25  6s
+policy cache: 10 decisions copied from the other chunks
+scenario 348 (301..350)  cost 31.62  maintenances 23  2s
+policy cache: 8 decisions copied from the other chunks
+scenario 349 (301..350)  cost 105.12  maintenances 30  6s
+policy cache: 12 decisions copied from the other chunks
+scenario 350 (301..350)  cost 22.75  maintenances 31  2s
+done

@@ -46,6 +46,7 @@ function pole_schedules(fd::FluidData, p::Int)
         comps = fd.comps_of_pole[p]; days = check_days(fd); R = fd.inst.R
         out = PoleSchedule[]
         start = zeros(Int, length(comps)); load = zeros(length(days))
+        busy = zeros(Int, length(days))   # components of the pole under repair on each check day (SEQUENTIAL_POLE)
         function rec(i)
             if i > length(comps)
                 push!(out, PoleSchedule(copy(start), copy(load)))
@@ -56,9 +57,10 @@ function pole_schedules(fd::FluidData, p::Int)
             for s in grid_starts(fd, m)
                 cover = [c for (c, τ) in enumerate(days) if s <= τ <= s + fd.d[m] - 1]
                 all(load[c] + fd.rho[m] <= R + 1e-9 for c in cover) || continue
-                for c in cover; load[c] += fd.rho[m]; end
+                SEQUENTIAL_POLE && any(busy[c] > 0 for c in cover) && continue
+                for c in cover; load[c] += fd.rho[m]; busy[c] += 1; end
                 start[i] = s; rec(i + 1)
-                for c in cover; load[c] -= fd.rho[m]; end
+                for c in cover; load[c] -= fd.rho[m]; busy[c] -= 1; end
             end
             start[i] = 0
         end
@@ -72,16 +74,16 @@ Penalty per day of pole p for the local schedule `sch`, before any day is declar
 f(b) if `x0` is nothing (penalty of the maintenance days), the penalty of the true cost c⊗(x0, b)
 otherwise.
 """
-function pole_day_costs(fd::FluidData, p::Int, sch::PoleSchedule, x0::Union{Nothing,Vector{Int}})
+function pole_day_costs(fd::FluidData, p::Int, sch::PoleSchedule, x0::Union{Nothing,Vector{Int}}; cyc::Int = 0)
     comps = fd.comps_of_pole[p]; T = fd.inst.T_period; pen = fd.inst.poles[p].daily_penalty
     c = zeros(T)
     for τ in 1:T
         ongoing = any(sch.start[i] > 0 && sch.start[i] <= τ <= sch.start[i] + fd.d[m] - 1 for (i, m) in enumerate(comps))
         if ongoing
-            c[τ] = pen[τ]
+            c[τ] = pen[τ] * seasonal_loss(1.0, cyc)
         elseif !isnothing(x0)
-            c[τ] = pen[τ] * maximum(capacity_loss(fd, m, (sch.start[i] > 0 && τ >= sch.start[i] + fd.d[m]) ? 1 : x0[m])
-                                    for (i, m) in enumerate(comps))
+            c[τ] = pen[τ] * seasonal_loss(maximum(capacity_loss(fd, m, (sch.start[i] > 0 && τ >= sch.start[i] + fd.d[m]) ? 1 : x0[m])
+                                                  for (i, m) in enumerate(comps)), cyc)
         end
     end
     return c
@@ -100,14 +102,15 @@ const SCHEDULE_COSTS_CACHE = Dict{Any,Vector{ScheduleCost}}()
 Costs of the local schedules of pole p (independent of the duals, cached): f(b) if `x0` is nothing,
 the true cost c⊗(x0, b) otherwise, which only depends on the degradation states of the components of p.
 """
-function schedule_costs(fd::FluidData, p::Int, x0::Union{Nothing,Vector{Int}})
+function schedule_costs(fd::FluidData, p::Int, x0::Union{Nothing,Vector{Int}}; cyc::Int = 0)
     comps = fd.comps_of_pole[p]
-    key = (objectid(fd), p, QUOTA_STEP, FIRST_START_DAY, isnothing(x0) ? nothing : Tuple(x0[comps]))
+    key = (objectid(fd), p, QUOTA_STEP, FIRST_START_DAY, isnothing(x0) ? nothing : Tuple(x0[comps]), production(cyc))
     get!(SCHEDULE_COSTS_CACHE, key) do
         map(pole_schedules(fd, p)) do sch
-            c = pole_day_costs(fd, p, sch, x0)
-            order = sortperm(c; rev = true)             # the κ most expensive days are declared
-            rep = isnothing(x0) ? 0.0 : sum((fd.cc[m] for (i, m) in enumerate(comps) if sch.start[i] > 0); init = 0.0)
+            c = pole_day_costs(fd, p, sch, x0; cyc = cyc)
+            days = declarable_days(length(c))            # the days of the lead time cannot be declared
+            order = days[sortperm(c[days]; rev = true)]  # the κ most expensive declarable days are declared
+            rep = isnothing(x0) ? 0.0 : sum((rep_cost(fd, m, x0[m]) for (i, m) in enumerate(comps) if sch.start[i] > 0); init = 0.0)
             ScheduleCost(rep + sum(c), cumsum(c[order]), order)
         end
     end
@@ -137,14 +140,14 @@ Pricing by dynamic programming over the poles: minimum over the joint actions of
 column, its value, and the best column of every other final state of value < `pool_tol` (at most
 `n_pool - 1` of them).
 """
-function solve_pricing_dp(fd::FluidData, kcap::Vector{Int}, x0, dualf; n_pool::Int = 1, pool_tol::Float64 = -1e-6)
+function solve_pricing_dp(fd::FluidData, kcap::Vector{Int}, x0, dualf; n_pool::Int = 1, pool_tol::Float64 = -1e-6, cyc::Int = 0)
     K = fd.inst.n_poles; R = fd.inst.R
     key(load) = Tuple(round.(Int, load .* 1000))
     # dual terms of the local actions, computed once
     dtab = Dict((m, mode, κ) => dualf(m, mode, κ) for p in 1:K for m in fd.comps_of_pole[p] for mode in 1:2 for κ in qrange(kcap[p]))
     # best (value, κ, declared days) of every schedule of every pole: independent of the other poles
     poles = map(1:K) do p
-        scs = schedule_costs(fd, p, x0)
+        scs = schedule_costs(fd, p, x0; cyc = cyc)
         [(sch, best_kappa(fd, p, sch, scs[i], qrange(kcap[p]), dtab)...) for (i, sch) in enumerate(pole_schedules(fd, p))]
     end
     # states: (load key, some component maintained) -> (value, load, choices)
@@ -171,7 +174,7 @@ function solve_pricing_dp(fd::FluidData, kcap::Vector{Int}, x0, dualf; n_pool::I
         states = new
     end
     finals = sort([(val + (flag && MOBILIZATION_COST > 0 ? MOBILIZATION_COST : 0.0), ch)
-                   for ((_, flag), (val, _, ch)) in states]; by = first)
+                   for ((_, flag), (val, _, ch)) in states]; by = f -> f[1])   # not `by = first`: sim_range.jl defines a global `first`
     function column(ch)
         start = zeros(Int, fd.M); free_days = Vector{Vector{Int}}(undef, K)
         for p in 1:K
@@ -196,7 +199,8 @@ function solve_pricing_first_dp(fd::FluidData, master::PaperMaster, du::PaperDua
         k_next = quota_next(1, master.t0_cyc, k0[p], κ, fd.K0[p])
         return sum(get(du.ν, (m, n, k_next), 0.0) * trans_prob(fd, m, n, x0[m], mode) for n in 1:fd.n_states[m])
     end
-    col, val, extras = solve_pricing_dp(fd, k0, x0, dualf; n_pool = n_pool, pool_tol = du.η - tol)
+    col, val, extras = solve_pricing_dp(fd, k0, x0, dualf; n_pool = n_pool, pool_tol = du.η - tol,
+                                        cyc = SEASONAL ? master.t0_cyc : 0)
     return col, val - du.η, extras
 end
 
@@ -204,5 +208,6 @@ end
 function solve_pricing_t_dp(fd::FluidData, master::PaperMaster, du::PaperDuals, t::Int; n_pool::Int = 1, tol::Float64 = 1e-6, kwargs...)
     (isempty(master.pairs) && isempty(master.cuts)) || error("pricing_dp: order 2 and cuts are not supported")
     dualf(m, mode, κ) = get(du.λ, (m, mode, κ, t), 0.0)
-    return solve_pricing_dp(fd, fd.K0, nothing, dualf; n_pool = n_pool, pool_tol = -tol)
+    return solve_pricing_dp(fd, fd.K0, nothing, dualf; n_pool = n_pool, pool_tol = -tol,
+                            cyc = SEASONAL ? stage_cyc(t, master.t0_cyc) : 0)
 end

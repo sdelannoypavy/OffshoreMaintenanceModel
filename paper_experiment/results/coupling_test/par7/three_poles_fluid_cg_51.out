@@ -1,0 +1,37 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 51..60  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 51 (51..60)  cost 115.87  maintenances 82  828s
+policy cache: 1888 decisions copied from the other chunks
+scenario 52 (51..60)  cost 178.50  maintenances 90  1098s
+policy cache: 1916 decisions copied from the other chunks
+scenario 53 (51..60)  cost 156.12  maintenances 92  1256s
+policy cache: 1973 decisions copied from the other chunks
+scenario 54 (51..60)  cost 283.50  maintenances 88  1198s
+policy cache: 1924 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 55 (51..60)  cost 145.38  maintenances 89  1209s
+policy cache: 1796 decisions copied from the other chunks
+scenario 56 (51..60)  cost 168.00  maintenances 89  1247s
+policy cache: 1819 decisions copied from the other chunks
+scenario 57 (51..60)  cost 196.62  maintenances 86  1244s
+policy cache: 1542 decisions copied from the other chunks
+scenario 58 (51..60)  cost 123.50  maintenances 89  2541s
+policy cache: 1745 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 8 scenarios already complete
+  cache loaded: 15397 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_51_policy.csv
+policy cache: 15444 decisions (47 copied from the other chunks)
+  cache loaded: 15444 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_51_policy.csv
+fluid_cg three_poles scenarios 51..60  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 59 (51..60)  cost 147.87  maintenances 89  1120s
+policy cache: 2123 decisions copied from the other chunks
+scenario 60 (51..60)  cost 66.37  maintenances 84  982s
+done

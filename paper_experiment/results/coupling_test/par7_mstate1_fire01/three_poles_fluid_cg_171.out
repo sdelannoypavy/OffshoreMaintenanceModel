@@ -1,0 +1,45 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 171..180  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 171 (171..180)  cost 264.93  maintenances 58  1272s
+policy cache: 1997 decisions copied from the other chunks
+scenario 172 (171..180)  cost 176.40  maintenances 50  1446s
+policy cache: 2071 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4334 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_171_policy.csv
+policy cache: 5117 decisions (783 copied from the other chunks)
+  cache loaded: 5117 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_171_policy.csv
+fluid_cg three_poles scenarios 171..180  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 8 decisions copied from the other chunks
+scenario 173 (171..180)  cost 180.87  maintenances 62  625s
+policy cache: 1297 decisions copied from the other chunks
+scenario 174 (171..180)  cost 281.65  maintenances 56  1201s
+policy cache: 1913 decisions copied from the other chunks
+scenario 175 (171..180)  cost 157.67  maintenances 54  2047s
+policy cache: 1864 decisions copied from the other chunks
+scenario 176 (171..180)  cost 200.47  maintenances 52  2823s
+policy cache: 1765 decisions copied from the other chunks
+scenario 177 (171..180)  cost 269.70  maintenances 63  3905s
+policy cache: 2381 decisions copied from the other chunks
+scenario 178 (171..180)  cost 249.47  maintenances 55  3155s
+policy cache: 2022 decisions copied from the other chunks
+scenario 179 (171..180)  cost 177.42  maintenances 49  1410s
+policy cache: 1893 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 9 scenarios already complete
+  cache loaded: 18994 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_171_policy.csv
+policy cache: 19469 decisions (475 copied from the other chunks)
+  cache loaded: 19469 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_171_policy.csv
+fluid_cg three_poles scenarios 171..180  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 180 (171..180)  cost 156.57  maintenances 48  514s
+done

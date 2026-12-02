@@ -1,0 +1,72 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 4
+instance three_poles_simple: 3 substations, 21 components, [595, 595, 595] options per substation
+order 1 iter   1  LP 92710.0192  Lagrangian bound -2031516.3268  master 0.0s  pricing 1.9s  new 119  columns 239
+order 1 iter   2  LP 48254.6195  Lagrangian bound -1108776.2795  master 1.4s  pricing 1.9s  new 120  columns 359
+order 1 iter   3  LP 20820.6618  Lagrangian bound -508177.0639  master 0.5s  pricing 2.0s  new 120  columns 479
+order 1 iter   4  LP 2739.8165  Lagrangian bound -91020.6520  master 2.3s  pricing 1.9s  new 119  columns 598
+order 1 iter   5  LP 2419.9615  Lagrangian bound -34554.2570  master 3.9s  pricing 1.9s  new 119  columns 717
+order 1 iter   6  LP 2034.2646  Lagrangian bound -12648.7973  master 8.3s  pricing 1.9s  new 120  columns 837
+order 1 iter   7  LP 1700.7028  Lagrangian bound -8160.7816  master 8.3s  pricing 1.9s  new 119  columns 956
+order 1 iter   8  LP 1547.0295  Lagrangian bound -6533.8935  master 6.1s  pricing 2.0s  new 119  columns 1075
+order 1 iter   9  LP 1476.1524  Lagrangian bound -3874.8886  master 5.1s  pricing 2.0s  new 118  columns 1193
+order 1 iter  10  LP 1426.3213  Lagrangian bound -2482.8719  master 6.1s  pricing 2.0s  new 118  columns 1311
+order 1 iter  11  LP 1389.5810  Lagrangian bound -1688.6947  master 5.0s  pricing 1.7s  new 118  columns 1429
+order 1 iter  12  LP 1367.8262  Lagrangian bound -1230.6213  master 4.8s  pricing 1.6s  new 118  columns 1547
+order 1 iter  13  LP 1354.3458  Lagrangian bound -693.6265  master 4.3s  pricing 1.6s  new 118  columns 1665
+order 1 iter  14  LP 1344.5952  Lagrangian bound -501.9370  master 5.2s  pricing 3.5s  new 118  columns 1783
+order 1 iter  15  LP 1335.6802  Lagrangian bound -341.4614  master 8.1s  pricing 3.2s  new 118  columns 1901
+order 1 iter  16  LP 1329.6499  Lagrangian bound -95.0216  master 7.0s  pricing 3.4s  new 118  columns 2019
+order 1 iter  17  LP 1324.7267  Lagrangian bound 60.3676  master 7.5s  pricing 3.6s  new 118  columns 2137
+order 1 iter  18  LP 1320.9346  Lagrangian bound 211.7878  master 5.3s  pricing 3.4s  new 118  columns 2255
+order 1 iter  19  LP 1318.1093  Lagrangian bound 303.6934  master 4.1s  pricing 3.5s  new 118  columns 2373
+order 1 iter  20  LP 1316.1588  Lagrangian bound 454.1638  master 4.6s  pricing 3.9s  new 118  columns 2491
+order 1 iter  21  LP 1314.5646  Lagrangian bound 576.3357  master 4.8s  pricing 3.4s  new 118  columns 2609
+order 1 iter  22  LP 1312.8874  Lagrangian bound 676.2751  master 4.3s  pricing 4.5s  new 116  columns 2725
+order 1 iter  23  LP 1311.7713  Lagrangian bound 818.7825  master 3.3s  pricing 3.6s  new 117  columns 2842
+order 1 iter  24  LP 1310.7918  Lagrangian bound 908.9778  master 2.2s  pricing 3.9s  new 116  columns 2958
+order 1 iter  25  LP 1310.0086  Lagrangian bound 962.0560  master 1.7s  pricing 3.7s  new 114  columns 3072
+order 1 iter  26  LP 1309.3724  Lagrangian bound 1030.5981  master 2.1s  pricing 4.1s  new 112  columns 3184
+order 1 iter  27  LP 1308.8708  Lagrangian bound 1100.6349  master 1.8s  pricing 4.0s  new 108  columns 3292
+order 1 iter  28  LP 1308.3936  Lagrangian bound 1131.1532  master 1.1s  pricing 3.9s  new 102  columns 3394
+order 1 iter  29  LP 1308.0974  Lagrangian bound 1189.8571  master 1.3s  pricing 4.0s  new 90  columns 3484
+order 1 iter  30  LP 1307.8270  Lagrangian bound 1228.9375  master 1.1s  pricing 3.2s  new 80  columns 3564
+order 1 iter  31  LP 1307.7243  Lagrangian bound 1261.0236  master 0.5s  pricing 4.1s  new 59  columns 3623
+order 1 iter  32  LP 1307.6380  Lagrangian bound 1267.4124  master 0.5s  pricing 3.6s  new 51  columns 3674
+order 1 iter  33  LP 1307.5328  Lagrangian bound 1276.3910  master 0.6s  pricing 3.8s  new 42  columns 3716
+order 1 iter  34  LP 1307.4876  Lagrangian bound 1291.5418  master 0.3s  pricing 3.5s  new 24  columns 3740
+order 1 iter  35  LP 1307.4661  Lagrangian bound 1297.6107  master 0.1s  pricing 3.4s  new 13  columns 3753
+order 1 iter  36  LP 1307.4505  Lagrangian bound 1306.2451  master 0.1s  pricing 3.8s  new 10  columns 3763
+order 1 iter  37  LP 1307.4491  Lagrangian bound 1306.5806  master 0.1s  pricing 4.3s  new 7  columns 3770
+order 1 iter  38  LP 1307.4483  Lagrangian bound 1307.3663  master 0.2s  pricing 4.0s  new 4  columns 3774
+order 1 iter  39  LP 1307.4481  Lagrangian bound 1307.3920  master 0.1s  pricing 3.8s  new 3  columns 3777
+order 1 iter  40  LP 1307.4480  Lagrangian bound 1307.4279  master 0.1s  pricing 3.3s  new 2  columns 3779
+order 1 iter  41  LP 1307.4479  Lagrangian bound 1307.4267  master 0.1s  pricing 3.7s  new 2  columns 3781
+order 1 iter  42  LP 1307.4479  Lagrangian bound 1307.4306  master 0.1s  pricing 4.2s  new 2  columns 3783
+order 1 iter  43  LP 1307.4478  Lagrangian bound 1307.4398  master 0.1s  pricing 4.1s  new 1  columns 3784
+order 1 iter  44  LP 1307.4478  Lagrangian bound 1307.4403  master 0.1s  pricing 4.1s  new 1  columns 3785
+order 1 iter  45  LP 1307.4478  Lagrangian bound 1307.4365  master 0.1s  pricing 4.7s  new 1  columns 3786
+order 1 iter  46  LP 1307.4478  Lagrangian bound 1307.4414  master 0.1s  pricing 4.6s  new 1  columns 3787
+order 1 iter  47  LP 1307.4477  Lagrangian bound 1307.4348  master 0.1s  pricing 4.2s  new 1  columns 3788
+order 1 iter  48  LP 1307.4477  Lagrangian bound 1307.4413  master 0.1s  pricing 4.3s  new 1  columns 3789
+order 1 iter  49  LP 1307.4477  Lagrangian bound 1307.4419  master 0.1s  pricing 4.5s  new 1  columns 3790
+order 1 iter  50  LP 1307.4477  Lagrangian bound 1307.4405  master 0.1s  pricing 4.8s  new 1  columns 3791
+order 1 iter  51  LP 1307.4476  Lagrangian bound 1307.4332  master 0.1s  pricing 5.1s  new 2  columns 3793
+order 1 iter  52  LP 1307.4475  Lagrangian bound 1307.4374  master 0.1s  pricing 5.4s  new 1  columns 3794
+order 1 iter  53  LP 1307.4474  Lagrangian bound 1307.4377  master 0.1s  pricing 5.1s  new 1  columns 3795
+order 1 iter  54  LP 1307.4474  Lagrangian bound 1307.4474  master 0.1s  pricing 4.4s  new 0  columns 3795
+ERROR: LoadError: AssertionError: INFEASIBLE
+Stacktrace:
+ [1] solve_bound_cg!(fd::FluidData, bm::BoundMaster, pairs::Vector{Tuple{Int64, Int64}}, opts::Vector{Vector{PoleOption}}, Rk::Int64, T::Int64; tol::Float64, max_iter::Int64, label::String)
+   @ Main C:\Users\sodel\MultiHorizonMaintenanceModel\paper_experiment\fluid_bound_cg.jl:212
+ [2] top-level scope
+   @ C:\Users\sodel\MultiHorizonMaintenanceModel\paper_experiment\fluid_bound_cg.jl:252
+ [3] include(mod::Module, _path::String)
+   @ Base .\Base.jl:306
+ [4] exec_options(opts::Base.JLOptions)
+   @ Base .\client.jl:317
+ [5] _start()
+   @ Base .\client.jl:550
+in expression starting at C:\Users\sodel\MultiHorizonMaintenanceModel\paper_experiment\fluid_bound_cg.jl:228

@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Borne duale par relaxation d'information\\pour le modèle simplifié}
+\date{28 novembre 2026}
+
+\begin{document}
+\maketitle
+
+Ce document explique comment est calculée la borne inférieure notée IR bound dans la table des résultats du modèle
+simplifié de paperv2.tex. Elle suit la méthode de Brown, Smith et Sun~\cite{BSS2010}. Le code est dans
+\texttt{paper\_experiment/pi\_bound.jl}. Les résultats par scénario sont dans
+\texttt{paper\_experiment/results/pi\_bound} pour le premier calcul sur $1000$ scénarios, et dans
+\texttt{paper\_experiment/results/pi\_bound\_exact} pour le recalcul avec une tolérance nulle.
+
+\section{Le modèle simplifié}
+
+On considère une sous-station de $M = 7$ composants sur $T = 120$ périodes de $60$ jours. Le composant $m$ a un
+état $x_{m,t} \in [N_m]$ au début de la période $t$, et tous les composants sont neufs au départ, $x_{m,1} = 1$. À
+chaque période, la politique choisit une action jointe $b_t$, c'est-à-dire l'ensemble des composants réparés et
+leurs jours de début. Les jours de début possibles sont $16$, $31$ et $46$, et la charge des techniciens ne doit
+dépasser la capacité $R$ aucun jour. On note $a_{m,t} \in \{0,1\}$ l'indicateur que le composant $m$ est réparé
+pendant la période $t$.
+
+\paragraph{Coût.} Le coût de la période $t$ est exactement séparable,
+\[
+c_t(x_t, b_t) \;=\; \sum_{m=1}^M \big( \delta_m(x_{m,t}) + a_{m,t}\, c^{\mathrm{rep}}_m \big) \;+\; f(b_t),
+\]
+où $\delta_m(n)$ est le coût de défaillance d'une période passée dans l'état $n$, $c^{\mathrm{rep}}_m$ le coût de
+remplacement et $f(b_t)$ le coût des jours de maintenance de la sous-station, égal au nombre de jours où au moins un
+composant est en réparation, multiplié par la pénalité journalière.
+
+\paragraph{Dynamique.} Un composant réparé repart à l'état $1$ à la période suivante. Un composant non réparé dans
+l'état $n$ passe dans l'état $n'$ avec la probabilité $P_m(n' \mid n)$. Dans le simulateur, cette transition est
+tirée avec un nombre uniforme $U_{m,t}$ propre au composant et à la période,
+\[
+x_{m,t+1} \;=\; \begin{cases} 1 & \text{si } a_{m,t} = 1, \\ g_m(x_{m,t}, U_{m,t}) & \text{sinon,} \end{cases}
+\]
+où $g_m(n, u)$ est le plus petit état $n'$ tel que $\sum_{k \le n'} P_m(k \mid n) \ge u$. Les nombres $U_{m,t}$ sont
+indépendants. Un scénario $\omega$ est la donnée de tous les $U_{m,t}$, et les $1000$ scénarios sont les mêmes que
+ceux des simulations des politiques.
+
+\section{Le principe de la relaxation d'information}
+
+Une politique non anticipative choisit $b_t$ en ne connaissant que le passé. La borne anticipative du papier laisse
+au contraire le décideur connaître tout le scénario à l'avance. Elle est valide mais très lâche, avec une moyenne de
+$296{,}24$ contre $647{,}20$ pour JFLP, car le décideur qui connaît l'avenir répare chaque composant juste avant sa
+panne.
+
+La relaxation d'information garde ce décideur qui connaît l'avenir, mais lui fait payer une pénalité qui annule en
+moyenne l'avantage de connaître l'avenir. On se donne une fonction $\hat V_{t}$ de l'état, pour $t \in [T+1]$, avec
+$\hat V_{T+1} = 0$, et on définit la pénalité de la période $t$ par
+\[
+z_t \;=\; \hat V_{t+1}(x_{t+1}) \;-\; \E\big[\hat V_{t+1}(X_{t+1}) \,\big|\, x_t, b_t\big].
+\]
+C'est l'écart entre la valeur de l'état suivant tiré dans le scénario et sa valeur attendue.
+
+\subsection*{De quoi dépend une pénalité}
+
+En général, une pénalité est une fonction $z(b, \omega)$ de toute la suite d'actions $b = (b_1, \ldots, b_T)$ et du
+scénario $\omega$. Dans le problème interne, le scénario est fixé, et la pénalité devient une fonction des seules
+actions, retranchée au coût d'une optimisation déterministe. La seule condition est qu'elle soit admissible
+(\emph{dual feasible}), c'est-à-dire de moyenne positive ou nulle sous toute politique non anticipative,
+$\E\big[z(b^\pi, \omega)\big] \ge 0$, où $b^\pi$ est la suite d'actions que la politique $\pi$ choisit dans le
+scénario $\omega$. Les deux dépendances sont nécessaires pour que la pénalité serve à quelque chose.
+\begin{itemize}
+  \item \emph{Dépendance aux actions.} Une pénalité $z(\omega)$ qui ne dépend que du scénario est une constante dans
+  chaque problème interne, puisque $\min_b \big(c(b, \omega) - z(\omega)\big) = \min_b c(b, \omega) - z(\omega)$.
+  Elle ne change pas la solution du problème interne, et en moyenne la borne vaut la borne anticipative diminuée de
+  $\E[z] \ge 0$. Elle ne peut donc que l'affaiblir.
+  \item \emph{Dépendance au scénario.} Le but de la pénalité est de faire payer les actions qui exploitent la
+  connaissance de l'avenir. Elle doit donc relier les actions à ce qui se réalise ensuite. Une pénalité $z(b)$ qui ne
+  dépend que des actions pénalise la même suite d'actions de la même façon dans tous les scénarios, qu'elle profite
+  de l'avenir ou non. Comme elle doit être de moyenne positive ou nulle sous toutes les politiques non anticipatives,
+  y compris celles qui jouent une suite d'actions fixée, on a $z(b) \ge 0$ pour toute suite $b$, et elle ne peut
+  qu'abaisser la borne.
+\end{itemize}
+
+La pénalité $z_t$ ci-dessus a les deux dépendances. Le terme de la période $t$ dépend de l'action $b_t$ et de l'état
+$x_t$, qui est lui-même une fonction des actions $b_1, \ldots, b_{t-1}$ et des tirages du scénario jusqu'à la période
+$t-1$. Il dépend aussi du tirage de la période $t$, qui détermine l'état suivant $x_{t+1}$. Une politique non
+anticipative choisit $b_t$ sans connaître ce tirage, et pour elle la pénalité est nulle en moyenne (proposition~2 de
+la section~\ref{sec:penalite}). Une suite d'actions choisie en connaissant le tirage peut au contraire choisir de ne
+pas réparer précisément quand l'état suivant est bon. La valeur de l'état tiré est alors plus petite que sa valeur
+attendue, $z_t$ est négative, et le terme $-z_t$ ajouté à son coût dans le problème interne est positif. Il reprend
+ce qu'elle gagne à connaître l'avenir. La forme de $z_t$ dans le modèle simplifié est donnée à la
+section~\ref{sec:penalite}.
+
+\begin{proposition}
+Pour toute fonction $\hat V$ et toute politique non anticipative $\pi$,
+\[
+\E\Big[\sum_{t=1}^T c_t(x_t, b_t)\Big] \;\ge\; \E_\omega\Big[\, \min_{b_1, \ldots, b_T}\ \sum_{t=1}^T \big(c_t(x_t, b_t) -
+z_t\big) \Big],
+\]
+où le minimum est pris scénario par scénario, sur toutes les suites d'actions jointes admissibles, les états
+$x_t$ étant ceux que produisent ces actions dans le scénario $\omega$.
+\end{proposition}
+
+\begin{proof}
+Sous la politique $\pi$, l'action $b_t$ ne dépend que du passé, donc $\E[z_t \mid x_1, \ldots, x_t] = 0$, et la
+pénalité totale est nulle en moyenne. Le coût moyen de $\pi$ est donc égal à $\E[\sum_t (c_t - z_t)]$. Dans chaque
+scénario, la suite d'actions suivie par $\pi$ est l'une des suites admissibles, donc son coût pénalisé est au moins le
+minimum.
+\end{proof}
+
+Deux remarques sont importantes.
+\begin{itemize}
+  \item La borne est valide quelle que soit la fonction $\hat V$. Le choix de $\hat V$ ne joue que sur sa qualité.
+  Avec $\hat V = 0$, on retrouve la borne anticipative. Avec la vraie fonction valeur, la borne est égale au coût
+  optimal dans chaque scénario.
+  \item La moyenne nulle de la pénalité repose sur l'espérance calculée avec les vraies probabilités de transition du
+  simulateur. On utilise donc exactement les matrices $P_m$ du simulateur dans la pénalité.
+\end{itemize}
+
+\section{La fonction valeur}
+
+On prend une fonction séparable par composant,
+\[
+\hat V_t(x) \;=\; \sum_{m=1}^M y_{m,t}(x_m),
+\]
+où $y_{m,t}(n)$ est la valeur duale de la contrainte de flot du composant $m$ dans l'état $n$ à la période $t$ dans
+JFLP. On résout JFLP une seule fois, sur les $120$ périodes, à partir de l'état initial. Ses variables sont les
+probabilités $q^m_{n,a,t}$ que le composant $m$ soit dans l'état $n$ et reçoive l'action locale $a$ à la période $t$,
+et les poids $\mu_{b,t}$ des actions jointes, toutes énumérées. Le LP s'écrit
+\begin{align*}
+\min\ & \sum_{t,m,n,a} \big(\delta_m(n) + a\, c^{\mathrm{rep}}_m\big)\, q^m_{n,a,t} \;+\; \sum_{t,b} f(b)\, \mu_{b,t} \\
+\text{s.c.}\ & \textstyle\sum_a q^m_{n,a,1} = \mathbf 1\{n = 1\} && (y_{m,1}(n)) \\
+& \textstyle\sum_a q^m_{n,a,t} = \sum_{n'} P_m(n \mid n')\, q^m_{n',0,t-1} + \mathbf 1\{n = 1\} \sum_{n'} q^m_{n',1,t-1},
+\quad t \ge 2 && (y_{m,t}(n)) \\
+& \textstyle\sum_n q^m_{n,a,t} = \sum_{b \,\mid\, a_m(b) = a} \mu_{b,t}, \qquad \sum_b \mu_{b,t} = 1, \qquad q, \mu \ge 0.
+\end{align*}
+Ce LP est exactement JFLP sur le modèle simplifié, avec un horizon de $120$ périodes. Le papier écrit la première
+période avec des poids sur les actions admissibles depuis l'état initial et leur vrai coût, et la condition initiale
+à la période $2$. Ici, les variables $q$ de la première période sont fixées par l'état initial, avec le coût séparable.
+Comme le vrai coût d'une période est exactement séparable sur le modèle simplifié, les deux écritures sont
+équivalentes. Le code du papier (\texttt{solve\_fluid\_enum\_paper}, horizon de $120$ périodes) donne bien la même
+valeur, $435{,}8161$. Cette écriture donne directement les duales de la contrainte de flot de chaque composant, état
+et période, y compris la première.
+
+Les duales $y_{m,t}(n)$ de la première et de la deuxième contrainte jouent le rôle d'une valeur du composant $m$ dans
+l'état $n$ à la période $t$. Les constantes que la fonction valeur pourrait contenir en plus, par exemple par les
+duales de $\sum_b \mu_{b,t} = 1$, s'annulent dans la pénalité et n'ont pas besoin d'être calculées.
+
+Ce LP est résolu avec les matrices de transition nettoyées des LP du papier, où les probabilités inférieures à
+$10^{-8}$ sont reportées sur la diagonale. Avec les matrices brutes du simulateur, dont les colonnes somment à $1$ à
+$10^{-15}$ près, Gurobi déclare le LP infaisable. Cela ne touche pas la validité de la borne, puisque la fonction
+valeur peut être quelconque et que la pénalité, elle, utilise les matrices brutes.
+
+\section{La pénalité}
+\label{sec:penalite}
+
+Comme $\hat V$ est séparable et que les composants évoluent indépendamment une fois les actions fixées, la pénalité
+se sépare aussi par composant, $z_t = \sum_m z_{m,t}$, avec
+\[
+z_{m,t} \;=\; \begin{cases}
+0 & \text{si } a_{m,t} = 1, \\
+y_{m,t+1}(x_{m,t+1}) - \sum_{n'} P_m(n' \mid x_{m,t})\, y_{m,t+1}(n') & \text{si } a_{m,t} = 0,
+\end{cases}
+\]
+et $y_{m,T+1} = 0$. Un composant réparé repart à l'état $1$ de façon certaine, donc sa valeur suivante est connue et
+sa pénalité est nulle. Un composant non réparé est pénalisé de l'écart entre la valeur de l'état tiré et sa valeur
+attendue. Le décideur qui sait qu'un composant va tomber en panne voit donc la pénalité compenser ce qu'il gagne à le
+réparer juste avant.
+
+La pénalité dépend bien des actions et du scénario. L'action intervient par le choix de réparer ou non le composant,
+et par son état $x_{m,t}$, qui dépend des réparations passées. Le scénario intervient par l'état tiré
+$x_{m,t+1}$. Prenons un composant non réparé dont l'état suivant tiré est meilleur que prévu, de sorte que
+$y_{m,t+1}(x_{m,t+1})$ est plus petit que sa moyenne $\sum_{n'} P_m(n' \mid x_{m,t})\, y_{m,t+1}(n')$. La pénalité
+$z_{m,t}$ est alors négative, et le problème interne, qui retranche $z_{m,t}$, paie plus cher. C'est le cas où le
+décideur qui connaît l'avenir choisit de ne pas réparer parce qu'il sait que le composant ne va pas se dégrader. Sa
+décision lui coûte la différence entre la valeur attendue et la valeur de l'état tiré, ce qui reprend l'avantage de
+connaître le tirage.
+
+\subsection*{Lien avec la pénalité de Brown et Smith}
+
+Dans la revue de Brown et Smith~\cite{BS2022}, une pénalité est construite à partir de fonctions génératrices $w_t$
+par $\pi_t = w_t - \E[w_t \mid \mathcal F_t]$ (proposition 3.1, éq.~(3.7)), où $\mathcal F_t$ est l'information
+disponible au début de la période $t$. Quand le coût de la période est connu au début de la période, ce qui est notre
+cas puisqu'il ne dépend que de $x_t$ et $b_t$, on peut prendre $w_t = \hat V_{t+1}$ (éq.~(3.13) et (3.14)). La revue
+écrit $\hat V_{t+1}$ comme une fonction des actions passées et du scénario, sans état (note 1, p.~255). Chez nous,
+l'état $x_{t+1}$ est une fonction des actions $b_1, \ldots, b_t$ et des tirages $U_{m,s}$, $s \le t$, donc
+$w_t = \hat V_{t+1}(x_{t+1})$, et $\pi_t$ est exactement notre $z_t$. La proposition ci-dessous vérifie directement
+que cette pénalité est admissible.
+
+\subsection*{La pénalité est admissible}
+
+Notons $\mathcal F_t$ l'information disponible au début de la période $t$, c'est-à-dire les tirages $U_{m,s}$ pour
+$s \le t-1$ et tous les composants. Une politique est non anticipative si l'action $b_t$ ne dépend que de
+$\mathcal F_t$. Les états $x_1, \ldots, x_t$ ne dépendent alors aussi que de $\mathcal F_t$. On minimise des coûts et
+le problème interne retranche la pénalité. Une pénalité est donc admissible (\emph{dual feasible} au sens de
+Brown et Smith, section 6.2, p.~285) si $\E\big[\sum_t z_t\big] \ge 0$ sous toute politique non anticipative. On a
+alors $\E[\sum_t c_t] \ge \E[\sum_t (c_t - z_t)]$ et la proposition 1 s'applique.
+
+\begin{proposition}
+Pour toute politique non anticipative et toute période $t$, $\E[z_t \mid \mathcal F_t] = 0$. En particulier
+$\E\big[\sum_{t=1}^T z_t\big] = 0$, et la pénalité $z$ est admissible.
+\end{proposition}
+
+\begin{proof}
+On fixe une politique non anticipative, une période $t$ et un composant $m$, et on montre que
+$\E[z_{m,t} \mid \mathcal F_t] = 0$.
+
+\emph{Étape 1, ce qui est connu au début de la période $t$.} L'état $x_{m,t}$ et l'indicateur de réparation
+$a_{m,t}$ ne dépendent que de $\mathcal F_t$. Le nombre $U_{m,t}$ n'appartient pas à $\mathcal F_t$ et il est
+indépendant de $\mathcal F_t$, puisque les tirages sont indépendants.
+
+\emph{Étape 2, composant réparé.} Si $a_{m,t} = 1$, alors $z_{m,t} = 0$ par définition, donc
+$\E[z_{m,t} \mid \mathcal F_t] = 0$ sur cet événement.
+
+\emph{Étape 3, composant non réparé.} Si $a_{m,t} = 0$, alors $x_{m,t+1} = g_m(x_{m,t}, U_{m,t})$. Pour un état $n$
+fixé et $U$ uniforme sur $[0,1]$, $g_m(n, U) = n'$ si et seulement si
+$\sum_{k < n'} P_m(k \mid n) < U \le \sum_{k \le n'} P_m(k \mid n)$, ce qui arrive avec la probabilité
+$P_m(n' \mid n)$. C'est la méthode d'inversion. Comme $x_{m,t}$ est connu dans $\mathcal F_t$ et que $U_{m,t}$ est
+indépendant de $\mathcal F_t$,
+\[
+\E\big[y_{m,t+1}(x_{m,t+1}) \,\big|\, \mathcal F_t\big] \;=\; \sum_{n'} P_m(n' \mid x_{m,t})\, y_{m,t+1}(n').
+\]
+Le second terme de $z_{m,t}$ est connu dans $\mathcal F_t$ et égal à cette espérance, donc
+$\E[z_{m,t} \mid \mathcal F_t] = 0$ sur cet événement.
+
+\emph{Étape 4, conclusion.} Les deux événements $\{a_{m,t} = 1\}$ et $\{a_{m,t} = 0\}$ sont connus dans
+$\mathcal F_t$ et couvrent tous les cas, donc $\E[z_{m,t} \mid \mathcal F_t] = 0$. En sommant sur les composants,
+$\E[z_t \mid \mathcal F_t] = 0$. Par la loi des espérances itérées, $\E[z_t] = \E\big[\E[z_t \mid \mathcal F_t]\big] = 0$
+pour tout $t$, et donc $\E\big[\sum_t z_t\big] = 0$.
+\end{proof}
+
+Trois remarques sur cette preuve.
+\begin{itemize}
+  \item Elle n'utilise aucune propriété des fonctions $y_{m,t+1}$. La pénalité est admissible pour n'importe quelles
+  fonctions, en particulier si les duales de JFLP approchent mal la fonction valeur.
+  \item Elle utilise que l'espérance est calculée avec les probabilités $P_m$ qui servent à tirer l'état suivant dans
+  le simulateur. C'est pourquoi la pénalité utilise les matrices brutes du simulateur, et non les matrices nettoyées
+  du LP. Leurs colonnes somment à $1$ à $10^{-15}$ près, la fonction $g_m$ renvoyant l'état courant dans le cas
+  résiduel où $U$ dépasse la somme.
+  \item Elle utilise que les actions ne dépendent que du passé. Pour une suite d'actions choisie en connaissant
+  l'avenir, comme dans le problème interne, $\E[z_t \mid \mathcal F_t]$ n'est plus nul en général, et c'est
+  précisément ce qui pénalise l'information en trop.
+\end{itemize}
+
+\section{Le problème interne}
+
+Dans chaque scénario, il faut résoudre le problème déterministe
+\[
+\min_{b_1, \ldots, b_T}\ \sum_{t=1}^T \Big( \sum_m \big(\delta_m(x_{m,t}) + a_{m,t}\, c^{\mathrm{rep}}_m - z_{m,t}\big)
++ f(b_t) \Big).
+\]
+C'est le MILP de la borne anticipative (\texttt{anticipative.jl}), dans lequel seuls les coûts des arcs changent.
+
+\paragraph{Variables par composant.} Une fois le scénario fixé, la trajectoire d'un composant ne dépend que de ses
+périodes de réparation. Le MILP représente donc chaque composant par un chemin. L'arc $(i,j)$, avec $i \le j$, signifie
+que le composant est neuf au début de la période $i$ et réparé ensuite pour la première fois à la période $j$. L'arc
+final $i$ signifie qu'il est neuf à la période $i$ et n'est plus jamais réparé. Le long d'un arc, les états
+$x_{m,i}, \ldots, x_{m,j}$ se calculent à partir des tirages $U_{m,t}$. Le coût de l'arc $(i,j)$ est
+\[
+C_m(i,j) \;=\; \sum_{t=i}^{j} \delta_m(x_{m,t}) \;+\; c^{\mathrm{rep}}_m \;-\; \sum_{t=i}^{j-1} z_{m,t},
+\]
+puisque le composant n'est pas réparé aux périodes $i$ à $j-1$, et l'est à la période $j$, où sa pénalité est nulle.
+L'arc final a le coût $\sum_{t=i}^{T} \delta_m(x_{m,t}) - \sum_{t=i}^{T} z_{m,t}$. Sans pénalité, on retrouve les coûts
+du MILP anticipatif.
+
+\paragraph{Variables par période.} Pour chaque période et chaque composant réparé, des variables binaires choisissent
+le créneau de début parmi les créneaux de $15$ jours des jours $16$ à $60$. La capacité des techniciens est imposée
+sur chaque créneau, et une variable par créneau vaut $1$ si au moins un composant est en réparation, avec un coût de
+$15$ jours de pénalité. Restreindre les débuts à cette grille ne change pas le problème, puisque les politiques
+simulées utilisent la même grille.
+
+\paragraph{Résolution.} Le MILP est résolu par Gurobi avec une tolérance d'optimalité nulle, et on retient la borne
+inférieure prouvée par Gurobi, qui est toujours au plus égale au minimum. La première version du calcul gardait la
+valeur de la meilleure solution trouvée, avec la tolérance par défaut de $0{,}01\,\%$, ce qui pouvait surestimer la
+borne d'au plus $0{,}06$ environ. Sur les $749$ scénarios recalculés avec une tolérance nulle, l'écart entre les deux
+calculs est au plus de $0{,}031$, et de $0{,}0003$ en moyenne. La moyenne sur les $1000$ scénarios du premier calcul,
+$590{,}83$, est donc inchangée à l'arrondi près. Un scénario prend environ $3$ secondes.
+
+\section{Estimation et vérifications}
+
+La borne est l'espérance du minimum pénalisé. On l'estime par la moyenne sur les $1000$ scénarios des simulations,
+avec son erreur-type. Avec une confiance de $95\,\%$, la vraie borne est au moins la moyenne moins $1{,}96$ fois
+l'erreur-type.
+
+Trois vérifications ont été faites.
+\begin{itemize}
+  \item Sans pénalité, le script retrouve exactement les bornes anticipatives déjà calculées, par exemple $326{,}75$
+  sur le scénario $1$ et $296{,}24$ en moyenne. Le modèle, les tirages et la grille sont donc les mêmes que ceux des
+  simulations.
+  \item Les colonnes des matrices du simulateur somment à $1$ à $10^{-15}$ près, donc la pénalité est bien de moyenne
+  nulle.
+  \item Le calcul avec une tolérance nulle et la borne prouvée par Gurobi donne les mêmes valeurs que le premier
+  calcul, à $0{,}031$ près au plus, sur les $749$ scénarios recalculés.
+\end{itemize}
+
+\section{Résultats}
+
+La table~\ref{tab:bounds} compare les bornes et les coûts des politiques sur une sous-station.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Valeur & Écart de JFLP (CG) à la borne \\
+\midrule
+Borne anticipative & $296{,}24$ & $118\,\%$ \\
+Valeur de JFLP sur $120$ périodes & $435{,}82$ & $48\,\%$ \\
+Valeur du LP d'ordre $2$ sur $120$ périodes & $528{,}18$ & $23\,\%$ \\
+Borne par relaxation d'information & $590{,}83 \pm 0{,}53$ & $9{,}5\,\%$ \\
+\midrule
+JFLP+cuts & $636{,}87$ & \\
+JFLP (CG) & $647{,}20$ & \\
+2SB & $786{,}13$ & \\
+\bottomrule
+\end{tabular}
+\caption{Bornes inférieures et coûts moyens des politiques sur le modèle simplifié, une sous-station, $1000$
+scénarios. L'écart est le coût de JFLP (CG) divisé par la borne, moins $1$.}
+\label{tab:bounds}
+\end{table}
+
+La borne par relaxation d'information est presque deux fois la borne anticipative. Elle est aussi beaucoup moins
+dispersée d'un scénario à l'autre, avec un écart-type de $16{,}7$ contre $40{,}4$ pour la borne anticipative. La
+pénalité retire en effet la plus grande partie de la chance ou de la
+malchance d'un scénario. Elle dépasse la borne anticipative sur chacun des $1000$ scénarios, ce que la théorie ne
+garantit pas scénario par scénario.
+
+La borne par relaxation d'information dépasse aussi la valeur de JFLP, qui est pourtant le LP dont elle tire sa
+fonction valeur. La valeur du LP ne mesure que ce qu'une politique peut obtenir en respectant les contraintes en
+moyenne. La relaxation d'information impose au contraire les contraintes dans chaque scénario, et la pénalité
+corrige l'information en trop.
+
+\section{Pistes pour resserrer la borne}
+
+\begin{itemize}
+  \item Prendre une fonction valeur plus riche, par exemple avec des termes par paire de composants tirés des duales
+  du LP d'ordre $2$. La pénalité ne serait plus séparable par composant, et le problème interne deviendrait plus dur.
+  \item Recalculer la fonction valeur au cours de l'horizon, à partir d'un LP résolu à chaque période depuis l'état
+  courant, comme le font les politiques. La pénalité doit alors rester calculable sans connaître l'avenir.
+  \item Appliquer la même méthode à deux et trois sous-stations. Le MILP interne grossit avec le nombre de composants,
+  mais reste de la même forme.
+\end{itemize}
+
+\begin{thebibliography}{2}
+\bibitem{BS2022}
+D. B. Brown and J. E. Smith, \textit{Information relaxations and duality in stochastic dynamic programs. A review and
+tutorial}, Foundations and Trends in Optimization, 5(3):246--339, 2022.
+
+\bibitem{BSS2010}
+D. B. Brown, J. E. Smith and P. Sun, \textit{Information relaxations and duality in stochastic dynamic programs},
+Operations Research, 58(4):785--801, 2010.
+\end{thebibliography}
+
+\end{document}

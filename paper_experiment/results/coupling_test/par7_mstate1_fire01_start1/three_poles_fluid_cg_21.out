@@ -1,0 +1,45 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 115 decisions (115 copied from the other chunks)
+  cache loaded: 115 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_21_policy.csv
+fluid_cg three_poles scenarios 21..30  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 0 scenarios already complete
+  cache loaded: 171 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_21_policy.csv
+policy cache: 944 decisions (773 copied from the other chunks)
+  cache loaded: 944 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_21_policy.csv
+fluid_cg three_poles scenarios 21..30  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 21 (21..30)  cost 155.72  maintenances 62  1023s
+policy cache: 1076 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 1 scenarios already complete
+  cache loaded: 2155 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_21_policy.csv
+policy cache: 3170 decisions (1015 copied from the other chunks)
+  cache loaded: 3170 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_start1/three_poles_fluid_cg_21_policy.csv
+fluid_cg three_poles scenarios 21..30  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 22 (21..30)  cost 161.57  maintenances 56  484s
+policy cache: 471 decisions copied from the other chunks
+scenario 23 (21..30)  cost 286.73  maintenances 60  1448s
+policy cache: 1541 decisions copied from the other chunks
+scenario 24 (21..30)  cost 295.35  maintenances 56  1362s
+policy cache: 1539 decisions copied from the other chunks
+scenario 25 (21..30)  cost 161.05  maintenances 61  2141s
+policy cache: 1648 decisions copied from the other chunks
+scenario 26 (21..30)  cost 136.62  maintenances 50  1992s
+policy cache: 1518 decisions copied from the other chunks
+scenario 27 (21..30)  cost 117.92  maintenances 54  2394s
+policy cache: 1665 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 28 (21..30)  cost 126.62  maintenances 57  2261s
+policy cache: 1561 decisions copied from the other chunks
+scenario 29 (21..30)  cost 76.55  maintenances 40  2336s
+policy cache: 1505 decisions copied from the other chunks

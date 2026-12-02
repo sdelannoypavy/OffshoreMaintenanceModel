@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+  periodic intervals T_m (periods, 121 = corrective only), gamma = 1.000: [48, 3, 3, 3, 121, 15, 41, 48, 3, 3, 3, 121, 15, 41, 48, 3, 3, 3, 121, 15, 41]
+periodic three_poles_simple scenarios 1..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..50)  cost 4634.50  maintenances 303  11s
+scenario 2 (1..50)  cost 3946.75  maintenances 306  1s
+scenario 3 (1..50)  cost 4347.62  maintenances 304  2s
+scenario 4 (1..50)  cost 3381.88  maintenances 305  2s
+scenario 5 (1..50)  cost 4034.75  maintenances 306  1s
+scenario 6 (1..50)  cost 3947.38  maintenances 305  2s
+scenario 7 (1..50)  cost 3680.12  maintenances 305  1s
+scenario 8 (1..50)  cost 3058.25  maintenances 302  20s
+scenario 9 (1..50)  cost 3686.25  maintenances 299  1s
+scenario 10 (1..50)  cost 3787.75  maintenances 307  3s
+scenario 11 (1..50)  cost 3811.00  maintenances 306  7s
+scenario 12 (1..50)  cost 4356.38  maintenances 308  1s
+scenario 13 (1..50)  cost 3750.00  maintenances 308  2s
+scenario 14 (1..50)  cost 3318.50  maintenances 305  2s
+scenario 15 (1..50)  cost 3891.75  maintenances 302  2s
+scenario 16 (1..50)  cost 3953.12  maintenances 305  2s
+scenario 17 (1..50)  cost 4134.75  maintenances 309  1s
+scenario 18 (1..50)  cost 3526.38  maintenances 306  4s
+scenario 19 (1..50)  cost 3913.62  maintenances 306  2s
+scenario 20 (1..50)  cost 3931.88  maintenances 308  2s
+scenario 21 (1..50)  cost 3780.75  maintenances 309  3s
+scenario 22 (1..50)  cost 4289.88  maintenances 308  1s
+scenario 23 (1..50)  cost 3531.62  maintenances 309  2s
+scenario 24 (1..50)  cost 3688.25  maintenances 305  2s
+scenario 25 (1..50)  cost 3898.38  maintenances 306  2s
+scenario 26 (1..50)  cost 4252.50  maintenances 306  2s
+scenario 27 (1..50)  cost 3549.50  maintenances 304  3s
+scenario 28 (1..50)  cost 3741.25  maintenances 302  2s
+scenario 29 (1..50)  cost 2940.38  maintenances 303  2s
+scenario 30 (1..50)  cost 3438.88  maintenances 308  2s
+scenario 31 (1..50)  cost 3220.38  maintenances 306  2s
+scenario 32 (1..50)  cost 3497.50  maintenances 303  3s
+scenario 33 (1..50)  cost 3755.62  maintenances 303  2s
+scenario 34 (1..50)  cost 4085.38  maintenances 309  2s
+scenario 35 (1..50)  cost 3793.75  maintenances 302  2s
+scenario 36 (1..50)  cost 4064.12  maintenances 309  3s
+scenario 37 (1..50)  cost 3708.50  maintenances 303  2s
+scenario 38 (1..50)  cost 3692.62  maintenances 309  2s
+scenario 39 (1..50)  cost 3574.38  maintenances 305  2s
+scenario 40 (1..50)  cost 4438.00  maintenances 304  1s
+scenario 41 (1..50)  cost 3893.50  maintenances 307  2s
+scenario 42 (1..50)  cost 4038.38  maintenances 306  2s
+scenario 43 (1..50)  cost 4340.00  maintenances 305  1s
+scenario 44 (1..50)  cost 4271.38  maintenances 307  1s
+scenario 45 (1..50)  cost 3891.00  maintenances 306  2s
+scenario 46 (1..50)  cost 4351.75  maintenances 308  2s
+scenario 47 (1..50)  cost 3460.62  maintenances 301  2s
+scenario 48 (1..50)  cost 4239.75  maintenances 310  2s
+scenario 49 (1..50)  cost 3871.38  maintenances 307  1s
+scenario 50 (1..50)  cost 4250.38  maintenances 302  2s
+done

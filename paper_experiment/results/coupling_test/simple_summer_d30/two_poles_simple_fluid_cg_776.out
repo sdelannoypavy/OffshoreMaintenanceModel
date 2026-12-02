@@ -1,0 +1,66 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 53573 decisions (53573 copied from the other chunks)
+  cache loaded: 53573 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_776_policy.csv
+fluid_cg two_poles_simple scenarios 776..800  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+policy cache: 347 decisions copied from the other chunks
+scenario 776 (776..800)  cost 2033.88  maintenances 115  391s
+policy cache: 2416 decisions copied from the other chunks
+scenario 777 (776..800)  cost 1221.00  maintenances 97  147s
+policy cache: 1402 decisions copied from the other chunks
+scenario 778 (776..800)  cost 1180.50  maintenances 96  45s
+policy cache: 1064 decisions copied from the other chunks
+scenario 779 (776..800)  cost 1321.38  maintenances 109  44s
+policy cache: 1437 decisions copied from the other chunks
+scenario 780 (776..800)  cost 1700.25  maintenances 111  52s
+policy cache: 1366 decisions copied from the other chunks
+scenario 781 (776..800)  cost 1750.75  maintenances 121  54s
+policy cache: 1132 decisions copied from the other chunks
+scenario 782 (776..800)  cost 1718.62  maintenances 106  75s
+policy cache: 1003 decisions copied from the other chunks
+scenario 783 (776..800)  cost 2071.50  maintenances 126  96s
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 8 scenarios already complete
+  cache loaded: 64438 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_776_policy.csv
+policy cache: 64689 decisions (251 copied from the other chunks)
+  cache loaded: 64689 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_776_policy.csv
+fluid_cg two_poles_simple scenarios 776..800  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 784 (776..800)  cost 1334.12  maintenances 101  34s
+policy cache: 79 decisions copied from the other chunks
+scenario 785 (776..800)  cost 1368.88  maintenances 99  13s
+policy cache: 82 decisions copied from the other chunks
+scenario 786 (776..800)  cost 1017.38  maintenances 98  12s
+policy cache: 89 decisions copied from the other chunks
+scenario 787 (776..800)  cost 1923.00  maintenances 115  14s
+policy cache: 92 decisions copied from the other chunks
+scenario 788 (776..800)  cost 1321.38  maintenances 109  13s
+policy cache: 85 decisions copied from the other chunks
+scenario 789 (776..800)  cost 1105.12  maintenances 109  11s
+policy cache: 90 decisions copied from the other chunks
+scenario 790 (776..800)  cost 1365.25  maintenances 112  16s
+policy cache: 79 decisions copied from the other chunks
+scenario 791 (776..800)  cost 1999.50  maintenances 112  13s
+policy cache: 87 decisions copied from the other chunks
+scenario 792 (776..800)  cost 1802.50  maintenances 113  14s
+policy cache: 79 decisions copied from the other chunks
+scenario 793 (776..800)  cost 1632.00  maintenances 110  12s
+policy cache: 89 decisions copied from the other chunks
+scenario 794 (776..800)  cost 1088.88  maintenances 94  13s
+policy cache: 89 decisions copied from the other chunks
+scenario 795 (776..800)  cost 1660.38  maintenances 121  15s
+policy cache: 92 decisions copied from the other chunks
+scenario 796 (776..800)  cost 1258.50  maintenances 97  14s
+policy cache: 72 decisions copied from the other chunks
+scenario 797 (776..800)  cost 1342.88  maintenances 97  12s
+policy cache: 86 decisions copied from the other chunks
+scenario 798 (776..800)  cost 1579.25  maintenances 101  14s
+policy cache: 83 decisions copied from the other chunks
+scenario 799 (776..800)  cost 1673.12  maintenances 113  11s
+policy cache: 78 decisions copied from the other chunks
+scenario 800 (776..800)  cost 1501.75  maintenances 115  14s
+done

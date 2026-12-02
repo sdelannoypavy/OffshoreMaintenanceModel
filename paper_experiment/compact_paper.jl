@@ -11,9 +11,10 @@
 #     (Appendix C), with {0,1} relaxed into [0,1]: b̄_t ∈ B̄ for t ≥ 2, with the joint action cost
 #     f(b̄_t), and b̄_1 ∈ B̄(x0), which adds the quota constraint κ ≤ k0 and the auxiliary variables
 #     of the true cost c⊗(x0, ·) (Section 2.2), with the cost c⊗(x0, b̄_1).
-#   - Consistency (eq:compact-fluid-consistency)-(eq:compact-fluid-consistency-kappa), for every
-#     t: the probability that m is maintained is δ_m(b̄_t), and the expected number of penalty-free
-#     days of the pole of m is κ^{s(m)}(b̄_t).
+#   - Consistency (eq:compact-delta) and (eq:compact-chi), for every t: the probability that m is
+#     maintained is δ_m(b̄_t), and the probability that κ penalty-free days are declared on the pole
+#     of m is χ^{s(m)}_κ(b̄_t), the mean of the indicator κ^sel_{p,κ} (by default, as in paper.tex;
+#     `kappa_dist = false` only imposes the mean number of declared days).
 #   - Policy: the components with δ_m(b̄_1*) > 1/2 are maintained, scheduled by `schedule_paper`
 #     (fluid_cg_paper.jl).
 #
@@ -22,17 +23,17 @@
 using JuMP, Gurobi, Printf
 
 """
-    solve_compact_paper(fd, x0, k0, t0_cyc, H; kappa_dist = false)
+    solve_compact_paper(fd, x0, k0, t0_cyc, H; kappa_dist = true)
 
 Builds and solves the Compact fluid LP for the initial state (x0, k0), and returns the joint
 action of the policy, the optimal value, the relaxed maintenance decisions δ_m(b̄_1*) and the time
-of the LP solve alone. With `kappa_dist = true`, the consistency of the number of penalty-free days
-(eq:compact-fluid-consistency-kappa) is written on its distribution instead of its mean: the number
-of days is encoded by the indicators κ^sel_{p,κ} (Appendix C), whose means in b̄_t are the
-probabilities of the values κ.
+of the LP solve alone. With `kappa_dist = true` (default, eq:compact-chi of paper.tex), the
+consistency of the number of penalty-free days is written on its distribution: the number of days
+is encoded by the indicators κ^sel_{p,κ} (Appendix C), whose means in b̄_t are the probabilities of
+the values κ. With `kappa_dist = false`, it is only written on its mean.
 """
 function solve_compact_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0_cyc::Int, H::Int;
-                             kappa_dist::Bool = false)
+                             kappa_dist::Bool = true)
     inst = fd.inst; M = fd.M; K = inst.n_poles; T = inst.T_period
     model = Model(() -> Gurobi.Optimizer(GRB_ENV))
     set_silent(model)
@@ -99,6 +100,9 @@ function solve_compact_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0
         end
         any_m = @variable(model, [1:K, 1:T], lower_bound = 0, upper_bound = 1)
         free = @variable(model, [1:K, 1:T], lower_bound = 0, upper_bound = 1)
+        for p in 1:K, τ in 1:T   # the days of the lead time cannot be declared penalty-free
+            is_declarable_day(τ) || set_upper_bound(free[p, τ], 0.0)
+        end
         for p in 1:K
             ksel = [@variable(model, lower_bound = 0, upper_bound = 1) for κ in qrange(kcap[p])]
             @constraint(model, sum(ksel) == 1)
@@ -106,14 +110,14 @@ function solve_compact_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0
             for m in fd.comps_of_pole[p]
                 K0 = fd.K0[p]
                 if kappa_dist
-                    # the mean of the indicator κ^sel_{p,κ} is the probability that κ days are declared:
-                    # P(κ^{s(m)} = κ) of each component = mean of κ^sel_{p,κ}
+                    # consistency (eq:compact-chi): the mean of the indicator κ^sel_{p,κ} is the probability
+                    # that κ days are declared, P(κ^{s(m)} = κ) of each component = mean of κ^sel_{p,κ}
                     for (i, κ) in enumerate(qrange(kcap[p]))
                         @constraint(model, sum(q[(m, n, mode, k, κ, t)] for n in 1:fd.n_states[m], mode in 1:2,
                                                k in κ:QUOTA_STEP:K0) == ksel[i])
                     end
                 else
-                    # consistency (eq:compact-fluid-consistency-kappa): E[κ] of each component = κ^{s(m)}(b̄_t)
+                    # weaker variant (not the one of paper.tex): E[κ] of each component = κ^{s(m)}(b̄_t)
                     @constraint(model, sum(κ * q[(m, n, mode, k, κ, t)] for n in 1:fd.n_states[m], mode in 1:2,
                                            k in qrange(K0), κ in qrange(k)) == sum(free[p, τ] for τ in 1:T))
                 end
@@ -142,7 +146,7 @@ function solve_compact_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0
                 add_to_expression!(obj, pen, u[p, τ]); add_to_expression!(obj, pen, v[p, τ])
             end
             for m in 1:M
-                add_to_expression!(obj, fd.cc[m], z[(m, 1)])
+                add_to_expression!(obj, rep_cost(fd, m, x0[m]), z[(m, 1)])
             end
         else
             # joint action cost f(b̄_t) = Mc
@@ -176,7 +180,7 @@ function solve_compact_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0
 end
 
 "Policy of the Compact fluid LP (Section 3.4): (x, k, t_global) -> (Column, solve_time), with a cache."
-function make_policy_compact_paper(fd::FluidData; H::Int = 6, kappa_dist::Bool = false,
+function make_policy_compact_paper(fd::FluidData; H::Int = 6, kappa_dist::Bool = true,
                                    cache_file::Union{String,Nothing} = nothing,
                                    log_solve::Function = info -> nothing)
     T_total = fd.inst.n_years * N_PERIODS_PER_YEAR

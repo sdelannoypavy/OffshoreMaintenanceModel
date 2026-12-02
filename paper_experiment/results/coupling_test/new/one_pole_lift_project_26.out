@@ -1,0 +1,48 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+lift_project one_pole scenarios 26..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 26 (26..50)  cost 0.00  maintenances 40  207s
+policy cache: 4 decisions copied from the other chunks
+scenario 27 (26..50)  cost 0.00  maintenances 40  70s
+policy cache: 5 decisions copied from the other chunks
+scenario 28 (26..50)  cost 16.50  maintenances 39  48s
+policy cache: 4 decisions copied from the other chunks
+scenario 29 (26..50)  cost 30.25  maintenances 39  7s
+policy cache: 1 decisions copied from the other chunks
+scenario 30 (26..50)  cost 33.00  maintenances 38  39s
+policy cache: 9 decisions copied from the other chunks
+scenario 31 (26..50)  cost 0.00  maintenances 40  0s
+scenario 32 (26..50)  cost 33.00  maintenances 38  43s
+policy cache: 8 decisions copied from the other chunks
+scenario 33 (26..50)  cost 16.50  maintenances 39  12s
+policy cache: 3 decisions copied from the other chunks
+scenario 34 (26..50)  cost 16.50  maintenances 39  6s
+policy cache: 1 decisions copied from the other chunks
+scenario 35 (26..50)  cost 66.00  maintenances 36  6s
+policy cache: 3 decisions copied from the other chunks
+scenario 36 (26..50)  cost 64.50  maintenances 39  5s
+policy cache: 1 decisions copied from the other chunks
+scenario 37 (26..50)  cost 0.00  maintenances 40  4s
+policy cache: 1 decisions copied from the other chunks
+scenario 38 (26..50)  cost 0.00  maintenances 40  0s
+scenario 39 (26..50)  cost 31.50  maintenances 41  37s
+policy cache: 10 decisions copied from the other chunks
+scenario 40 (26..50)  cost 66.00  maintenances 36  6s
+scenario 41 (26..50)  cost 0.00  maintenances 40  0s
+scenario 42 (26..50)  cost 46.75  maintenances 38  30s
+policy cache: 5 decisions copied from the other chunks
+scenario 43 (26..50)  cost 16.50  maintenances 39  25s
+policy cache: 5 decisions copied from the other chunks
+scenario 44 (26..50)  cost 0.00  maintenances 40  1s
+scenario 45 (26..50)  cost 15.00  maintenances 42  8s
+policy cache: 1 decisions copied from the other chunks
+scenario 46 (26..50)  cost 33.00  maintenances 38  0s
+scenario 47 (26..50)  cost 16.50  maintenances 39  0s
+scenario 48 (26..50)  cost 16.50  maintenances 39  0s
+scenario 49 (26..50)  cost 48.00  maintenances 38  18s
+policy cache: 2 decisions copied from the other chunks
+scenario 50 (26..50)  cost 16.50  maintenances 39  0s
+done

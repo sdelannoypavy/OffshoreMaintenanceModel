@@ -1,0 +1,131 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum one_pole scenarios 1..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 0 scenarios already complete
+  cache loaded: 82 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_renew2y_H12/one_pole_fluid_enum_1_policy.csv
+policy cache: 273 decisions (191 copied from the other chunks)
+  cache loaded: 273 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_renew2y_H12/one_pole_fluid_enum_1_policy.csv
+fluid_enum one_pole scenarios 1..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..50)  cost 154.43  maintenances 16  71s
+policy cache: 7 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 2 (1..50)  cost 154.60  maintenances 15  165s
+policy cache: 251 decisions copied from the other chunks
+scenario 3 (1..50)  cost 23.00  maintenances 18  94s
+policy cache: 107 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 4 (1..50)  cost 52.80  maintenances 16  107s
+policy cache: 145 decisions copied from the other chunks
+scenario 5 (1..50)  cost 137.05  maintenances 18  55s
+policy cache: 57 decisions copied from the other chunks
+scenario 6 (1..50)  cost 59.82  maintenances 13  24s
+policy cache: 41 decisions copied from the other chunks
+scenario 7 (1..50)  cost 41.60  maintenances 13  91s
+policy cache: 126 decisions copied from the other chunks
+scenario 8 (1..50)  cost 170.22  maintenances 16  45s
+policy cache: 59 decisions copied from the other chunks
+scenario 9 (1..50)  cost 263.32  maintenances 18  70s
+policy cache: 74 decisions copied from the other chunks
+scenario 10 (1..50)  cost 76.50  maintenances 12  33s
+policy cache: 53 decisions copied from the other chunks
+scenario 11 (1..50)  cost 134.82  maintenances 14  64s
+policy cache: 61 decisions copied from the other chunks
+scenario 12 (1..50)  cost 294.32  maintenances 24  38s
+policy cache: 35 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 13 (1..50)  cost 153.75  maintenances 19  45s
+policy cache: 54 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 14 (1..50)  cost 110.05  maintenances 16  86s
+policy cache: 110 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 14 scenarios already complete
+  cache loaded: 1918 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_renew2y_H12/one_pole_fluid_enum_1_policy.csv
+policy cache: 2001 decisions (83 copied from the other chunks)
+  cache loaded: 2001 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01_renew2y_H12/one_pole_fluid_enum_1_policy.csv
+fluid_enum one_pole scenarios 1..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 15 (1..50)  cost 151.82  maintenances 15  33s
+policy cache: 20 decisions copied from the other chunks
+scenario 16 (1..50)  cost 120.12  maintenances 19  51s
+policy cache: 165 decisions copied from the other chunks
+scenario 17 (1..50)  cost 95.15  maintenances 17  18s
+policy cache: 51 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 18 (1..50)  cost 201.95  maintenances 17  94s
+policy cache: 255 decisions copied from the other chunks
+scenario 19 (1..50)  cost 23.65  maintenances 15  12s
+policy cache: 39 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 20 (1..50)  cost 186.82  maintenances 17  30s
+policy cache: 94 decisions copied from the other chunks
+scenario 21 (1..50)  cost 267.43  maintenances 23  19s
+policy cache: 67 decisions copied from the other chunks
+scenario 22 (1..50)  cost 50.05  maintenances 16  22s
+policy cache: 70 decisions copied from the other chunks
+scenario 23 (1..50)  cost 97.78  maintenances 17  9s
+policy cache: 38 decisions copied from the other chunks
+scenario 24 (1..50)  cost 54.98  maintenances 11  11s
+policy cache: 46 decisions copied from the other chunks
+scenario 25 (1..50)  cost 189.38  maintenances 22  34s
+policy cache: 113 decisions copied from the other chunks
+scenario 26 (1..50)  cost 73.70  maintenances 16  15s
+policy cache: 40 decisions copied from the other chunks
+scenario 27 (1..50)  cost 142.32  maintenances 14  13s
+policy cache: 28 decisions copied from the other chunks
+scenario 28 (1..50)  cost 110.38  maintenances 21  22s
+policy cache: 93 decisions copied from the other chunks
+scenario 29 (1..50)  cost 31.95  maintenances 12  7s
+policy cache: 33 decisions copied from the other chunks
+scenario 30 (1..50)  cost 50.67  maintenances 14  9s
+policy cache: 50 decisions copied from the other chunks
+scenario 31 (1..50)  cost 119.40  maintenances 14  10s
+policy cache: 40 decisions copied from the other chunks
+scenario 32 (1..50)  cost 72.88  maintenances 11  3s
+policy cache: 10 decisions copied from the other chunks
+scenario 33 (1..50)  cost 38.83  maintenances 13  4s
+policy cache: 15 decisions copied from the other chunks
+scenario 34 (1..50)  cost 195.55  maintenances 18  8s
+policy cache: 31 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 35 (1..50)  cost 140.75  maintenances 20  9s
+policy cache: 22 decisions copied from the other chunks
+scenario 36 (1..50)  cost 172.82  maintenances 16  15s
+policy cache: 49 decisions copied from the other chunks
+scenario 37 (1..50)  cost 98.25  maintenances 19  26s
+policy cache: 79 decisions copied from the other chunks
+scenario 38 (1..50)  cost 65.48  maintenances 15  7s
+policy cache: 22 decisions copied from the other chunks
+scenario 39 (1..50)  cost 39.65  maintenances 12  4s
+policy cache: 14 decisions copied from the other chunks
+scenario 40 (1..50)  cost 132.72  maintenances 16  5s
+policy cache: 16 decisions copied from the other chunks
+scenario 41 (1..50)  cost 212.03  maintenances 18  3s
+policy cache: 14 decisions copied from the other chunks
+scenario 42 (1..50)  cost 55.55  maintenances 16  7s
+policy cache: 21 decisions copied from the other chunks
+scenario 43 (1..50)  cost 222.65  maintenances 24  11s
+policy cache: 49 decisions copied from the other chunks
+scenario 44 (1..50)  cost 121.45  maintenances 18  3s
+policy cache: 15 decisions copied from the other chunks
+scenario 45 (1..50)  cost 96.47  maintenances 18  9s
+policy cache: 35 decisions copied from the other chunks
+scenario 46 (1..50)  cost 170.75  maintenances 22  17s
+policy cache: 32 decisions copied from the other chunks
+scenario 47 (1..50)  cost 91.45  maintenances 18  11s
+policy cache: 25 decisions copied from the other chunks
+scenario 48 (1..50)  cost 18.57  maintenances 15  14s
+policy cache: 22 decisions copied from the other chunks
+scenario 49 (1..50)  cost 87.80  maintenances 18  13s
+policy cache: 18 decisions copied from the other chunks
+scenario 50 (1..50)  cost 261.25  maintenances 24  8s
+done

@@ -1,0 +1,35 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 91..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 91 (91..100)  cost 268.88  maintenances 96  982s
+policy cache: 2287 decisions copied from the other chunks
+scenario 92 (91..100)  cost 137.88  maintenances 90  1188s
+policy cache: 1947 decisions copied from the other chunks
+scenario 93 (91..100)  cost 138.00  maintenances 89  1094s
+policy cache: 1685 decisions copied from the other chunks
+scenario 94 (91..100)  cost 204.87  maintenances 84  1233s
+policy cache: 2005 decisions copied from the other chunks
+scenario 95 (91..100)  cost 231.38  maintenances 81  1502s
+policy cache: 2105 decisions copied from the other chunks
+scenario 96 (91..100)  cost 190.62  maintenances 99  1520s
+policy cache: 2146 decisions copied from the other chunks
+scenario 97 (91..100)  cost 208.12  maintenances 97  2892s
+policy cache: 2171 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 7 scenarios already complete
+  cache loaded: 15101 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_91_policy.csv
+policy cache: 15444 decisions (343 copied from the other chunks)
+  cache loaded: 15444 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_91_policy.csv
+fluid_cg three_poles scenarios 91..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 98 (91..100)  cost 214.75  maintenances 92  719s
+policy cache: 1476 decisions copied from the other chunks
+scenario 99 (91..100)  cost 194.87  maintenances 81  1065s
+policy cache: 1860 decisions copied from the other chunks
+scenario 100 (91..100)  cost 330.00  maintenances 87  671s
+done

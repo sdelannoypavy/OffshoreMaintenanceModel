@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 5232 decisions (5232 copied from the other chunks)
+  cache loaded: 5232 policies from paper_experiment/results/coupling_test/mtbf_low/one_pole_fluid_cg_951_policy.csv
+fluid_cg one_pole scenarios 951..1000  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 951 (951..1000)  cost 71.12  maintenances 27  102s
+scenario 952 (951..1000)  cost 43.25  maintenances 29  5s
+scenario 953 (951..1000)  cost 176.00  maintenances 27  6s
+scenario 954 (951..1000)  cost 10.88  maintenances 23  0s
+scenario 955 (951..1000)  cost 79.25  maintenances 22  1s
+scenario 956 (951..1000)  cost 57.50  maintenances 27  4s
+scenario 957 (951..1000)  cost 129.00  maintenances 27  13s
+scenario 958 (951..1000)  cost 89.87  maintenances 26  4s
+scenario 959 (951..1000)  cost 91.62  maintenances 22  3s
+scenario 960 (951..1000)  cost 5.38  maintenances 23  2s
+scenario 961 (951..1000)  cost 12.88  maintenances 25  0s
+scenario 962 (951..1000)  cost 9.38  maintenances 23  0s
+scenario 963 (951..1000)  cost 27.25  maintenances 24  2s
+scenario 964 (951..1000)  cost 30.75  maintenances 24  1s
+scenario 965 (951..1000)  cost 138.12  maintenances 29  1s
+scenario 966 (951..1000)  cost 10.62  maintenances 28  2s
+scenario 967 (951..1000)  cost 21.00  maintenances 25  2s
+scenario 968 (951..1000)  cost 6.63  maintenances 26  8s
+scenario 969 (951..1000)  cost 26.00  maintenances 27  1s
+scenario 970 (951..1000)  cost 4.12  maintenances 27  0s
+scenario 971 (951..1000)  cost 28.62  maintenances 28  2s
+scenario 972 (951..1000)  cost 47.37  maintenances 24  0s
+scenario 973 (951..1000)  cost 72.62  maintenances 28  10s
+scenario 974 (951..1000)  cost 69.25  maintenances 24  4s
+scenario 975 (951..1000)  cost 54.87  maintenances 24  1s
+scenario 976 (951..1000)  cost 12.13  maintenances 24  0s
+scenario 977 (951..1000)  cost 11.00  maintenances 24  0s
+scenario 978 (951..1000)  cost 12.13  maintenances 27  2s
+scenario 979 (951..1000)  cost 20.25  maintenances 25  5s
+scenario 980 (951..1000)  cost 143.00  maintenances 28  4s
+scenario 981 (951..1000)  cost 58.87  maintenances 24  0s
+scenario 982 (951..1000)  cost 38.50  maintenances 26  2s
+scenario 983 (951..1000)  cost 7.50  maintenances 23  0s
+scenario 984 (951..1000)  cost 7.00  maintenances 20  0s
+scenario 985 (951..1000)  cost 70.88  maintenances 26  1s
+scenario 986 (951..1000)  cost 33.87  maintenances 26  1s
+scenario 987 (951..1000)  cost 2.38  maintenances 23  3s
+scenario 988 (951..1000)  cost 40.62  maintenances 24  1s
+scenario 989 (951..1000)  cost 64.62  maintenances 26  4s
+scenario 990 (951..1000)  cost 75.12  maintenances 24  2s
+scenario 991 (951..1000)  cost 23.50  maintenances 22  0s
+scenario 992 (951..1000)  cost 14.25  maintenances 21  2s
+scenario 993 (951..1000)  cost 29.12  maintenances 22  1s
+scenario 994 (951..1000)  cost 9.00  maintenances 23  3s
+scenario 995 (951..1000)  cost 15.00  maintenances 21  1s
+scenario 996 (951..1000)  cost 70.12  maintenances 28  2s
+scenario 997 (951..1000)  cost 7.38  maintenances 24  2s
+scenario 998 (951..1000)  cost 8.88  maintenances 22  0s
+scenario 999 (951..1000)  cost 6.00  maintenances 26  0s
+scenario 1000 (951..1000)  cost 16.37  maintenances 25  4s
+done

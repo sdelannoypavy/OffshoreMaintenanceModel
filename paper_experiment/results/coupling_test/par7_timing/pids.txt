@@ -1,0 +1,4 @@
+741 paper_experiment/results/coupling_test/par7_timing/one_pole_fluid_enum_1
+742 paper_experiment/results/coupling_test/par7_timing/one_pole_fluid_cg_1
+743 paper_experiment/results/coupling_test/par7_timing/two_poles_fluid_enum_1
+744 paper_experiment/results/coupling_test/par7_timing/two_poles_fluid_cg_1

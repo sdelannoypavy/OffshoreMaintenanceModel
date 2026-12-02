@@ -43,7 +43,7 @@ function optimize_thresholds_paper(fd::FluidData; gamma::Float64 = 1.0)
         n = fd.n_states[m]; pen = fd.inst.poles[fd.pole_of[m]].daily_penalty
         ℓ(s) = capacity_loss(fd, m, s)
         cost_keep = [sum(pen) * ℓ(s) for s in 1:n]
-        cost_maint = [fd.cc[m] + MOBILIZATION_COST + sum(pen[1:(F - 1)]) * ℓ(s) +
+        cost_maint = [rep_cost(fd, m, s) + MOBILIZATION_COST + sum(pen[1:(F - 1)]) * ℓ(s) +
                       gamma * sum(pen[F:(F + fd.d[m] - 1)]) + sum(pen[(F + fd.d[m]):T]) * ℓ(1) for s in 1:n]
         best = Inf
         for θm in 1:(n + 1)
@@ -68,16 +68,16 @@ function optimize_thresholds_paper(fd::FluidData; gamma::Float64 = 1.0)
     return θ, best_costs
 end
 
-"Greedy free days of pole p: the κ days of largest loss w, κ the smallest multiple of QUOTA_STEP covering the days of positive loss, capped by k."
+"Greedy free days of pole p: the κ declarable days of largest loss w, κ the smallest multiple of QUOTA_STEP covering the declarable days of positive loss, capped by k."
 function greedy_free_days(w::Vector{Float64}, k::Int)
-    n_pos = count(>(1e-12), w)
+    n_pos = count(>(1e-12), w[declarable_days(length(w))])
     κ = min(QUOTA_STEP * cld(n_pos, QUOTA_STEP), QUOTA_STEP * div(k, QUOTA_STEP))
     return best_free_days(w, κ)
 end
 
 "Greedy free days of every pole for the schedule `start` in the state (x, k), and the resulting joint action."
-function greedy_column(fd::FluidData, x::Vector{Int}, k::Vector{Int}, start::Vector{Int})
-    return Column(copy(start), [greedy_free_days(loss_weights(fd, x, start, p), k[p]) for p in 1:fd.inst.n_poles])
+function greedy_column(fd::FluidData, x::Vector{Int}, k::Vector{Int}, start::Vector{Int}; cyc::Int = 0)
+    return Column(copy(start), [greedy_free_days(loss_weights(fd, x, start, p; cyc = cyc), k[p]) for p in 1:fd.inst.n_poles])
 end
 
 """
@@ -95,6 +95,8 @@ function make_policy_baseline_greedy_paper(fd::FluidData; log_solve::Function = 
 
     function policy(x::Vector{Int}, k::Vector{Int}, t_global::Int)
         t_begin = time()
+        t0_cyc = (t_global - 1) % N_PERIODS_PER_YEAR + 1
+        cyc = SEASONAL ? t0_cyc : 0   # seasonal production (instances.jl): cost of the period of the year
         S = BitVector([x[m] >= θ[m] for m in 1:fd.M])
         if !haskey(set_id, S)   # S does not fit in the technician capacity: priority order
             order = sort([m for m in 1:fd.M if S[m]]; by = m -> (-(x[m] - θ[m]), -capacity_loss(fd, m, x[m])))
@@ -106,12 +108,11 @@ function make_policy_baseline_greedy_paper(fd::FluidData; log_solve::Function = 
         end
         best = nothing; best_cost = Inf
         for i in scheds_of[set_id[S]]
-            col = greedy_column(fd, x, k, E.scheds[i])
-            c = sum(true_period_cost(fd, x, col))
+            col = greedy_column(fd, x, k, E.scheds[i]; cyc = cyc)
+            c = sum(true_period_cost(fd, x, col; cyc = cyc))
             c < best_cost - 1e-12 && (best = col; best_cost = c)
         end
         elapsed = time() - t_begin
-        t0_cyc = (t_global - 1) % N_PERIODS_PER_YEAR + 1
         log_solve((key = (Tuple(x), Tuple(k), t0_cyc, 1), time = elapsed, lp_value = best_cost,
                    iterations = 0, n_columns = 0, converged = true, t_milp = 0.0, t_lp = 0.0))
         return best, elapsed

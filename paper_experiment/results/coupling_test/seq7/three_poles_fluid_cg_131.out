@@ -1,0 +1,36 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 131..140  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 131 (131..140)  cost 152.37  maintenances 77  1237s
+policy cache: 1707 decisions copied from the other chunks
+scenario 132 (131..140)  cost 84.37  maintenances 77  2516s
+policy cache: 2329 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 4302 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_131_policy.csv
+policy cache: 5294 decisions (992 copied from the other chunks)
+  cache loaded: 5294 policies from paper_experiment/results/coupling_test/seq7/three_poles_fluid_cg_131_policy.csv
+fluid_cg three_poles scenarios 131..140  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 133 (131..140)  cost 335.00  maintenances 82  473s
+policy cache: 1032 decisions copied from the other chunks
+scenario 134 (131..140)  cost 155.87  maintenances 81  1092s
+policy cache: 1630 decisions copied from the other chunks
+scenario 135 (131..140)  cost 123.00  maintenances 84  2243s
+policy cache: 2205 decisions copied from the other chunks
+scenario 136 (131..140)  cost 97.12  maintenances 80  1786s
+policy cache: 1824 decisions copied from the other chunks
+scenario 137 (131..140)  cost 164.25  maintenances 76  1972s
+policy cache: 1870 decisions copied from the other chunks
+scenario 138 (131..140)  cost 224.00  maintenances 82  2130s
+policy cache: 1884 decisions copied from the other chunks
+scenario 139 (131..140)  cost 157.50  maintenances 86  2592s
+policy cache: 2121 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 140 (131..140)  cost 257.75  maintenances 80  3222s
+done

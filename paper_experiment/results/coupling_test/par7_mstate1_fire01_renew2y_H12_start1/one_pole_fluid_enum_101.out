@@ -1,0 +1,70 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_enum one_pole scenarios 101..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 101 (101..150)  cost 133.88  maintenances 17  119s
+policy cache: 230 decisions copied from the other chunks
+scenario 102 (101..150)  cost 48.40  maintenances 12  27s
+policy cache: 112 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 103 (101..150)  cost 102.30  maintenances 18  74s
+policy cache: 253 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 104 (101..150)  cost 80.42  maintenances 14  32s
+policy cache: 94 decisions copied from the other chunks
+scenario 105 (101..150)  cost 99.28  maintenances 18  37s
+policy cache: 120 decisions copied from the other chunks
+scenario 106 (101..150)  cost 140.25  maintenances 18  31s
+policy cache: 90 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 107 (101..150)  cost 196.25  maintenances 21  23s
+policy cache: 66 decisions copied from the other chunks
+scenario 108 (101..150)  cost 99.02  maintenances 15  10s
+policy cache: 40 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 109 (101..150)  cost 212.85  maintenances 19  46s
+policy cache: 163 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 110 (101..150)  cost 75.42  maintenances 17  28s
+policy cache: 91 decisions copied from the other chunks
+scenario 111 (101..150)  cost 118.95  maintenances 17  32s
+policy cache: 113 decisions copied from the other chunks
+scenario 112 (101..150)  cost 195.88  maintenances 17  22s
+policy cache: 106 decisions copied from the other chunks
+scenario 113 (101..150)  cost 146.68  maintenances 23  17s
+policy cache: 67 decisions copied from the other chunks
+scenario 114 (101..150)  cost 83.47  maintenances 23  12s
+policy cache: 43 decisions copied from the other chunks
+scenario 115 (101..150)  cost 20.32  maintenances 15  23s
+policy cache: 80 decisions copied from the other chunks
+scenario 116 (101..150)  cost 102.70  maintenances 14  24s
+policy cache: 76 decisions copied from the other chunks
+scenario 117 (101..150)  cost 143.25  maintenances 19  4s
+policy cache: 12 decisions copied from the other chunks
+scenario 118 (101..150)  cost 53.27  maintenances 18  4s
+policy cache: 9 decisions copied from the other chunks
+scenario 119 (101..150)  cost 71.08  maintenances 21  40s
+policy cache: 144 decisions copied from the other chunks
+scenario 120 (101..150)  cost 166.57  maintenances 18  10s
+policy cache: 41 decisions copied from the other chunks
+scenario 121 (101..150)  cost 75.53  maintenances 17  11s
+policy cache: 35 decisions copied from the other chunks
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+  LP solved after a numerical failure, with ["Presolve" => 0]
+scenario 122 (101..150)  cost 144.20  maintenances 16  11s
+policy cache: 44 decisions copied from the other chunks
+scenario 123 (101..150)  cost 218.43  maintenances 17  3s
+policy cache: 19 decisions copied from the other chunks
+scenario 124 (101..150)  cost 146.15  maintenances 21  20s
+policy cache: 87 decisions copied from the other chunks
+scenario 125 (101..150)  cost 8.03  maintenances 10  5s
+policy cache: 19 decisions copied from the other chunks
+scenario 126 (101..150)  cost 126.62  maintenances 18  14s
+policy cache: 47 decisions copied from the other chunks
+scenario 127 (101..150)  cost 154.58  maintenances 15  6s
+policy cache: 18 decisions copied from the other chunks

@@ -1,0 +1,49 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 35651 decisions (35651 copied from the other chunks)
+  cache loaded: 35651 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_901_policy.csv
+fluid_cg two_poles scenarios 901..920  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 269 decisions copied from the other chunks
+scenario 901 (901..920)  cost 92.75  maintenances 49  404s
+policy cache: 998 decisions copied from the other chunks
+scenario 902 (901..920)  cost 61.37  maintenances 50  361s
+policy cache: 859 decisions copied from the other chunks
+scenario 903 (901..920)  cost 35.12  maintenances 43  33s
+policy cache: 283 decisions copied from the other chunks
+scenario 904 (901..920)  cost 61.12  maintenances 47  253s
+policy cache: 720 decisions copied from the other chunks
+scenario 905 (901..920)  cost 79.75  maintenances 51  229s
+policy cache: 636 decisions copied from the other chunks
+scenario 906 (901..920)  cost 142.25  maintenances 51  231s
+policy cache: 654 decisions copied from the other chunks
+scenario 907 (901..920)  cost 80.63  maintenances 47  -239s
+policy cache: 410 decisions copied from the other chunks
+scenario 908 (901..920)  cost 96.62  maintenances 50  89s
+policy cache: 251 decisions copied from the other chunks
+scenario 909 (901..920)  cost 14.13  maintenances 47  34s
+policy cache: 156 decisions copied from the other chunks
+scenario 910 (901..920)  cost 82.12  maintenances 52  67s
+policy cache: 168 decisions copied from the other chunks
+scenario 911 (901..920)  cost 49.25  maintenances 47  142s
+policy cache: 269 decisions copied from the other chunks
+scenario 912 (901..920)  cost 92.62  maintenances 48  37s
+policy cache: 90 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 913 (901..920)  cost 128.75  maintenances 46  29s
+policy cache: 87 decisions copied from the other chunks
+scenario 914 (901..920)  cost 159.00  maintenances 50  190s
+policy cache: 279 decisions copied from the other chunks
+scenario 915 (901..920)  cost 160.87  maintenances 51  161s
+policy cache: 204 decisions copied from the other chunks
+scenario 916 (901..920)  cost 35.50  maintenances 54  56s
+policy cache: 92 decisions copied from the other chunks
+scenario 917 (901..920)  cost 65.62  maintenances 49  156s
+policy cache: 177 decisions copied from the other chunks
+scenario 918 (901..920)  cost 102.12  maintenances 52  85s
+policy cache: 98 decisions copied from the other chunks
+scenario 919 (901..920)  cost 67.37  maintenances 44  64s
+policy cache: 86 decisions copied from the other chunks
+scenario 920 (901..920)  cost 41.37  maintenances 49  31s
+done

@@ -1,0 +1,106 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 3626 decisions (3626 copied from the other chunks)
+  cache loaded: 3626 policies from paper_experiment/results/coupling_test/mtbf_low/one_pole_fluid_cg_451_policy.csv
+fluid_cg one_pole scenarios 451..500  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 4 decisions copied from the other chunks
+scenario 451 (451..500)  cost 64.37  maintenances 26  95s
+policy cache: 17 decisions copied from the other chunks
+scenario 452 (451..500)  cost 18.88  maintenances 23  3s
+scenario 453 (451..500)  cost 43.37  maintenances 26  0s
+scenario 454 (451..500)  cost 171.00  maintenances 29  5s
+policy cache: 5 decisions copied from the other chunks
+scenario 455 (451..500)  cost 39.00  maintenances 28  4s
+policy cache: 5 decisions copied from the other chunks
+scenario 456 (451..500)  cost 65.50  maintenances 27  3s
+policy cache: 1 decisions copied from the other chunks
+scenario 457 (451..500)  cost 77.37  maintenances 26  8s
+policy cache: 5 decisions copied from the other chunks
+scenario 458 (451..500)  cost 138.37  maintenances 30  9s
+policy cache: 20 decisions copied from the other chunks
+scenario 459 (451..500)  cost 62.12  maintenances 28  2s
+policy cache: 6 decisions copied from the other chunks
+scenario 460 (451..500)  cost 75.37  maintenances 26  2s
+policy cache: 8 decisions copied from the other chunks
+scenario 461 (451..500)  cost 17.12  maintenances 25  3s
+policy cache: 8 decisions copied from the other chunks
+scenario 462 (451..500)  cost 6.38  maintenances 25  4s
+policy cache: 10 decisions copied from the other chunks
+scenario 463 (451..500)  cost 80.87  maintenances 27  0s
+policy cache: 11 decisions copied from the other chunks
+scenario 464 (451..500)  cost 11.75  maintenances 21  0s
+policy cache: 7 decisions copied from the other chunks
+scenario 465 (451..500)  cost 65.62  maintenances 22  3s
+policy cache: 9 decisions copied from the other chunks
+scenario 466 (451..500)  cost 9.00  maintenances 22  3s
+policy cache: 20 decisions copied from the other chunks
+scenario 467 (451..500)  cost 127.87  maintenances 28  3s
+policy cache: 17 decisions copied from the other chunks
+scenario 468 (451..500)  cost 22.87  maintenances 22  5s
+policy cache: 12 decisions copied from the other chunks
+scenario 469 (451..500)  cost 13.50  maintenances 24  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 470 (451..500)  cost 22.62  maintenances 27  0s
+policy cache: 7 decisions copied from the other chunks
+scenario 471 (451..500)  cost 21.25  maintenances 23  1s
+policy cache: 12 decisions copied from the other chunks
+scenario 472 (451..500)  cost 85.12  maintenances 26  1s
+policy cache: 15 decisions copied from the other chunks
+scenario 473 (451..500)  cost 72.75  maintenances 25  4s
+policy cache: 13 decisions copied from the other chunks
+scenario 474 (451..500)  cost 11.63  maintenances 26  1s
+policy cache: 9 decisions copied from the other chunks
+scenario 475 (451..500)  cost 31.50  maintenances 26  3s
+policy cache: 22 decisions copied from the other chunks
+scenario 476 (451..500)  cost 15.75  maintenances 22  0s
+policy cache: 21 decisions copied from the other chunks
+scenario 477 (451..500)  cost 39.25  maintenances 26  10s
+policy cache: 29 decisions copied from the other chunks
+scenario 478 (451..500)  cost 58.37  maintenances 25  2s
+policy cache: 3 decisions copied from the other chunks
+scenario 479 (451..500)  cost 29.62  maintenances 29  5s
+policy cache: 11 decisions copied from the other chunks
+scenario 480 (451..500)  cost 31.25  maintenances 23  2s
+policy cache: 7 decisions copied from the other chunks
+scenario 481 (451..500)  cost 90.12  maintenances 30  1s
+policy cache: 11 decisions copied from the other chunks
+scenario 482 (451..500)  cost 25.87  maintenances 22  0s
+policy cache: 13 decisions copied from the other chunks
+scenario 483 (451..500)  cost 22.25  maintenances 30  1s
+policy cache: 6 decisions copied from the other chunks
+scenario 484 (451..500)  cost 9.38  maintenances 25  0s
+policy cache: 7 decisions copied from the other chunks
+scenario 485 (451..500)  cost 39.12  maintenances 23  2s
+policy cache: 6 decisions copied from the other chunks
+scenario 486 (451..500)  cost 104.88  maintenances 24  6s
+policy cache: 13 decisions copied from the other chunks
+scenario 487 (451..500)  cost 40.75  maintenances 24  1s
+policy cache: 8 decisions copied from the other chunks
+scenario 488 (451..500)  cost 85.87  maintenances 25  12s
+policy cache: 43 decisions copied from the other chunks
+scenario 489 (451..500)  cost 53.25  maintenances 27  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 490 (451..500)  cost 16.50  maintenances 25  0s
+policy cache: 13 decisions copied from the other chunks
+scenario 491 (451..500)  cost 22.75  maintenances 24  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 492 (451..500)  cost 27.88  maintenances 25  0s
+policy cache: 3 decisions copied from the other chunks
+scenario 493 (451..500)  cost 30.37  maintenances 21  1s
+policy cache: 11 decisions copied from the other chunks
+scenario 494 (451..500)  cost 4.00  maintenances 22  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 495 (451..500)  cost 68.50  maintenances 25  1s
+policy cache: 4 decisions copied from the other chunks
+scenario 496 (451..500)  cost 31.25  maintenances 23  5s
+policy cache: 19 decisions copied from the other chunks
+scenario 497 (451..500)  cost 27.12  maintenances 26  1s
+policy cache: 7 decisions copied from the other chunks
+scenario 498 (451..500)  cost 42.62  maintenances 23  1s
+policy cache: 9 decisions copied from the other chunks
+scenario 499 (451..500)  cost 19.00  maintenances 25  1s
+policy cache: 6 decisions copied from the other chunks
+scenario 500 (451..500)  cost 25.37  maintenances 27  4s
+done

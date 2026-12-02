@@ -1,0 +1,22 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+two_poles: 8 distinct threshold vectors for γ in [0, 1]
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.00: [10, 2, 3, 2, 2, 3, 2, 3, 1, 10, 2, 3, 2, 2, 3, 2, 3, 1]
+γ in [0.000, 0.000]  θ = [10, 2, 3, 2, 2, 3, 2, 3, 1, 10, 2, 3, 2, 2, 3, 2, 3, 1]  mean cost 2652.4887 (se 6.2049)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.01: [10, 2, 3, 2, 2, 3, 2, 3, 2, 10, 2, 3, 2, 2, 3, 2, 3, 2]
+γ in [0.010, 0.078]  θ = [10, 2, 3, 2, 2, 3, 2, 3, 2, 10, 2, 3, 2, 2, 3, 2, 3, 2]  mean cost 62.5588 (se 2.5104)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.08: [12, 2, 3, 2, 2, 3, 2, 3, 2, 12, 2, 3, 2, 2, 3, 2, 3, 2]
+γ in [0.079, 0.083]  θ = [12, 2, 3, 2, 2, 3, 2, 3, 2, 12, 2, 3, 2, 2, 3, 2, 3, 2]  mean cost 62.5588 (se 2.5104)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.08: [11, 2, 3, 2, 2, 3, 2, 3, 2, 11, 2, 3, 2, 2, 3, 2, 3, 2]
+γ in [0.084, 0.116]  θ = [11, 2, 3, 2, 2, 3, 2, 3, 2, 11, 2, 3, 2, 2, 3, 2, 3, 2]  mean cost 62.5588 (se 2.5104)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.12: [11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2]
+γ in [0.117, 0.228]  θ = [11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2]  mean cost 61.9688 (se 2.4645)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.23: [11, 2, 4, 2, 2, 3, 3, 3, 2, 11, 2, 4, 2, 2, 3, 3, 3, 2]
+γ in [0.231, 0.350]  θ = [11, 2, 4, 2, 2, 3, 3, 3, 2, 11, 2, 4, 2, 2, 3, 3, 3, 2]  mean cost 62.5881 (se 2.4481)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.35: [11, 3, 4, 2, 2, 3, 3, 3, 2, 11, 3, 4, 2, 2, 3, 3, 3, 2]
+γ in [0.354, 0.595]  θ = [11, 3, 4, 2, 2, 3, 3, 3, 2, 11, 3, 4, 2, 2, 3, 3, 3, 2]  mean cost 67.0256 (se 2.5150)
+  baseline_greedy thresholds θ_m (maintain iff state >= θ_m), gamma = 0.60: [11, 3, 4, 2, 2, 3, 3, 3, 3, 11, 3, 4, 2, 2, 3, 3, 3, 3]
+γ in [0.602, 1.000]  θ = [11, 3, 4, 2, 2, 3, 3, 3, 3, 11, 3, 4, 2, 2, 3, 3, 3, 3]  mean cost 81.5981 (se 2.6673)
+
+two_poles best: θ = [11, 2, 3, 2, 2, 3, 3, 3, 2, 11, 2, 3, 2, 2, 3, 3, 3, 2], γ in [0.117, 0.228], recommended γ = 0.1633, mean cost 61.9688 (se 2.4645)

@@ -1,0 +1,48 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 141 (141..150)  cost 368.82  maintenances 57  1477s
+policy cache: 2303 decisions copied from the other chunks
+scenario 142 (141..150)  cost 321.85  maintenances 61  1837s
+policy cache: 2468 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 5011 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_141_policy.csv
+policy cache: 5125 decisions (114 copied from the other chunks)
+  cache loaded: 5125 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_141_policy.csv
+fluid_cg three_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 143 (141..150)  cost 252.57  maintenances 64  1125s
+policy cache: 1950 decisions copied from the other chunks
+scenario 144 (141..150)  cost 169.90  maintenances 59  1088s
+policy cache: 1914 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 145 (141..150)  cost 191.97  maintenances 55  3177s
+policy cache: 2195 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 146 (141..150)  cost 172.47  maintenances 57  2596s
+policy cache: 1614 decisions copied from the other chunks
+scenario 147 (141..150)  cost 262.70  maintenances 54  3224s
+policy cache: 1934 decisions copied from the other chunks
+scenario 148 (141..150)  cost 291.90  maintenances 60  2941s
+policy cache: 2281 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 8 scenarios already complete
+  cache loaded: 17704 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_141_policy.csv
+policy cache: 19469 decisions (1765 copied from the other chunks)
+  cache loaded: 19469 policies from paper_experiment/results/coupling_test/par7_mstate1_fire01/three_poles_fluid_cg_141_policy.csv
+fluid_cg three_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 149 (141..150)  cost 154.25  maintenances 51  257s
+policy cache: 487 decisions copied from the other chunks
+scenario 150 (141..150)  cost 167.45  maintenances 64  431s
+done

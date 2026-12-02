@@ -1,0 +1,48 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 25422 decisions (25422 copied from the other chunks)
+  cache loaded: 25422 policies from paper_experiment/results/coupling_test/mtbf_low/two_poles_fluid_cg_621_policy.csv
+fluid_cg two_poles scenarios 621..640  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 129 decisions copied from the other chunks
+scenario 621 (621..640)  cost 95.25  maintenances 43  195s
+policy cache: 658 decisions copied from the other chunks
+scenario 622 (621..640)  cost 40.12  maintenances 50  42s
+policy cache: 188 decisions copied from the other chunks
+scenario 623 (621..640)  cost 13.13  maintenances 43  75s
+policy cache: 264 decisions copied from the other chunks
+scenario 624 (621..640)  cost 14.13  maintenances 51  285s
+policy cache: 715 decisions copied from the other chunks
+scenario 625 (621..640)  cost 89.87  maintenances 49  147s
+policy cache: 566 decisions copied from the other chunks
+scenario 626 (621..640)  cost 121.12  maintenances 48  343s
+policy cache: 1001 decisions copied from the other chunks
+scenario 627 (621..640)  cost 52.87  maintenances 48  187s
+policy cache: 672 decisions copied from the other chunks
+scenario 628 (621..640)  cost 48.75  maintenances 50  165s
+policy cache: 611 decisions copied from the other chunks
+scenario 629 (621..640)  cost 88.50  maintenances 50  74s
+policy cache: 414 decisions copied from the other chunks
+scenario 630 (621..640)  cost 72.37  maintenances 50  334s
+policy cache: 1000 decisions copied from the other chunks
+scenario 631 (621..640)  cost 34.75  maintenances 53  181s
+policy cache: 621 decisions copied from the other chunks
+scenario 632 (621..640)  cost 102.00  maintenances 48  197s
+policy cache: 667 decisions copied from the other chunks
+scenario 633 (621..640)  cost 140.75  maintenances 45  48s
+policy cache: 367 decisions copied from the other chunks
+scenario 634 (621..640)  cost 157.38  maintenances 52  176s
+policy cache: 652 decisions copied from the other chunks
+scenario 635 (621..640)  cost 104.75  maintenances 47  198s
+policy cache: 656 decisions copied from the other chunks
+scenario 636 (621..640)  cost 25.75  maintenances 51  183s
+policy cache: 641 decisions copied from the other chunks
+scenario 637 (621..640)  cost 76.87  maintenances 50  75s
+policy cache: 361 decisions copied from the other chunks
+scenario 638 (621..640)  cost 85.63  maintenances 50  123s
+policy cache: 508 decisions copied from the other chunks
+scenario 639 (621..640)  cost 76.87  maintenances 51  180s
+policy cache: 544 decisions copied from the other chunks
+scenario 640 (621..640)  cost 38.62  maintenances 49  95s
+done

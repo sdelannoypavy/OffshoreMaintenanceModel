@@ -1,0 +1,66 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 53169 decisions (53169 copied from the other chunks)
+  cache loaded: 53169 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_601_policy.csv
+fluid_cg two_poles_simple scenarios 601..625  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+policy cache: 331 decisions copied from the other chunks
+scenario 601 (601..625)  cost 1411.88  maintenances 106  380s
+policy cache: 1777 decisions copied from the other chunks
+scenario 602 (601..625)  cost 1523.00  maintenances 110  123s
+policy cache: 1321 decisions copied from the other chunks
+scenario 603 (601..625)  cost 1477.50  maintenances 119  150s
+policy cache: 1264 decisions copied from the other chunks
+scenario 604 (601..625)  cost 1692.12  maintenances 120  46s
+policy cache: 1264 decisions copied from the other chunks
+scenario 605 (601..625)  cost 1416.88  maintenances 116  44s
+policy cache: 1426 decisions copied from the other chunks
+scenario 606 (601..625)  cost 1380.88  maintenances 109  49s
+policy cache: 1044 decisions copied from the other chunks
+scenario 607 (601..625)  cost 1242.88  maintenances 105  44s
+policy cache: 1067 decisions copied from the other chunks
+scenario 608 (601..625)  cost 1757.12  maintenances 107  94s
+policy cache: 1064 decisions copied from the other chunks
+scenario 609 (601..625)  cost 1560.00  maintenances 97  101s
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 9 scenarios already complete
+  cache loaded: 64509 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_601_policy.csv
+policy cache: 64689 decisions (180 copied from the other chunks)
+  cache loaded: 64689 policies from paper_experiment/results/coupling_test/simple_summer_d30/two_poles_simple_fluid_cg_601_policy.csv
+fluid_cg two_poles_simple scenarios 601..625  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+scenario 610 (601..625)  cost 1508.62  maintenances 96  32s
+policy cache: 88 decisions copied from the other chunks
+scenario 611 (601..625)  cost 1272.75  maintenances 100  13s
+policy cache: 79 decisions copied from the other chunks
+scenario 612 (601..625)  cost 1699.00  maintenances 115  13s
+policy cache: 89 decisions copied from the other chunks
+scenario 613 (601..625)  cost 1617.38  maintenances 116  14s
+policy cache: 91 decisions copied from the other chunks
+scenario 614 (601..625)  cost 1243.75  maintenances 100  13s
+policy cache: 89 decisions copied from the other chunks
+scenario 615 (601..625)  cost 1621.75  maintenances 119  13s
+policy cache: 77 decisions copied from the other chunks
+scenario 616 (601..625)  cost 1355.12  maintenances 105  14s
+policy cache: 88 decisions copied from the other chunks
+scenario 617 (601..625)  cost 1734.25  maintenances 117  14s
+policy cache: 78 decisions copied from the other chunks
+scenario 618 (601..625)  cost 1228.50  maintenances 102  14s
+policy cache: 79 decisions copied from the other chunks
+scenario 619 (601..625)  cost 1754.12  maintenances 111  12s
+policy cache: 89 decisions copied from the other chunks
+scenario 620 (601..625)  cost 1753.38  maintenances 116  13s
+policy cache: 89 decisions copied from the other chunks
+scenario 621 (601..625)  cost 1378.75  maintenances 112  16s
+policy cache: 88 decisions copied from the other chunks
+scenario 622 (601..625)  cost 1307.75  maintenances 110  12s
+policy cache: 84 decisions copied from the other chunks
+scenario 623 (601..625)  cost 1002.62  maintenances 91  12s
+policy cache: 86 decisions copied from the other chunks
+scenario 624 (601..625)  cost 1665.12  maintenances 109  15s
+policy cache: 81 decisions copied from the other chunks
+scenario 625 (601..625)  cost 1551.00  maintenances 110  10s
+done

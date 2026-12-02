@@ -1,0 +1,82 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg one_pole scenarios 1..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 1 (1..50)  cost 9.75  maintenances 30  95s
+policy cache: 66 decisions copied from the other chunks
+scenario 2 (1..50)  cost 5.38  maintenances 24  1s
+policy cache: 6 decisions copied from the other chunks
+scenario 3 (1..50)  cost 25.25  maintenances 22  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 4 (1..50)  cost 14.87  maintenances 22  1s
+policy cache: 4 decisions copied from the other chunks
+scenario 5 (1..50)  cost 10.38  maintenances 24  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 6 (1..50)  cost 5.50  maintenances 22  2s
+policy cache: 4 decisions copied from the other chunks
+scenario 7 (1..50)  cost 7.13  maintenances 21  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 8 (1..50)  cost 9.12  maintenances 22  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 9 (1..50)  cost 26.38  maintenances 27  2s
+policy cache: 8 decisions copied from the other chunks
+scenario 10 (1..50)  cost 3.50  maintenances 21  1s
+scenario 11 (1..50)  cost 12.12  maintenances 24  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 12 (1..50)  cost 36.12  maintenances 23  1s
+scenario 13 (1..50)  cost 3.63  maintenances 21  1s
+scenario 14 (1..50)  cost 15.38  maintenances 23  1s
+policy cache: 3 decisions copied from the other chunks
+scenario 15 (1..50)  cost 5.50  maintenances 21  0s
+scenario 16 (1..50)  cost 45.62  maintenances 28  1s
+policy cache: 8 decisions copied from the other chunks
+scenario 17 (1..50)  cost 5.75  maintenances 26  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 18 (1..50)  cost 7.25  maintenances 21  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 19 (1..50)  cost 9.38  maintenances 25  0s
+scenario 20 (1..50)  cost 19.25  maintenances 21  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 21 (1..50)  cost 16.88  maintenances 22  1s
+scenario 22 (1..50)  cost 8.75  maintenances 25  0s
+scenario 23 (1..50)  cost 17.62  maintenances 22  1s
+policy cache: 3 decisions copied from the other chunks
+scenario 24 (1..50)  cost 21.25  maintenances 27  1s
+scenario 25 (1..50)  cost 33.37  maintenances 22  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 26 (1..50)  cost 14.50  maintenances 24  0s
+scenario 27 (1..50)  cost 4.12  maintenances 23  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 28 (1..50)  cost 7.38  maintenances 23  0s
+scenario 29 (1..50)  cost 28.50  maintenances 21  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 30 (1..50)  cost 5.75  maintenances 24  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 31 (1..50)  cost 8.88  maintenances 21  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 32 (1..50)  cost 20.75  maintenances 23  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 33 (1..50)  cost 5.75  maintenances 23  0s
+scenario 34 (1..50)  cost 21.87  maintenances 22  1s
+policy cache: 1 decisions copied from the other chunks
+scenario 35 (1..50)  cost 12.75  maintenances 25  1s
+policy cache: 2 decisions copied from the other chunks
+scenario 36 (1..50)  cost 43.37  maintenances 23  0s
+scenario 37 (1..50)  cost 2.12  maintenances 22  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 38 (1..50)  cost 3.50  maintenances 20  0s
+scenario 39 (1..50)  cost 15.62  maintenances 24  0s
+scenario 40 (1..50)  cost 10.63  maintenances 22  0s
+scenario 41 (1..50)  cost 5.25  maintenances 20  0s
+scenario 42 (1..50)  cost 3.63  maintenances 21  0s
+scenario 43 (1..50)  cost 7.25  maintenances 23  0s
+scenario 44 (1..50)  cost 31.75  maintenances 19  1s
+scenario 45 (1..50)  cost 7.50  maintenances 24  1s
+scenario 46 (1..50)  cost 4.25  maintenances 28  0s
+scenario 47 (1..50)  cost 3.75  maintenances 22  0s
+scenario 48 (1..50)  cost 0.25  maintenances 23  0s
+scenario 49 (1..50)  cost 11.88  maintenances 22  1s
+scenario 50 (1..50)  cost 51.25  maintenances 24  1s
+done

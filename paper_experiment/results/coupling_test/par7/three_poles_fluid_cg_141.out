@@ -1,0 +1,36 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 141 (141..150)  cost 296.62  maintenances 88  912s
+policy cache: 2119 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 142 (141..150)  cost 278.38  maintenances 92  1359s
+policy cache: 2272 decisions copied from the other chunks
+scenario 143 (141..150)  cost 204.87  maintenances 95  1217s
+policy cache: 1865 decisions copied from the other chunks
+scenario 144 (141..150)  cost 164.50  maintenances 96  1256s
+policy cache: 2127 decisions copied from the other chunks
+scenario 145 (141..150)  cost 159.50  maintenances 90  1485s
+policy cache: 2039 decisions copied from the other chunks
+scenario 146 (141..150)  cost 203.62  maintenances 90  1277s
+policy cache: 1742 decisions copied from the other chunks
+scenario 147 (141..150)  cost 202.37  maintenances 87  2589s
+policy cache: 1792 decisions copied from the other chunks
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+resume: 7 scenarios already complete
+  cache loaded: 14712 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_141_policy.csv
+policy cache: 15444 decisions (732 copied from the other chunks)
+  cache loaded: 15444 policies from paper_experiment/results/coupling_test/par7/three_poles_fluid_cg_141_policy.csv
+fluid_cg three_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 148 (141..150)  cost 276.13  maintenances 94  635s
+policy cache: 1354 decisions copied from the other chunks
+scenario 149 (141..150)  cost 108.12  maintenances 83  1193s
+policy cache: 2038 decisions copied from the other chunks
+scenario 150 (141..150)  cost 136.37  maintenances 98  688s
+done

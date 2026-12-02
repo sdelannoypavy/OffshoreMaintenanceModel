@@ -1,0 +1,107 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 4417 decisions (4417 copied from the other chunks)
+  cache loaded: 4417 policies from paper_experiment/results/coupling_test/mtbf_low/one_pole_fluid_cg_851_policy.csv
+fluid_cg one_pole scenarios 851..900  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 851 (851..900)  cost 150.62  maintenances 31  102s
+policy cache: 56 decisions copied from the other chunks
+scenario 852 (851..900)  cost 7.75  maintenances 23  0s
+policy cache: 5 decisions copied from the other chunks
+scenario 853 (851..900)  cost 19.62  maintenances 24  0s
+policy cache: 8 decisions copied from the other chunks
+scenario 854 (851..900)  cost 7.63  maintenances 26  0s
+policy cache: 5 decisions copied from the other chunks
+scenario 855 (851..900)  cost 64.38  maintenances 29  1s
+policy cache: 4 decisions copied from the other chunks
+scenario 856 (851..900)  cost 23.75  maintenances 27  2s
+policy cache: 16 decisions copied from the other chunks
+scenario 857 (851..900)  cost 102.12  maintenances 26  10s
+policy cache: 11 decisions copied from the other chunks
+scenario 858 (851..900)  cost 34.50  maintenances 24  0s
+policy cache: 10 decisions copied from the other chunks
+scenario 859 (851..900)  cost 35.50  maintenances 25  0s
+policy cache: 12 decisions copied from the other chunks
+scenario 860 (851..900)  cost 8.00  maintenances 25  4s
+policy cache: 17 decisions copied from the other chunks
+scenario 861 (851..900)  cost 26.62  maintenances 26  6s
+policy cache: 12 decisions copied from the other chunks
+scenario 862 (851..900)  cost 57.12  maintenances 25  15s
+policy cache: 38 decisions copied from the other chunks
+scenario 863 (851..900)  cost 107.87  maintenances 29  2s
+policy cache: 12 decisions copied from the other chunks
+scenario 864 (851..900)  cost 28.75  maintenances 25  1s
+policy cache: 18 decisions copied from the other chunks
+scenario 865 (851..900)  cost 8.25  maintenances 25  2s
+policy cache: 8 decisions copied from the other chunks
+scenario 866 (851..900)  cost 26.37  maintenances 28  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 867 (851..900)  cost 141.25  maintenances 25  3s
+policy cache: 17 decisions copied from the other chunks
+scenario 868 (851..900)  cost 22.12  maintenances 25  1s
+policy cache: 14 decisions copied from the other chunks
+scenario 869 (851..900)  cost 52.50  maintenances 26  2s
+policy cache: 10 decisions copied from the other chunks
+scenario 870 (851..900)  cost 2.12  maintenances 25  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 871 (851..900)  cost 54.00  maintenances 23  2s
+policy cache: 5 decisions copied from the other chunks
+scenario 872 (851..900)  cost 27.38  maintenances 26  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 873 (851..900)  cost 27.12  maintenances 24  2s
+policy cache: 10 decisions copied from the other chunks
+scenario 874 (851..900)  cost 29.50  maintenances 24  1s
+policy cache: 14 decisions copied from the other chunks
+scenario 875 (851..900)  cost 48.25  maintenances 22  3s
+policy cache: 13 decisions copied from the other chunks
+scenario 876 (851..900)  cost 43.38  maintenances 28  4s
+policy cache: 9 decisions copied from the other chunks
+scenario 877 (851..900)  cost 81.62  maintenances 27  7s
+policy cache: 28 decisions copied from the other chunks
+scenario 878 (851..900)  cost 28.75  maintenances 20  0s
+policy cache: 13 decisions copied from the other chunks
+scenario 879 (851..900)  cost 38.50  maintenances 24  1s
+policy cache: 8 decisions copied from the other chunks
+scenario 880 (851..900)  cost 35.12  maintenances 26  2s
+policy cache: 11 decisions copied from the other chunks
+scenario 881 (851..900)  cost 18.50  maintenances 22  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 882 (851..900)  cost 49.25  maintenances 24  0s
+policy cache: 19 decisions copied from the other chunks
+scenario 883 (851..900)  cost 26.88  maintenances 22  2s
+policy cache: 12 decisions copied from the other chunks
+scenario 884 (851..900)  cost 41.00  maintenances 26  1s
+policy cache: 6 decisions copied from the other chunks
+scenario 885 (851..900)  cost 48.37  maintenances 24  3s
+policy cache: 17 decisions copied from the other chunks
+scenario 886 (851..900)  cost 33.00  maintenances 24  2s
+policy cache: 5 decisions copied from the other chunks
+scenario 887 (851..900)  cost 47.88  maintenances 29  27s
+policy cache: 33 decisions copied from the other chunks
+scenario 888 (851..900)  cost 38.88  maintenances 23  1s
+policy cache: 16 decisions copied from the other chunks
+scenario 889 (851..900)  cost 32.88  maintenances 27  1s
+policy cache: 21 decisions copied from the other chunks
+scenario 890 (851..900)  cost 69.50  maintenances 29  2s
+policy cache: 10 decisions copied from the other chunks
+scenario 891 (851..900)  cost 15.62  maintenances 26  0s
+policy cache: 5 decisions copied from the other chunks
+scenario 892 (851..900)  cost 49.62  maintenances 25  3s
+policy cache: 6 decisions copied from the other chunks
+scenario 893 (851..900)  cost 7.63  maintenances 26  7s
+policy cache: 18 decisions copied from the other chunks
+scenario 894 (851..900)  cost 64.87  maintenances 27  7s
+policy cache: 33 decisions copied from the other chunks
+scenario 895 (851..900)  cost 45.37  maintenances 23  1s
+policy cache: 3 decisions copied from the other chunks
+scenario 896 (851..900)  cost 8.38  maintenances 23  1s
+policy cache: 9 decisions copied from the other chunks
+scenario 897 (851..900)  cost 13.00  maintenances 23  6s
+policy cache: 6 decisions copied from the other chunks
+scenario 898 (851..900)  cost 101.87  maintenances 26  5s
+policy cache: 1 decisions copied from the other chunks
+scenario 899 (851..900)  cost 39.37  maintenances 25  1s
+policy cache: 7 decisions copied from the other chunks
+scenario 900 (851..900)  cost 81.75  maintenances 29  5s
+done

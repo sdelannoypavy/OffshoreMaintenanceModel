@@ -1,0 +1,27 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg three_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 141 (141..150)  cost 1059.50  maintenances 47  1378s
+policy cache: 1814 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 142 (141..150)  cost 839.50  maintenances 40  2116s
+policy cache: 2509 decisions copied from the other chunks
+scenario 143 (141..150)  cost 843.13  maintenances 43  1229s
+policy cache: 2662 decisions copied from the other chunks
+scenario 144 (141..150)  cost 737.25  maintenances 39  465s
+policy cache: 2338 decisions copied from the other chunks
+scenario 145 (141..150)  cost 771.13  maintenances 37  609s
+policy cache: 2094 decisions copied from the other chunks
+scenario 146 (141..150)  cost 772.13  maintenances 38  645s
+policy cache: 2011 decisions copied from the other chunks
+scenario 147 (141..150)  cost 690.88  maintenances 36  596s
+policy cache: 1914 decisions copied from the other chunks
+scenario 148 (141..150)  cost 865.75  maintenances 45  755s
+policy cache: 2163 decisions copied from the other chunks
+scenario 149 (141..150)  cost 592.13  maintenances 34  651s
+policy cache: 1840 decisions copied from the other chunks
+scenario 150 (141..150)  cost 807.50  maintenances 41  638s
+done

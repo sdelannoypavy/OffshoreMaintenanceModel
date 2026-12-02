@@ -1,0 +1,10 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+Joint fluid LP over 120 periods: value 435.8158, V̂_1(x0) = 350.9770 (9.5s)
+  scenario  467  anticipative 282.5000  penalized 607.6974  (1.3s + 2.9s)
+  scenario  468  anticipative 323.1250  penalized 597.6767  (1.9s + 2.1s)
+  scenario  469  anticipative 246.8750  penalized 579.1713  (1.5s + 2.2s)
+  scenario  470  anticipative 298.3750  penalized 595.6613  (1.8s + 2.9s)
+  scenario  471  anticipative 303.6250  penalized 591.1849  (1.6s + 2.9s)

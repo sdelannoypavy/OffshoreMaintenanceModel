@@ -1,0 +1,28 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 4
+instance one_pole_simple: 1 substations, 7 components, [595] options per substation
+order 1 iter   1  LP 30903.3397  Lagrangian bound -1293222.8026  master 0.0s  pricing 0.4s  new 119  columns 239
+order 1 iter   2  LP 4325.1787  Lagrangian bound -310344.7831  master 0.6s  pricing 0.3s  new 119  columns 358
+order 1 iter   3  LP 782.0701  Lagrangian bound -3986.9170  master 0.2s  pricing 0.2s  new 119  columns 477
+order 1 iter   4  LP 585.1759  Lagrangian bound -3963.0227  master 0.3s  pricing 0.2s  new 119  columns 596
+order 1 iter   5  LP 488.2941  Lagrangian bound -1280.4585  master 0.1s  pricing 0.2s  new 118  columns 714
+order 1 iter   6  LP 473.2168  Lagrangian bound -2098.0411  master 0.1s  pricing 0.2s  new 118  columns 832
+order 1 iter   7  LP 462.6476  Lagrangian bound -1154.1549  master 0.1s  pricing 0.3s  new 117  columns 949
+order 1 iter   8  LP 450.9182  Lagrangian bound -591.5570  master 0.1s  pricing 0.2s  new 117  columns 1066
+order 1 iter   9  LP 444.6662  Lagrangian bound -218.7794  master 0.1s  pricing 0.3s  new 113  columns 1179
+order 1 iter  10  LP 439.6806  Lagrangian bound -7.8602  master 0.1s  pricing 0.3s  new 107  columns 1286
+order 1 iter  11  LP 436.6775  Lagrangian bound 295.3290  master 0.0s  pricing 0.2s  new 83  columns 1369
+order 1 iter  12  LP 436.0336  Lagrangian bound 389.1070  master 0.0s  pricing 0.3s  new 34  columns 1403
+order 1 iter  13  LP 435.8401  Lagrangian bound 426.3043  master 0.0s  pricing 0.3s  new 22  columns 1425
+order 1 iter  14  LP 435.8190  Lagrangian bound 434.4993  master 0.0s  pricing 0.2s  new 7  columns 1432
+order 1 iter  15  LP 435.8160  Lagrangian bound 435.8160  master 0.0s  pricing 0.3s  new 0  columns 1432
+order 2 iter   1  LP 532.7348  Lagrangian bound -428671.2290  master 65.8s  pricing 1.2s  new 120  columns 1552
+order 2 iter   2  LP 532.3043  Lagrangian bound -3868.4788  master 54.5s  pricing 2.6s  new 120  columns 1672
+order 2 iter   3  LP 532.0094  Lagrangian bound -3681.7963  master 119.6s  pricing 2.0s  new 120  columns 1792
+order 2 iter   4  LP 530.9925  Lagrangian bound -61722.6953  master 140.8s  pricing 5.3s  new 120  columns 1912
+order 2 iter   5  LP 529.5865  Lagrangian bound -6514.0006  master 2255.5s  pricing 5.2s  new 119  columns 2031
+order 2 iter   6  LP 528.8655  Lagrangian bound -5617.0144  master 1156.9s  pricing 6.6s  new 119  columns 2150
+order 2 iter   7  LP 528.6320  Lagrangian bound 125.8454  master 3277.9s  pricing 4.4s  new 119  columns 2269
+order 2 iter   8  LP 528.9585  Lagrangian bound -7084.1887  master 255.0s  pricing 5.5s  new 119  columns 2388

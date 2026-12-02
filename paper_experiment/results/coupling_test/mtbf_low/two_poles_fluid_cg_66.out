@@ -1,0 +1,33 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg two_poles scenarios 66..78  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 66 (66..78)  cost 42.25  maintenances 49  933s
+policy cache: 1282 decisions copied from the other chunks
+scenario 67 (66..78)  cost 159.12  maintenances 47  301s
+policy cache: 487 decisions copied from the other chunks
+scenario 68 (66..78)  cost 41.62  maintenances 54  525s
+policy cache: 939 decisions copied from the other chunks
+scenario 69 (66..78)  cost 25.75  maintenances 50  640s
+policy cache: 1109 decisions copied from the other chunks
+scenario 70 (66..78)  cost 60.75  maintenances 46  357s
+policy cache: 647 decisions copied from the other chunks
+scenario 71 (66..78)  cost 78.12  maintenances 53  688s
+policy cache: 1234 decisions copied from the other chunks
+scenario 72 (66..78)  cost 45.75  maintenances 50  519s
+policy cache: 950 decisions copied from the other chunks
+scenario 73 (66..78)  cost 80.00  maintenances 54  680s
+policy cache: 1293 decisions copied from the other chunks
+scenario 74 (66..78)  cost 54.00  maintenances 48  695s
+policy cache: 1326 decisions copied from the other chunks
+scenario 75 (66..78)  cost 105.62  maintenances 53  425s
+policy cache: 785 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 76 (66..78)  cost 116.12  maintenances 56  440s
+policy cache: 924 decisions copied from the other chunks
+scenario 77 (66..78)  cost 28.12  maintenances 46  78s
+policy cache: 158 decisions copied from the other chunks
+scenario 78 (66..78)  cost 30.50  maintenances 47  197s
+done

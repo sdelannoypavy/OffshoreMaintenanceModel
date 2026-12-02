@@ -1,0 +1,22 @@
+Set parameter Username
+Set parameter LicenseID to value 2821732
+Academic license - for non-commercial use only - expires 2027-05-13
+Set parameter Threads to value 1
+policy cache: 16661 decisions (16661 copied from the other chunks)
+  cache loaded: 16661 policies from paper_experiment/results/coupling_test/simple_summer/two_poles_simple_fluid_cg_476_policy.csv
+fluid_cg two_poles_simple scenarios 476..500  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=0.50  MID_CAPACITY=nothing
+policy cache: 172 decisions copied from the other chunks
+scenario 476 (476..500)  cost 828.75  maintenances 135  511s
+policy cache: 3252 decisions copied from the other chunks
+scenario 477 (476..500)  cost 1052.38  maintenances 146  189s
+policy cache: 1511 decisions copied from the other chunks
+scenario 478 (476..500)  cost 1008.88  maintenances 135  232s
+policy cache: 1580 decisions copied from the other chunks
+scenario 479 (476..500)  cost 1101.50  maintenances 152  207s
+policy cache: 1374 decisions copied from the other chunks
+scenario 480 (476..500)  cost 990.75  maintenances 140  218s
+policy cache: 1594 decisions copied from the other chunks
+scenario 481 (476..500)  cost 1077.88  maintenances 167  340s
+policy cache: 1616 decisions copied from the other chunks
+scenario 482 (476..500)  cost 974.25  maintenances 115  423s
+policy cache: 1472 decisions copied from the other chunks
