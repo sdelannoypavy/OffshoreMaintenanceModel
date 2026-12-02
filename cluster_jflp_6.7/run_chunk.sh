@@ -1,7 +1,7 @@
 #!/bin/sh
 # Simulates scenarios <first>..<last> of JFLP on <instance> with the parameters of section <test> of
 # coupling_analysis.tex. Usage: ./run_chunk.sh <test> <instance> <first> <last>
-#   test     : 6.6 or 6.7
+#   test     : 6.6, 6.6H12 (parameters of 6.6 with a fluid horizon of 12 periods) or 6.7
 #   instance : one_pole (enumeration, fluid_enum), two_poles, three_poles or 5_poles (column generation, fluid_cg)
 # Results of 6.7 in results/, of 6.6 in results_6.6/ (separate folders: the decisions stored in the policy files
 # depend on the parameters and must never be shared between the two tests), as
@@ -19,8 +19,9 @@ export FIRST_START_DAY=1 MAINTAINED_AS_STATE1=1 FIRE_PROTECTION_COST=0.1 GUROBI_
        SEQUENTIAL_POLE=0 DROP_COMPONENTS=6,8 MTBF_FULL=59,21.5,21.5,21.5,10,3333,61,4762,10
 case $TEST in
   6.6) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6;  R=results_6.6 ;;   # quota renewed every year, horizon of one year
+  6.6H12) export QUOTA_RENEWAL_YEARS=1 FLUID_H=12; R=results_6.6_H12 ;;   # as 6.6, with a horizon of two years
   6.7) export QUOTA_RENEWAL_YEARS=2 FLUID_H=12; R=results ;;       # quota renewed every 2 years, horizon of 2 years
-  *) echo "test: 6.6 or 6.7"; exit 1 ;;
+  *) echo "test: 6.6, 6.6H12 or 6.7"; exit 1 ;;
 esac
 # personal Gurobi license (academic named-user license), if present
 [ -f "$HOME/gurobi.lic" ] && export GRB_LICENSE_FILE=$HOME/gurobi.lic

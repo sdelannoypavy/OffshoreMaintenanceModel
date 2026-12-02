@@ -2,19 +2,22 @@
 # chunk).
 #   from a terminal :  julia run_all.jl <test> <n> [one_pole] [two_poles] [three_poles] [5_poles]
 #   e.g. five substations only: julia run_all.jl 6.6 20 5_poles
+#   e.g. horizon of 12 periods, three substations, scenarios 1..200: N_SCEN=200 julia run_all.jl 6.6H12 20 three_poles
 #   from Julia      :  include("run_all.jl"); run_all("6.6", <n>)
-# test = 6.6 or 6.7 (parameters in run_chunk.sh). Without instances: three_poles, two_poles and one_pole, the
+# test = 6.6, 6.6H12 or 6.7 (parameters in run_chunk.sh). Without instances: three_poles, two_poles and one_pole, the
 # longest first. A chunk already finished ("done" in its .out) is skipped, an interrupted chunk resumes.
-const N_SCEN = 1000
+# Scenarios 1..N_SCEN, 1000 by default (environment variable N_SCEN).
+const N_SCEN = parse(Int, get(ENV, "N_SCEN", "1000"))
 const METHOD = Dict("one_pole" => "fluid_enum", "two_poles" => "fluid_cg", "three_poles" => "fluid_cg", "5_poles" => "fluid_cg")
 # scenarios per chunk: with the horizon of 12 periods of 6.7, a three-substation decision takes about a minute,
 # with the horizon of 6 periods of 6.6 a few seconds
 const CHUNK = Dict("6.6" => Dict("one_pole" => 50, "two_poles" => 25, "three_poles" => 20, "5_poles" => 10),
+                   "6.6H12" => Dict("one_pole" => 50, "two_poles" => 10, "three_poles" => 10, "5_poles" => 5),
                    "6.7" => Dict("one_pole" => 50, "two_poles" => 10, "three_poles" => 10, "5_poles" => 5))
-const FOLDER = Dict("6.6" => "results_6.6", "6.7" => "results")
+const FOLDER = Dict("6.6" => "results_6.6", "6.6H12" => "results_6.6_H12", "6.7" => "results")
 
 function run_all(test::String, n::Int; instances = ["three_poles", "two_poles", "one_pole"])
-    haskey(CHUNK, test) || error("test: 6.6 or 6.7")
+    haskey(CHUNK, test) || error("test: 6.6, 6.6H12 or 6.7")
     dir = @__DIR__
     out(i, f) = joinpath(dir, FOLDER[test], "$(i)_$(METHOD[i])_$(f).out")
     finished(i, f) = isfile(out(i, f)) && any(==("done"), readlines(out(i, f)))
