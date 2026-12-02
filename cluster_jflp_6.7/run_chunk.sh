@@ -26,6 +26,9 @@ esac
 # five substations: no sharing of the decisions between chunks (a state almost never comes back, and the policy files
 # would grow to the decisions of all the chunks), unless SHARE_POLICY is already set
 [ "$INSTANCE" = 5_poles ] && export SHARE_POLICY=${SHARE_POLICY:-0}
+# Julia installed with juliaup in the home (HPC cluster without a Julia module): make it visible to the SLURM tasks,
+# which do not always read ~/.bashrc
+[ -d "$HOME/.juliaup/bin" ] && export PATH="$HOME/.juliaup/bin:$PATH"
 # personal Gurobi license (academic named-user license), if present
 [ -f "$HOME/gurobi.lic" ] && export GRB_LICENSE_FILE=$HOME/gurobi.lic
 mkdir -p $R
