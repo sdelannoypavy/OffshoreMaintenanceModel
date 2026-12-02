@@ -1,0 +1,60 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 5860 decisions (5860 copied from the other chunks)
+  cache loaded: 5860 policies from results_6.6/two_poles_fluid_cg_176_policy.csv
+fluid_cg two_poles scenarios 176..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 10 decisions copied from the other chunks
+scenario 176 (176..200)  cost 90.55  maintenances 35  96s
+policy cache: 572 decisions copied from the other chunks
+scenario 177 (176..200)  cost 120.05  maintenances 43  66s
+policy cache: 389 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 178 (176..200)  cost 186.80  maintenances 41  63s
+policy cache: 386 decisions copied from the other chunks
+scenario 179 (176..200)  cost 78.55  maintenances 27  33s
+policy cache: 201 decisions copied from the other chunks
+scenario 180 (176..200)  cost 32.00  maintenances 27  41s
+policy cache: 253 decisions copied from the other chunks
+scenario 181 (176..200)  cost 91.12  maintenances 40  80s
+policy cache: 532 decisions copied from the other chunks
+scenario 182 (176..200)  cost 97.08  maintenances 40  59s
+policy cache: 409 decisions copied from the other chunks
+scenario 183 (176..200)  cost 194.28  maintenances 44  53s
+policy cache: 334 decisions copied from the other chunks
+scenario 184 (176..200)  cost 185.72  maintenances 35  42s
+policy cache: 293 decisions copied from the other chunks
+scenario 185 (176..200)  cost 198.60  maintenances 41  33s
+policy cache: 239 decisions copied from the other chunks
+scenario 186 (176..200)  cost 75.15  maintenances 33  37s
+policy cache: 269 decisions copied from the other chunks
+scenario 187 (176..200)  cost 63.85  maintenances 30  27s
+policy cache: 195 decisions copied from the other chunks
+scenario 188 (176..200)  cost 80.32  maintenances 44  47s
+policy cache: 387 decisions copied from the other chunks
+scenario 189 (176..200)  cost 131.13  maintenances 34  34s
+policy cache: 291 decisions copied from the other chunks
+scenario 190 (176..200)  cost 92.95  maintenances 38  68s
+policy cache: 548 decisions copied from the other chunks
+scenario 191 (176..200)  cost 98.77  maintenances 29  37s
+policy cache: 310 decisions copied from the other chunks
+scenario 192 (176..200)  cost 80.20  maintenances 33  25s
+policy cache: 225 decisions copied from the other chunks
+scenario 193 (176..200)  cost 78.55  maintenances 40  62s
+policy cache: 496 decisions copied from the other chunks
+scenario 194 (176..200)  cost 79.92  maintenances 41  55s
+policy cache: 434 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 195 (176..200)  cost 158.30  maintenances 42  44s
+policy cache: 365 decisions copied from the other chunks
+scenario 196 (176..200)  cost 74.67  maintenances 43  72s
+policy cache: 518 decisions copied from the other chunks
+scenario 197 (176..200)  cost 123.90  maintenances 35  46s
+policy cache: 308 decisions copied from the other chunks
+scenario 198 (176..200)  cost 103.37  maintenances 33  34s
+policy cache: 291 decisions copied from the other chunks
+scenario 199 (176..200)  cost 63.67  maintenances 36  36s
+policy cache: 293 decisions copied from the other chunks
+scenario 200 (176..200)  cost 29.92  maintenances 23  16s
+done

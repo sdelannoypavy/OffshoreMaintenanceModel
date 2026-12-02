@@ -1,0 +1,50 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 37610 decisions (37610 copied from the other chunks)
+  cache loaded: 37610 policies from results_6.6/three_poles_fluid_cg_421_policy.csv
+fluid_cg three_poles scenarios 421..440  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 22 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 421 (421..440)  cost 225.07  maintenances 58  516s
+policy cache: 691 decisions copied from the other chunks
+scenario 422 (421..440)  cost 146.65  maintenances 58  550s
+policy cache: 715 decisions copied from the other chunks
+scenario 423 (421..440)  cost 128.60  maintenances 52  451s
+policy cache: 658 decisions copied from the other chunks
+scenario 424 (421..440)  cost 191.07  maintenances 60  479s
+policy cache: 757 decisions copied from the other chunks
+scenario 425 (421..440)  cost 123.85  maintenances 57  520s
+policy cache: 813 decisions copied from the other chunks
+scenario 426 (421..440)  cost 146.47  maintenances 61  539s
+policy cache: 826 decisions copied from the other chunks
+scenario 427 (421..440)  cost 313.05  maintenances 52  534s
+policy cache: 855 decisions copied from the other chunks
+scenario 428 (421..440)  cost 136.40  maintenances 50  487s
+policy cache: 755 decisions copied from the other chunks
+scenario 429 (421..440)  cost 169.47  maintenances 52  483s
+policy cache: 746 decisions copied from the other chunks
+scenario 430 (421..440)  cost 237.10  maintenances 61  565s
+policy cache: 849 decisions copied from the other chunks
+scenario 431 (421..440)  cost 142.80  maintenances 53  735s
+policy cache: 1054 decisions copied from the other chunks
+scenario 432 (421..440)  cost 225.97  maintenances 61  637s
+policy cache: 893 decisions copied from the other chunks
+scenario 433 (421..440)  cost 149.67  maintenances 46  700s
+policy cache: 970 decisions copied from the other chunks
+scenario 434 (421..440)  cost 263.33  maintenances 55  646s
+policy cache: 880 decisions copied from the other chunks
+scenario 435 (421..440)  cost 129.05  maintenances 48  499s
+policy cache: 686 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 436 (421..440)  cost 334.18  maintenances 61  698s
+policy cache: 961 decisions copied from the other chunks
+scenario 437 (421..440)  cost 139.32  maintenances 59  502s
+policy cache: 659 decisions copied from the other chunks
+scenario 438 (421..440)  cost 183.10  maintenances 61  620s
+policy cache: 812 decisions copied from the other chunks
+scenario 439 (421..440)  cost 125.35  maintenances 50  721s
+policy cache: 941 decisions copied from the other chunks
+scenario 440 (421..440)  cost 113.83  maintenances 46  548s
+done

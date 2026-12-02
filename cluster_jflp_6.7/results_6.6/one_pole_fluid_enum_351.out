@@ -1,0 +1,64 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 2488 decisions (2488 copied from the other chunks)
+  cache loaded: 2488 policies from results_6.6/one_pole_fluid_enum_351_policy.csv
+fluid_enum one_pole scenarios 351..400  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 14 decisions copied from the other chunks
+scenario 351 (351..400)  cost 11.93  maintenances 13  21s
+policy cache: 277 decisions copied from the other chunks
+scenario 352 (351..400)  cost 61.75  maintenances 18  1s
+policy cache: 10 decisions copied from the other chunks
+scenario 353 (351..400)  cost 60.10  maintenances 16  0s
+scenario 354 (351..400)  cost 83.95  maintenances 24  0s
+scenario 355 (351..400)  cost 81.10  maintenances 22  1s
+scenario 356 (351..400)  cost 111.17  maintenances 23  0s
+scenario 357 (351..400)  cost 110.92  maintenances 22  0s
+scenario 358 (351..400)  cost 24.52  maintenances 12  0s
+scenario 359 (351..400)  cost 75.40  maintenances 21  0s
+scenario 360 (351..400)  cost 141.40  maintenances 21  0s
+scenario 361 (351..400)  cost 28.80  maintenances 17  0s
+scenario 362 (351..400)  cost 28.00  maintenances 21  0s
+scenario 363 (351..400)  cost 83.38  maintenances 21  0s
+scenario 364 (351..400)  cost 35.52  maintenances 14  1s
+scenario 365 (351..400)  cost 106.32  maintenances 24  0s
+scenario 366 (351..400)  cost 75.22  maintenances 16  0s
+scenario 367 (351..400)  cost 22.00  maintenances 21  0s
+scenario 368 (351..400)  cost 80.95  maintenances 23  1s
+scenario 369 (351..400)  cost 98.35  maintenances 20  0s
+scenario 370 (351..400)  cost 144.53  maintenances 25  0s
+scenario 371 (351..400)  cost 105.90  maintenances 24  0s
+scenario 372 (351..400)  cost 72.18  maintenances 16  0s
+scenario 373 (351..400)  cost 81.40  maintenances 23  0s
+scenario 374 (351..400)  cost 16.25  maintenances 17  0s
+scenario 375 (351..400)  cost 47.32  maintenances 17  2s
+scenario 376 (351..400)  cost 28.77  maintenances 26  0s
+scenario 377 (351..400)  cost 106.60  maintenances 19  0s
+scenario 378 (351..400)  cost 95.97  maintenances 23  0s
+scenario 379 (351..400)  cost 124.10  maintenances 22  0s
+scenario 380 (351..400)  cost 122.55  maintenances 19  1s
+scenario 381 (351..400)  cost 110.52  maintenances 24  1s
+scenario 382 (351..400)  cost 31.68  maintenances 17  0s
+scenario 383 (351..400)  cost 37.17  maintenances 14  0s
+scenario 384 (351..400)  cost 49.25  maintenances 21  0s
+scenario 385 (351..400)  cost 77.45  maintenances 18  0s
+scenario 386 (351..400)  cost 48.67  maintenances 18  0s
+scenario 387 (351..400)  cost 94.47  maintenances 23  0s
+scenario 388 (351..400)  cost 54.17  maintenances 17  0s
+scenario 389 (351..400)  cost 22.82  maintenances 9  0s
+scenario 390 (351..400)  cost 71.28  maintenances 19  0s
+scenario 391 (351..400)  cost 32.12  maintenances 22  0s
+scenario 392 (351..400)  cost 10.15  maintenances 13  0s
+scenario 393 (351..400)  cost 6.35  maintenances 10  0s
+scenario 394 (351..400)  cost 83.43  maintenances 19  0s
+scenario 395 (351..400)  cost 85.25  maintenances 25  1s
+scenario 396 (351..400)  cost 36.90  maintenances 20  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 397 (351..400)  cost 87.25  maintenances 20  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 398 (351..400)  cost 140.45  maintenances 19  0s
+scenario 399 (351..400)  cost 137.73  maintenances 25  1s
+policy cache: 10 decisions copied from the other chunks
+scenario 400 (351..400)  cost 32.02  maintenances 17  0s
+done

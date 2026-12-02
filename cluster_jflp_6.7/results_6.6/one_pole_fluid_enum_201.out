@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 2153 decisions (2153 copied from the other chunks)
+  cache loaded: 2153 policies from results_6.6/one_pole_fluid_enum_201_policy.csv
+fluid_enum one_pole scenarios 201..250  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 201 (201..250)  cost 34.67  maintenances 15  20s
+scenario 202 (201..250)  cost 63.80  maintenances 19  0s
+scenario 203 (201..250)  cost 41.60  maintenances 23  0s
+scenario 204 (201..250)  cost 170.22  maintenances 17  0s
+scenario 205 (201..250)  cost 17.43  maintenances 18  0s
+scenario 206 (201..250)  cost 102.67  maintenances 17  0s
+scenario 207 (201..250)  cost 108.75  maintenances 20  0s
+scenario 208 (201..250)  cost 65.35  maintenances 20  0s
+scenario 209 (201..250)  cost 91.72  maintenances 16  0s
+scenario 210 (201..250)  cost 24.40  maintenances 15  0s
+scenario 211 (201..250)  cost 41.27  maintenances 20  0s
+scenario 212 (201..250)  cost 29.75  maintenances 17  0s
+scenario 213 (201..250)  cost 127.02  maintenances 26  1s
+scenario 214 (201..250)  cost 8.78  maintenances 15  0s
+scenario 215 (201..250)  cost 25.60  maintenances 14  0s
+scenario 216 (201..250)  cost 80.72  maintenances 21  0s
+scenario 217 (201..250)  cost 36.77  maintenances 20  0s
+scenario 218 (201..250)  cost 121.07  maintenances 19  0s
+scenario 219 (201..250)  cost 43.73  maintenances 19  0s
+scenario 220 (201..250)  cost 10.35  maintenances 14  0s
+scenario 221 (201..250)  cost 83.57  maintenances 19  0s
+scenario 222 (201..250)  cost 86.07  maintenances 22  1s
+scenario 223 (201..250)  cost 153.25  maintenances 24  0s
+scenario 224 (201..250)  cost 32.87  maintenances 22  0s
+scenario 225 (201..250)  cost 131.87  maintenances 22  0s
+scenario 226 (201..250)  cost 25.57  maintenances 21  0s
+scenario 227 (201..250)  cost 99.32  maintenances 23  0s
+scenario 228 (201..250)  cost 42.08  maintenances 18  0s
+scenario 229 (201..250)  cost 20.40  maintenances 14  0s
+scenario 230 (201..250)  cost 110.70  maintenances 29  0s
+scenario 231 (201..250)  cost 107.70  maintenances 20  0s
+scenario 232 (201..250)  cost 33.05  maintenances 16  0s
+scenario 233 (201..250)  cost 112.57  maintenances 15  0s
+scenario 234 (201..250)  cost 55.15  maintenances 24  0s
+scenario 235 (201..250)  cost 70.80  maintenances 16  0s
+scenario 236 (201..250)  cost 84.83  maintenances 19  0s
+scenario 237 (201..250)  cost 117.87  maintenances 25  1s
+scenario 238 (201..250)  cost 23.88  maintenances 16  0s
+scenario 239 (201..250)  cost 77.90  maintenances 22  0s
+scenario 240 (201..250)  cost 33.42  maintenances 18  0s
+scenario 241 (201..250)  cost 95.47  maintenances 21  0s
+scenario 242 (201..250)  cost 39.40  maintenances 19  0s
+scenario 243 (201..250)  cost 25.42  maintenances 18  0s
+scenario 244 (201..250)  cost 5.80  maintenances 8  0s
+scenario 245 (201..250)  cost 32.05  maintenances 17  0s
+scenario 246 (201..250)  cost 110.50  maintenances 21  0s
+scenario 247 (201..250)  cost 104.58  maintenances 27  1s
+scenario 248 (201..250)  cost 80.50  maintenances 21  0s
+scenario 249 (201..250)  cost 11.48  maintenances 13  1s
+scenario 250 (201..250)  cost 65.58  maintenances 20  0s
+done

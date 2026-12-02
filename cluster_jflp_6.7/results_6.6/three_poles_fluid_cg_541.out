@@ -1,0 +1,52 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 39895 decisions (39895 copied from the other chunks)
+  cache loaded: 39895 policies from results_6.6/three_poles_fluid_cg_541_policy.csv
+fluid_cg three_poles scenarios 541..560  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 29 decisions copied from the other chunks
+scenario 541 (541..560)  cost 173.03  maintenances 53  393s
+policy cache: 610 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 542 (541..560)  cost 343.95  maintenances 57  442s
+policy cache: 672 decisions copied from the other chunks
+scenario 543 (541..560)  cost 72.65  maintenances 48  470s
+policy cache: 745 decisions copied from the other chunks
+scenario 544 (541..560)  cost 139.03  maintenances 41  508s
+policy cache: 791 decisions copied from the other chunks
+scenario 545 (541..560)  cost 152.97  maintenances 48  489s
+policy cache: 775 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 546 (541..560)  cost 214.38  maintenances 56  550s
+policy cache: 843 decisions copied from the other chunks
+scenario 547 (541..560)  cost 57.52  maintenances 47  395s
+policy cache: 627 decisions copied from the other chunks
+scenario 548 (541..560)  cost 112.12  maintenances 55  499s
+policy cache: 745 decisions copied from the other chunks
+scenario 549 (541..560)  cost 243.40  maintenances 57  602s
+policy cache: 843 decisions copied from the other chunks
+scenario 550 (541..560)  cost 147.53  maintenances 47  627s
+policy cache: 874 decisions copied from the other chunks
+scenario 551 (541..560)  cost 161.55  maintenances 47  539s
+policy cache: 739 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 552 (541..560)  cost 142.47  maintenances 61  634s
+policy cache: 878 decisions copied from the other chunks
+scenario 553 (541..560)  cost 202.88  maintenances 48  677s
+policy cache: 913 decisions copied from the other chunks
+scenario 554 (541..560)  cost 255.47  maintenances 61  606s
+policy cache: 835 decisions copied from the other chunks
+scenario 555 (541..560)  cost 197.70  maintenances 59  612s
+policy cache: 794 decisions copied from the other chunks
+scenario 556 (541..560)  cost 218.52  maintenances 58  616s
+policy cache: 809 decisions copied from the other chunks
+scenario 557 (541..560)  cost 230.38  maintenances 55  576s
+policy cache: 740 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 558 (541..560)  cost 198.57  maintenances 58  585s
+policy cache: 754 decisions copied from the other chunks
+scenario 559 (541..560)  cost 118.75  maintenances 51  574s
+policy cache: 743 decisions copied from the other chunks
+scenario 560 (541..560)  cost 202.15  maintenances 54  744s
+done

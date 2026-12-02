@@ -1,0 +1,58 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 17118 decisions (17118 copied from the other chunks)
+  cache loaded: 17118 policies from results_6.6/two_poles_fluid_cg_401_policy.csv
+fluid_cg two_poles scenarios 401..425  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 40 decisions copied from the other chunks
+scenario 401 (401..425)  cost 72.85  maintenances 29  53s
+policy cache: 424 decisions copied from the other chunks
+scenario 402 (401..425)  cost 207.62  maintenances 42  68s
+policy cache: 509 decisions copied from the other chunks
+scenario 403 (401..425)  cost 109.17  maintenances 42  32s
+policy cache: 249 decisions copied from the other chunks
+scenario 404 (401..425)  cost 187.72  maintenances 37  21s
+policy cache: 194 decisions copied from the other chunks
+scenario 405 (401..425)  cost 95.52  maintenances 36  56s
+policy cache: 463 decisions copied from the other chunks
+scenario 406 (401..425)  cost 209.65  maintenances 46  37s
+policy cache: 243 decisions copied from the other chunks
+scenario 407 (401..425)  cost 190.95  maintenances 42  48s
+policy cache: 361 decisions copied from the other chunks
+scenario 408 (401..425)  cost 220.25  maintenances 45  34s
+policy cache: 277 decisions copied from the other chunks
+scenario 409 (401..425)  cost 18.12  maintenances 27  29s
+policy cache: 265 decisions copied from the other chunks
+scenario 410 (401..425)  cost 132.97  maintenances 35  52s
+policy cache: 403 decisions copied from the other chunks
+scenario 411 (401..425)  cost 134.82  maintenances 36  51s
+policy cache: 364 decisions copied from the other chunks
+scenario 412 (401..425)  cost 83.20  maintenances 36  38s
+policy cache: 309 decisions copied from the other chunks
+scenario 413 (401..425)  cost 82.37  maintenances 32  59s
+policy cache: 474 decisions copied from the other chunks
+scenario 414 (401..425)  cost 106.90  maintenances 35  28s
+policy cache: 211 decisions copied from the other chunks
+scenario 415 (401..425)  cost 110.80  maintenances 37  24s
+policy cache: 178 decisions copied from the other chunks
+scenario 416 (401..425)  cost 178.82  maintenances 34  19s
+policy cache: 163 decisions copied from the other chunks
+scenario 417 (401..425)  cost 60.30  maintenances 33  17s
+policy cache: 167 decisions copied from the other chunks
+scenario 418 (401..425)  cost 154.68  maintenances 39  19s
+policy cache: 160 decisions copied from the other chunks
+scenario 419 (401..425)  cost 75.35  maintenances 37  13s
+policy cache: 105 decisions copied from the other chunks
+scenario 420 (401..425)  cost 151.35  maintenances 45  28s
+policy cache: 221 decisions copied from the other chunks
+scenario 421 (401..425)  cost 212.92  maintenances 44  42s
+policy cache: 345 decisions copied from the other chunks
+scenario 422 (401..425)  cost 109.50  maintenances 44  68s
+policy cache: 537 decisions copied from the other chunks
+scenario 423 (401..425)  cost 121.40  maintenances 37  39s
+policy cache: 347 decisions copied from the other chunks
+scenario 424 (401..425)  cost 116.80  maintenances 37  40s
+policy cache: 344 decisions copied from the other chunks
+scenario 425 (401..425)  cost 62.15  maintenances 39  37s
+done

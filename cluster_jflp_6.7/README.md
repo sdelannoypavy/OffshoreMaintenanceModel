@@ -65,3 +65,28 @@ Dans le dossier du test, pour chaque groupe :
 - Trois sous-stations : environ 12 minutes par scénario au début, moins ensuite grâce aux décisions déjà calculées.
 
 Avec 10 calculs en parallèle, compter environ un jour pour les 3000 scénarios.
+
+## Temps de calcul de DLP, énumération contre génération de colonnes (test 6.6)
+
+`run_timing.sh` tire un échantillon d'états parmi les décisions des simulations (`results_6.6/*_policy.csv`) et résout
+chacun depuis zéro, par énumération et par génération de colonnes, l'un après l'autre, avec un thread Gurobi.
+
+```sh
+./run_timing.sh one_pole 300
+./run_timing.sh two_poles 300
+./run_timing.sh three_poles 300
+```
+
+Dès qu'une décision d'une méthode dure plus de 10 minutes, le calcul est arrêté, la méthode est notée comme arrêtée
+(`timing_6.6/<instance>.csv.stopped`) et le script repart avec l'autre méthode seule. Le résumé l'indique par une
+ligne « STOPPED ». La limite se change avec la variable `TIME_LIMIT`, en secondes.
+
+Chaque commande chronomètre les deux méthodes sur les mêmes états. On obtient donc le temps par génération de
+colonnes à une sous-station et par énumération à deux et trois sous-stations, sans simuler de scénarios. Si les deux
+méthodes donnent la même décision sur tous les états, les colonnes de coût de DLP (enum.) et de DLP (CG) sont les
+mêmes.
+
+À lancer seul sur la machine (aucun autre calcul en même temps), pour que les deux méthodes soient chronométrées dans
+les mêmes conditions. Résultats dans `timing_6.6/<instance>.csv`, résumé à la fin de `timing_6.6/<instance>.out` :
+temps moyen par décision et erreur standard, répartition construction / pricing / LP, et nombre d'états où les deux
+méthodes donnent la même valeur du LP et la même décision. Une exécution interrompue reprend où elle s'était arrêtée.

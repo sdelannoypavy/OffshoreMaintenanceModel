@@ -39,3 +39,17 @@ scenario 73 (61..80)  cost 244.00  maintenances 59  808s
 policy cache: 1092 decisions copied from the other chunks
 scenario 74 (61..80)  cost 132.92  maintenances 52  691s
 policy cache: 899 decisions copied from the other chunks
+scenario 75 (61..80)  cost 315.25  maintenances 61  651s
+policy cache: 837 decisions copied from the other chunks
+scenario 76 (61..80)  cost 198.97  maintenances 62  656s
+policy cache: 869 decisions copied from the other chunks
+scenario 77 (61..80)  cost 73.30  maintenances 53  545s
+policy cache: 695 decisions copied from the other chunks
+scenario 78 (61..80)  cost 217.37  maintenances 55  633s
+policy cache: 787 decisions copied from the other chunks
+scenario 79 (61..80)  cost 242.53  maintenances 56  648s
+policy cache: 795 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 80 (61..80)  cost 183.90  maintenances 53  636s
+done

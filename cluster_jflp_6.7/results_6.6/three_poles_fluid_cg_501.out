@@ -1,0 +1,50 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 39044 decisions (39044 copied from the other chunks)
+  cache loaded: 39044 policies from results_6.6/three_poles_fluid_cg_501_policy.csv
+fluid_cg three_poles scenarios 501..520  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 18 decisions copied from the other chunks
+scenario 501 (501..520)  cost 303.12  maintenances 64  629s
+policy cache: 892 decisions copied from the other chunks
+scenario 502 (501..520)  cost 207.90  maintenances 64  425s
+policy cache: 672 decisions copied from the other chunks
+scenario 503 (501..520)  cost 130.70  maintenances 53  538s
+policy cache: 840 decisions copied from the other chunks
+scenario 504 (501..520)  cost 84.12  maintenances 44  472s
+policy cache: 733 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 505 (501..520)  cost 318.07  maintenances 60  534s
+policy cache: 851 decisions copied from the other chunks
+scenario 506 (501..520)  cost 218.83  maintenances 56  462s
+policy cache: 710 decisions copied from the other chunks
+scenario 507 (501..520)  cost 184.38  maintenances 54  502s
+policy cache: 769 decisions copied from the other chunks
+scenario 508 (501..520)  cost 322.90  maintenances 63  557s
+policy cache: 839 decisions copied from the other chunks
+scenario 509 (501..520)  cost 157.95  maintenances 57  552s
+policy cache: 793 decisions copied from the other chunks
+scenario 510 (501..520)  cost 74.65  maintenances 51  480s
+policy cache: 662 decisions copied from the other chunks
+scenario 511 (501..520)  cost 194.20  maintenances 50  387s
+policy cache: 549 decisions copied from the other chunks
+scenario 512 (501..520)  cost 175.60  maintenances 58  608s
+policy cache: 823 decisions copied from the other chunks
+scenario 513 (501..520)  cost 126.42  maintenances 55  398s
+policy cache: 544 decisions copied from the other chunks
+scenario 514 (501..520)  cost 146.28  maintenances 54  499s
+policy cache: 676 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 515 (501..520)  cost 162.42  maintenances 48  449s
+policy cache: 631 decisions copied from the other chunks
+scenario 516 (501..520)  cost 337.00  maintenances 62  592s
+policy cache: 807 decisions copied from the other chunks
+scenario 517 (501..520)  cost 119.90  maintenances 57  715s
+policy cache: 934 decisions copied from the other chunks
+scenario 518 (501..520)  cost 272.67  maintenances 51  572s
+policy cache: 760 decisions copied from the other chunks
+scenario 519 (501..520)  cost 331.80  maintenances 66  602s
+policy cache: 775 decisions copied from the other chunks
+scenario 520 (501..520)  cost 164.80  maintenances 46  648s
+done

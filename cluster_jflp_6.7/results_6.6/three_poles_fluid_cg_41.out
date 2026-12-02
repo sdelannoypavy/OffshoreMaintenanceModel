@@ -37,3 +37,13 @@ scenario 54 (41..60)  cost 308.85  maintenances 60  617s
 policy cache: 815 decisions copied from the other chunks
 scenario 55 (41..60)  cost 139.15  maintenances 53  669s
 policy cache: 853 decisions copied from the other chunks
+scenario 56 (41..60)  cost 159.87  maintenances 59  635s
+policy cache: 837 decisions copied from the other chunks
+scenario 57 (41..60)  cost 183.82  maintenances 51  537s
+policy cache: 702 decisions copied from the other chunks
+scenario 58 (41..60)  cost 117.42  maintenances 55  692s
+policy cache: 860 decisions copied from the other chunks
+scenario 59 (41..60)  cost 145.22  maintenances 57  780s
+policy cache: 984 decisions copied from the other chunks
+scenario 60 (41..60)  cost 94.30  maintenances 42  635s
+done

@@ -1,0 +1,53 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 57431 decisions (57431 copied from the other chunks)
+  cache loaded: 57431 policies from results_6.6/three_poles_fluid_cg_721_policy.csv
+fluid_cg three_poles scenarios 721..740  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 47 decisions copied from the other chunks
+scenario 721 (721..740)  cost 179.60  maintenances 58  351s
+policy cache: 515 decisions copied from the other chunks
+scenario 722 (721..740)  cost 220.65  maintenances 46  286s
+policy cache: 431 decisions copied from the other chunks
+scenario 723 (721..740)  cost 274.82  maintenances 62  467s
+policy cache: 731 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 724 (721..740)  cost 158.65  maintenances 64  556s
+policy cache: 814 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 725 (721..740)  cost 224.05  maintenances 62  584s
+policy cache: 899 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 726 (721..740)  cost 270.50  maintenances 55  527s
+policy cache: 820 decisions copied from the other chunks
+scenario 727 (721..740)  cost 313.32  maintenances 60  532s
+policy cache: 770 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 728 (721..740)  cost 141.55  maintenances 50  429s
+policy cache: 640 decisions copied from the other chunks
+scenario 729 (721..740)  cost 260.35  maintenances 69  675s
+policy cache: 944 decisions copied from the other chunks
+scenario 730 (721..740)  cost 305.80  maintenances 65  684s
+policy cache: 975 decisions copied from the other chunks
+scenario 731 (721..740)  cost 186.72  maintenances 48  454s
+policy cache: 627 decisions copied from the other chunks
+scenario 732 (721..740)  cost 153.92  maintenances 51  550s
+policy cache: 739 decisions copied from the other chunks
+scenario 733 (721..740)  cost 206.50  maintenances 52  531s
+policy cache: 708 decisions copied from the other chunks
+scenario 734 (721..740)  cost 184.07  maintenances 48  624s
+policy cache: 802 decisions copied from the other chunks
+scenario 735 (721..740)  cost 203.78  maintenances 56  535s
+policy cache: 710 decisions copied from the other chunks
+scenario 736 (721..740)  cost 213.65  maintenances 48  676s
+policy cache: 871 decisions copied from the other chunks
+scenario 737 (721..740)  cost 117.50  maintenances 51  563s
+policy cache: 698 decisions copied from the other chunks
+scenario 738 (721..740)  cost 206.90  maintenances 52  557s
+policy cache: 706 decisions copied from the other chunks
+scenario 739 (721..740)  cost 309.45  maintenances 62  572s
+policy cache: 728 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 740 (721..740)  cost 89.30  maintenances 53  705s
+done

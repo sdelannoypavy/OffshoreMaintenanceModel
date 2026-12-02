@@ -37,3 +37,15 @@ scenario 113 (101..120)  cost 229.27  maintenances 74  626s
 policy cache: 834 decisions copied from the other chunks
 scenario 114 (101..120)  cost 81.05  maintenances 59  672s
 policy cache: 858 decisions copied from the other chunks
+scenario 115 (101..120)  cost 116.90  maintenances 49  618s
+policy cache: 791 decisions copied from the other chunks
+scenario 116 (101..120)  cost 185.65  maintenances 54  662s
+policy cache: 880 decisions copied from the other chunks
+scenario 117 (101..120)  cost 237.47  maintenances 59  640s
+policy cache: 816 decisions copied from the other chunks
+scenario 118 (101..120)  cost 181.85  maintenances 58  709s
+policy cache: 899 decisions copied from the other chunks
+scenario 119 (101..120)  cost 186.72  maintenances 61  743s
+policy cache: 924 decisions copied from the other chunks
+scenario 120 (101..120)  cost 312.95  maintenances 59  766s
+done

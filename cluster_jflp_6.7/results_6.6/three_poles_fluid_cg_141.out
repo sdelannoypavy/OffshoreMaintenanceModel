@@ -37,3 +37,15 @@ scenario 153 (141..160)  cost 255.50  maintenances 70  732s
 policy cache: 992 decisions copied from the other chunks
 scenario 154 (141..160)  cost 198.25  maintenances 55  675s
 policy cache: 865 decisions copied from the other chunks
+scenario 155 (141..160)  cost 198.23  maintenances 55  520s
+policy cache: 657 decisions copied from the other chunks
+scenario 156 (141..160)  cost 342.55  maintenances 62  689s
+policy cache: 907 decisions copied from the other chunks
+scenario 157 (141..160)  cost 146.65  maintenances 43  458s
+policy cache: 607 decisions copied from the other chunks
+scenario 158 (141..160)  cost 201.00  maintenances 53  673s
+policy cache: 836 decisions copied from the other chunks
+scenario 159 (141..160)  cost 190.88  maintenances 55  754s
+policy cache: 936 decisions copied from the other chunks
+scenario 160 (141..160)  cost 167.40  maintenances 49  771s
+done

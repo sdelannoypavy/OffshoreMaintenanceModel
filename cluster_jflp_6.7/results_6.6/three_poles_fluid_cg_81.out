@@ -40,3 +40,13 @@ scenario 94 (81..100)  cost 258.35  maintenances 57  644s
 policy cache: 853 decisions copied from the other chunks
 scenario 95 (81..100)  cost 206.07  maintenances 47  695s
 policy cache: 898 decisions copied from the other chunks
+scenario 96 (81..100)  cost 183.87  maintenances 58  688s
+policy cache: 888 decisions copied from the other chunks
+scenario 97 (81..100)  cost 211.40  maintenances 61  711s
+policy cache: 943 decisions copied from the other chunks
+scenario 98 (81..100)  cost 244.55  maintenances 56  620s
+policy cache: 782 decisions copied from the other chunks
+scenario 99 (81..100)  cost 229.55  maintenances 52  617s
+policy cache: 770 decisions copied from the other chunks
+scenario 100 (81..100)  cost 390.70  maintenances 63  527s
+done

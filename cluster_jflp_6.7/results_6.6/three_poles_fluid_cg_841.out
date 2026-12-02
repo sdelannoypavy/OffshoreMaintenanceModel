@@ -1,0 +1,51 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 72903 decisions (72903 copied from the other chunks)
+  cache loaded: 72903 policies from results_6.6/three_poles_fluid_cg_841_policy.csv
+fluid_cg three_poles scenarios 841..860  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 63 decisions copied from the other chunks
+scenario 841 (841..860)  cost 255.30  maintenances 58  567s
+policy cache: 765 decisions copied from the other chunks
+scenario 842 (841..860)  cost 293.03  maintenances 54  333s
+policy cache: 483 decisions copied from the other chunks
+scenario 843 (841..860)  cost 220.47  maintenances 51  389s
+policy cache: 616 decisions copied from the other chunks
+scenario 844 (841..860)  cost 310.45  maintenances 54  395s
+policy cache: 630 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 845 (841..860)  cost 186.75  maintenances 48  419s
+policy cache: 678 decisions copied from the other chunks
+scenario 846 (841..860)  cost 221.62  maintenances 53  419s
+policy cache: 638 decisions copied from the other chunks
+scenario 847 (841..860)  cost 136.00  maintenances 51  537s
+policy cache: 791 decisions copied from the other chunks
+scenario 848 (841..860)  cost 123.23  maintenances 49  500s
+policy cache: 738 decisions copied from the other chunks
+scenario 849 (841..860)  cost 162.72  maintenances 54  398s
+policy cache: 612 decisions copied from the other chunks
+scenario 850 (841..860)  cost 172.00  maintenances 55  708s
+policy cache: 1020 decisions copied from the other chunks
+scenario 851 (841..860)  cost 177.52  maintenances 59  600s
+policy cache: 858 decisions copied from the other chunks
+scenario 852 (841..860)  cost 219.65  maintenances 49  406s
+policy cache: 604 decisions copied from the other chunks
+scenario 853 (841..860)  cost 64.15  maintenances 44  657s
+policy cache: 884 decisions copied from the other chunks
+scenario 854 (841..860)  cost 80.08  maintenances 39  281s
+policy cache: 417 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 855 (841..860)  cost 140.22  maintenances 52  512s
+policy cache: 708 decisions copied from the other chunks
+scenario 856 (841..860)  cost 245.37  maintenances 50  452s
+policy cache: 629 decisions copied from the other chunks
+scenario 857 (841..860)  cost 296.22  maintenances 65  574s
+policy cache: 769 decisions copied from the other chunks
+scenario 858 (841..860)  cost 199.93  maintenances 63  724s
+policy cache: 925 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 859 (841..860)  cost 204.25  maintenances 54  413s
+policy cache: 502 decisions copied from the other chunks
+scenario 860 (841..860)  cost 61.10  maintenances 47  541s
+done

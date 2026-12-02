@@ -1,0 +1,68 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 2970 decisions (2970 copied from the other chunks)
+  cache loaded: 2970 policies from results_6.6/one_pole_fluid_enum_501_policy.csv
+fluid_enum one_pole scenarios 501..550  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 11 decisions copied from the other chunks
+scenario 501 (501..550)  cost 92.70  maintenances 19  21s
+policy cache: 348 decisions copied from the other chunks
+scenario 502 (501..550)  cost 59.05  maintenances 19  0s
+policy cache: 5 decisions copied from the other chunks
+scenario 503 (501..550)  cost 56.08  maintenances 17  0s
+policy cache: 3 decisions copied from the other chunks
+scenario 504 (501..550)  cost 31.37  maintenances 15  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 505 (501..550)  cost 54.02  maintenances 15  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 506 (501..550)  cost 80.80  maintenances 15  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 507 (501..550)  cost 8.85  maintenances 18  0s
+scenario 508 (501..550)  cost 198.65  maintenances 24  0s
+scenario 509 (501..550)  cost 64.67  maintenances 22  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 510 (501..550)  cost 14.88  maintenances 18  0s
+scenario 511 (501..550)  cost 72.80  maintenances 19  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 512 (501..550)  cost 50.52  maintenances 19  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 513 (501..550)  cost 55.07  maintenances 16  0s
+scenario 514 (501..550)  cost 23.18  maintenances 19  0s
+scenario 515 (501..550)  cost 92.65  maintenances 20  0s
+scenario 516 (501..550)  cost 21.85  maintenances 18  0s
+scenario 517 (501..550)  cost 45.55  maintenances 18  0s
+scenario 518 (501..550)  cost 119.87  maintenances 21  0s
+scenario 519 (501..550)  cost 144.52  maintenances 27  0s
+scenario 520 (501..550)  cost 33.12  maintenances 18  0s
+scenario 521 (501..550)  cost 110.07  maintenances 19  0s
+scenario 522 (501..550)  cost 87.72  maintenances 20  0s
+scenario 523 (501..550)  cost 84.72  maintenances 22  0s
+scenario 524 (501..550)  cost 21.75  maintenances 15  0s
+scenario 525 (501..550)  cost 39.15  maintenances 18  0s
+scenario 526 (501..550)  cost 18.15  maintenances 18  0s
+scenario 527 (501..550)  cost 70.32  maintenances 15  0s
+scenario 528 (501..550)  cost 43.75  maintenances 17  0s
+scenario 529 (501..550)  cost 130.53  maintenances 21  0s
+scenario 530 (501..550)  cost 27.65  maintenances 19  0s
+scenario 531 (501..550)  cost 41.23  maintenances 17  0s
+scenario 532 (501..550)  cost 27.25  maintenances 23  0s
+scenario 533 (501..550)  cost 34.40  maintenances 21  0s
+scenario 534 (501..550)  cost 142.25  maintenances 22  0s
+scenario 535 (501..550)  cost 47.50  maintenances 20  0s
+scenario 536 (501..550)  cost 21.43  maintenances 11  0s
+scenario 537 (501..550)  cost 53.07  maintenances 17  0s
+scenario 538 (501..550)  cost 7.33  maintenances 19  0s
+scenario 539 (501..550)  cost 13.53  maintenances 18  0s
+scenario 540 (501..550)  cost 85.37  maintenances 27  1s
+scenario 541 (501..550)  cost 131.75  maintenances 23  0s
+scenario 542 (501..550)  cost 57.92  maintenances 14  0s
+scenario 543 (501..550)  cost 14.33  maintenances 18  0s
+scenario 544 (501..550)  cost 10.15  maintenances 14  0s
+scenario 545 (501..550)  cost 126.22  maintenances 20  1s
+scenario 546 (501..550)  cost 113.33  maintenances 27  0s
+scenario 547 (501..550)  cost 13.83  maintenances 18  0s
+scenario 548 (501..550)  cost 54.38  maintenances 19  0s
+scenario 549 (501..550)  cost 25.02  maintenances 16  0s
+scenario 550 (501..550)  cost 29.95  maintenances 15  0s
+done

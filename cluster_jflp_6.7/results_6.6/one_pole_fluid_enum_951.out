@@ -1,0 +1,79 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 4216 decisions (4216 copied from the other chunks)
+  cache loaded: 4216 policies from results_6.6/one_pole_fluid_enum_951_policy.csv
+fluid_enum one_pole scenarios 951..1000  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 15 decisions copied from the other chunks
+scenario 951 (951..1000)  cost 96.10  maintenances 21  21s
+policy cache: 177 decisions copied from the other chunks
+scenario 952 (951..1000)  cost 65.27  maintenances 21  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 953 (951..1000)  cost 131.27  maintenances 24  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 954 (951..1000)  cost 41.45  maintenances 22  0s
+policy cache: 4 decisions copied from the other chunks
+scenario 955 (951..1000)  cost 82.67  maintenances 16  0s
+policy cache: 8 decisions copied from the other chunks
+scenario 956 (951..1000)  cost 72.42  maintenances 19  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 957 (951..1000)  cost 145.65  maintenances 21  0s
+policy cache: 6 decisions copied from the other chunks
+scenario 958 (951..1000)  cost 129.62  maintenances 20  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 959 (951..1000)  cost 54.37  maintenances 24  0s
+policy cache: 3 decisions copied from the other chunks
+scenario 960 (951..1000)  cost 14.72  maintenances 16  0s
+policy cache: 1 decisions copied from the other chunks
+scenario 961 (951..1000)  cost 94.47  maintenances 20  0s
+policy cache: 9 decisions copied from the other chunks
+scenario 962 (951..1000)  cost 51.02  maintenances 15  0s
+policy cache: 14 decisions copied from the other chunks
+scenario 963 (951..1000)  cost 48.27  maintenances 18  0s
+policy cache: 3 decisions copied from the other chunks
+scenario 964 (951..1000)  cost 42.12  maintenances 18  0s
+policy cache: 5 decisions copied from the other chunks
+scenario 965 (951..1000)  cost 225.90  maintenances 26  0s
+policy cache: 3 decisions copied from the other chunks
+scenario 966 (951..1000)  cost 44.80  maintenances 25  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 967 (951..1000)  cost 28.67  maintenances 17  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 968 (951..1000)  cost 21.82  maintenances 14  0s
+policy cache: 12 decisions copied from the other chunks
+scenario 969 (951..1000)  cost 83.15  maintenances 19  0s
+policy cache: 3 decisions copied from the other chunks
+scenario 970 (951..1000)  cost 26.55  maintenances 21  0s
+policy cache: 2 decisions copied from the other chunks
+scenario 971 (951..1000)  cost 77.53  maintenances 22  0s
+scenario 972 (951..1000)  cost 81.70  maintenances 18  0s
+scenario 973 (951..1000)  cost 85.47  maintenances 23  0s
+scenario 974 (951..1000)  cost 70.00  maintenances 12  0s
+scenario 975 (951..1000)  cost 102.43  maintenances 17  0s
+scenario 976 (951..1000)  cost 24.10  maintenances 18  0s
+scenario 977 (951..1000)  cost 30.12  maintenances 17  0s
+scenario 978 (951..1000)  cost 12.03  maintenances 17  0s
+scenario 979 (951..1000)  cost 26.20  maintenances 18  0s
+scenario 980 (951..1000)  cost 104.77  maintenances 21  0s
+scenario 981 (951..1000)  cost 54.65  maintenances 22  0s
+scenario 982 (951..1000)  cost 28.85  maintenances 17  0s
+scenario 983 (951..1000)  cost 15.25  maintenances 16  0s
+scenario 984 (951..1000)  cost 45.60  maintenances 20  0s
+scenario 985 (951..1000)  cost 108.60  maintenances 22  0s
+scenario 986 (951..1000)  cost 42.50  maintenances 18  0s
+scenario 987 (951..1000)  cost 7.78  maintenances 18  0s
+scenario 988 (951..1000)  cost 66.15  maintenances 16  0s
+scenario 989 (951..1000)  cost 129.32  maintenances 21  1s
+scenario 990 (951..1000)  cost 102.42  maintenances 17  0s
+scenario 991 (951..1000)  cost 105.18  maintenances 21  0s
+scenario 992 (951..1000)  cost 77.45  maintenances 17  0s
+scenario 993 (951..1000)  cost 58.70  maintenances 17  0s
+scenario 994 (951..1000)  cost 35.90  maintenances 16  0s
+scenario 995 (951..1000)  cost 17.72  maintenances 12  0s
+scenario 996 (951..1000)  cost 46.73  maintenances 24  0s
+scenario 997 (951..1000)  cost 10.03  maintenances 15  0s
+scenario 998 (951..1000)  cost 24.18  maintenances 19  0s
+scenario 999 (951..1000)  cost 81.45  maintenances 21  0s
+scenario 1000 (951..1000)  cost 30.40  maintenances 18  0s
+done

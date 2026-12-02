@@ -1,0 +1,59 @@
+Set parameter Username
+Set parameter LicenseID to value 2884450
+Academic license - for non-commercial use only - expires 2027-11-13
+Set parameter Threads to value 1
+policy cache: 31730 decisions (31730 copied from the other chunks)
+  cache loaded: 31730 policies from results_6.6/two_poles_fluid_cg_801_policy.csv
+fluid_cg two_poles scenarios 801..825  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+policy cache: 95 decisions copied from the other chunks
+scenario 801 (801..825)  cost 83.32  maintenances 34  66s
+policy cache: 496 decisions copied from the other chunks
+scenario 802 (801..825)  cost 145.45  maintenances 38  55s
+policy cache: 455 decisions copied from the other chunks
+scenario 803 (801..825)  cost 144.35  maintenances 39  26s
+policy cache: 243 decisions copied from the other chunks
+scenario 804 (801..825)  cost 68.27  maintenances 42  37s
+policy cache: 289 decisions copied from the other chunks
+scenario 805 (801..825)  cost 63.15  maintenances 34  33s
+policy cache: 294 decisions copied from the other chunks
+scenario 806 (801..825)  cost 66.73  maintenances 38  31s
+policy cache: 273 decisions copied from the other chunks
+scenario 807 (801..825)  cost 195.05  maintenances 46  38s
+policy cache: 298 decisions copied from the other chunks
+scenario 808 (801..825)  cost 71.53  maintenances 33  29s
+policy cache: 241 decisions copied from the other chunks
+scenario 809 (801..825)  cost 192.37  maintenances 31  19s
+policy cache: 187 decisions copied from the other chunks
+scenario 810 (801..825)  cost 109.75  maintenances 36  33s
+policy cache: 253 decisions copied from the other chunks
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 811 (801..825)  cost 292.45  maintenances 51  56s
+policy cache: 406 decisions copied from the other chunks
+scenario 812 (801..825)  cost 107.55  maintenances 34  24s
+policy cache: 227 decisions copied from the other chunks
+scenario 813 (801..825)  cost 165.32  maintenances 39  18s
+policy cache: 190 decisions copied from the other chunks
+scenario 814 (801..825)  cost 218.52  maintenances 37  42s
+policy cache: 377 decisions copied from the other chunks
+scenario 815 (801..825)  cost 87.55  maintenances 37  23s
+policy cache: 190 decisions copied from the other chunks
+scenario 816 (801..825)  cost 170.90  maintenances 42  39s
+policy cache: 310 decisions copied from the other chunks
+scenario 817 (801..825)  cost 216.10  maintenances 38  30s
+policy cache: 245 decisions copied from the other chunks
+scenario 818 (801..825)  cost 118.45  maintenances 32  19s
+policy cache: 171 decisions copied from the other chunks
+scenario 819 (801..825)  cost 118.22  maintenances 40  21s
+policy cache: 181 decisions copied from the other chunks
+scenario 820 (801..825)  cost 225.35  maintenances 52  56s
+policy cache: 423 decisions copied from the other chunks
+scenario 821 (801..825)  cost 72.20  maintenances 31  26s
+policy cache: 206 decisions copied from the other chunks
+scenario 822 (801..825)  cost 106.75  maintenances 39  45s
+policy cache: 321 decisions copied from the other chunks
+scenario 823 (801..825)  cost 114.70  maintenances 45  33s
+policy cache: 269 decisions copied from the other chunks
+scenario 824 (801..825)  cost 119.78  maintenances 35  31s
+policy cache: 249 decisions copied from the other chunks
+scenario 825 (801..825)  cost 248.37  maintenances 41  37s
+done
