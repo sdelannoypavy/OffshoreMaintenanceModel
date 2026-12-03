@@ -110,3 +110,26 @@ squeue -u $USER                          # suivi ; scancel <jobid> pour annuler
 
 À cinq sous-stations, les groupes ne partagent pas leurs décisions (`SHARE_POLICY=0`, fixé dans `run_chunk.sh`) :
 chaque fichier `_policy.csv` ne contient que les décisions de son groupe, quelques centaines de Ko.
+
+## Borne par relaxation de l'information (IR), modèle complet
+
+`run_ir.sh` calcule, avec les paramètres de 6.6, la valeur de DLP sur les 120 périodes et la borne IR sur les scénarios
+1 à 1000 des simulations. Résultats dans `results_ir/`.
+
+```sh
+chmod +x run_ir.sh
+screen -S ir
+./run_ir.sh all one_pole 10        # duales de DLP, puis 1000 scénarios, 10 groupes de 50 en parallèle
+./run_ir.sh all three_poles 10     # idem pour trois sous-stations
+```
+
+- `results_ir/<instance>_dlp.txt` : valeur de DLP sur 20 ans (ligne `dlp`).
+- `results_ir/<instance>_<premier>.csv` : une ligne par scénario, colonne `penalized` = valeur du problème interne.
+  La borne IR est la moyenne de cette colonne.
+- `IR_TIME_LIMIT=600 ./run_ir.sh all three_poles 10` limite le MILP d'un scénario à 600 s (la borne du MILP est alors
+  retenue, qui reste une borne valide).
+
+Moyenne et erreur standard :
+```sh
+cat results_ir/three_poles_*.csv | grep -v scenario | awk -F, '{s+=$3; q+=$3*$3; n++} END {m=s/n; printf "%d scénarios, IR = %.2f ± %.2f\n", n, m, sqrt((q/n-m*m)/(n-1))}'
+```

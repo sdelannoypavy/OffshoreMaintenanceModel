@@ -192,6 +192,11 @@ LP highly degenerate and slow to solve. In every pole whose pairs (first compone
 The rows of the pairs dropped in every case (highest state of m1 or of m2) are taken at the highest
 reachable state instead of N, otherwise the dependency remains.
 """
+# RECORD_FLOW[] = true: the local flow constraints (eq:fluid-flow, t ≥ 3) of the next master built are kept in
+# FLOW_REFS[(m, n, k, t)], to read their duals (value function of the information-relaxation bound, dlp_full_duals.jl).
+const RECORD_FLOW = Ref(false)
+const FLOW_REFS = Dict{NTuple{4,Int},ConstraintRef}()
+
 function build_master_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0_cyc::Int, H::Int;
                             pairs::Vector{Tuple{Int,Int}} = Tuple{Int,Int}[], lp_method::Int = 1,
                             lp_params::Vector{Pair{String,Int}} = Pair{String,Int}[],
@@ -260,7 +265,8 @@ function build_master_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t0_
                     add_to_expression!(rhs, prob, q[(m, np, mode, kp, κp, t - 1)])
                 end
             end
-            @constraint(model, lhs == rhs)
+            c = @constraint(model, lhs == rhs)
+            RECORD_FLOW[] && (FLOW_REFS[(m, n, kn, t)] = c)
         end
     end
 
@@ -1097,7 +1103,7 @@ function _solve_fluid_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, 
                   t_master = t_master, t_pricing = t_pricing, t_cuts = t_cuts,
                   iterations = iterations, converged = converged, gap_stop = gap_stop, n_cuts = n_cuts,
                   n_columns = length(master.cols1) + length(master.cols),
-                  cols1 = master.cols1, cols = master.cols, used1 = used1, used = used)
+                  cols1 = master.cols1, cols = master.cols, used1 = used1, used = used, master = master)
 end
 
 """

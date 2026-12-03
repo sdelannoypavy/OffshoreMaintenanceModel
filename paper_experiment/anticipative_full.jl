@@ -42,12 +42,16 @@ include(joinpath(@__DIR__, "simulation.jl"))
 scenario_draws(fd::FluidData, scen::Int; seed_base::Int = 1000) =
     rand(MersenneTwister(seed_base + scen), fd.inst.n_years * N_PERIODS_PER_YEAR, fd.inst.T_period, fd.M)
 
-"s[i, t]: state of component m in period t if it is new at period i and not maintained in i..t-1 (t ≥ i)."
+"""
+s[i, t]: state of component m in period t if it is new at period i (maintained in period i - 1, or i = 1) and not
+maintained in i..t-1 (t ≥ i). With MAINTAINED_AS_STATE1 (instances.jl), a component maintained in period i - 1 does
+not start period i in state 1 but in the state drawn from state 1 with U[i - 1, 1, m], as in simulate_period.
+"""
 function arc_states(fd::FluidData, U, m::Int, T::Int)
     P = fd.inst.poles[fd.pole_of[m]].P_period[fd.comp_of[m]]   # same matrix as simulate_period
     s = zeros(Int, T, T)
     for i in 1:T
-        x = 1
+        x = (i == 1 || !MAINTAINED_AS_STATE1) ? 1 : sample_next(P, 1, U[i - 1, 1, m])
         for t in i:T
             s[i, t] = x
             x = sample_next(P, x, U[t, 1, m])
@@ -74,6 +78,9 @@ struct AnticipativeFull
     arc::Dict{NTuple{3,Int},VariableRef}     # (m, i, j)
     start::Dict{NTuple{3,Int},VariableRef}   # (m, t, slot)
     q::Matrix{VariableRef}                   # κ_t / Δ of every pole (p, t)
+    y::Dict{NTuple{3,Int},VariableRef}       # (m, t, i): new at period i and not maintained in i..t-1
+    S::Vector{Matrix{Int}}                   # S[m][i, t] = arc_states
+    obj::AffExpr                             # objective (cost of the scenario)
 end
 
 function build_anticipative_full(fd::FluidData, scen::Int)
@@ -176,7 +183,7 @@ function build_anticipative_full(fd::FluidData, scen::Int)
         @constraint(model, Δ * sum(q[p, t] for t in ts) <= fd.K0[p])
     end
     @objective(model, Min, obj)
-    return AnticipativeFull(model, arc, start, q)
+    return AnticipativeFull(model, arc, start, q, y, S, obj)
 end
 
 "Constant daily penalty of the instance."
