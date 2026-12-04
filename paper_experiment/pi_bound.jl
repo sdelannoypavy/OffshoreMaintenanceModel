@@ -1,9 +1,9 @@
 # pi_bound.jl
 #
-# Information-relaxation dual bound (Brown, Smith & Sun 2010) on the simplified instances (*_simple), with the
-# penalty built from the value function of the Joint fluid LP. Usage:
+# Information-relaxation bound (Brown & Smith 2022) on the simplified model (*_simplified instances), with the
+# penalty built from the value function of DLP. Usage:
 #
-#   FIRST_START_DAY=16 QUOTA_STEP=15 julia --project=. paper_experiment/pi_bound.jl <instance> <first scenario> <last scenario> <out.csv>
+#   julia --project=. paper_experiment/pi_bound.jl <instance> <first scenario> <last scenario> <out.csv>
 #
 # Bound. For any function V̂_t of the state, the penalty of period t
 #     π_t = V̂_{t+1}(x_{t+1}) − E[ V̂_{t+1}(X_{t+1}) | x_t, a_t ]
@@ -14,14 +14,14 @@
 # use the knowledge of the future, and tightens the bound (it is exact with the true value function).
 #
 # Value function. V̂_t(x) = Σ_m y_{m,t}(x_m), where y_{m,t}(n) is the dual of the flow constraint of component m in
-# state n at period t of the Joint fluid LP (paper, eq:fluid) solved ONCE over the whole horizon T = 120 from the
-# initial state (every component new). On the simplified instances the cost decomposes exactly into the local costs
+# state n at period t of DLP (paper, eq:fluid) solved ONCE over the whole horizon T = 120 from the initial state
+# (every component new). On the simplified model the cost decomposes exactly into the local costs
 # local_cost(fd, m, x, mode) (fluid_lp_cg.jl) and the cost of the maintenance days of the joint action (columns of
-# the enumeration of fluid_enum_paper.jl), so the LP is the Joint fluid LP of the paper over 120 periods.
+# the enumeration of fluid_enum_paper.jl).
 #
-# Inner problem. The penalty is separable over the components. A maintained component is reset to state 1, so that
-# its penalty is 0. A component that is not maintained in state x at period t moves to the state x' drawn from the
-# scenario, and its penalty is y_{m,t+1}(x') − Σ_{n'} P_m(n' | x) y_{m,t+1}(n'), with the transition matrices of the
+# Inner problem. The penalty is separable over the components. A component in state x at period t moves to the state
+# x' drawn from the scenario, from x if it is not maintained and from state 1 if it is (MAINTAINED_AS_STATE1), and
+# its penalty is y_{m,t+1}(x') − Σ_{n'} P_m(n' | s) y_{m,t+1}(n'), s = x or 1, with the transition matrices of the
 # simulator (P_period). The penalty is therefore added to the arc costs of the MILP of anticipative.jl, which is
 # solved on every scenario with the same draws as the simulations (common random numbers).
 
@@ -63,9 +63,10 @@ function fluid_value_function(fd::FluidData, x0::Vector{Int}, T::Int; P = m -> p
     end
     Pm = [P(m) for m in 1:M]
     for m in 1:M, t in 2:T, n in 1:fd.n_states[m]
-        # mode 1: transition P; mode 2 (maintained): reset to state 1 (simplified instances)
+        # mode 1: transition P; mode 2 (maintained): new, or, with MAINTAINED_AS_STATE1, the transition of state 1
+        maint_to_n = MAINTAINED_AS_STATE1 ? Pm[m][n, 1] : (n == 1 ? 1.0 : 0.0)
         rhs = sum(Pm[m][n, np] * q[(m, np, 1, t - 1)] for np in 1:fd.n_states[m]) +
-              (n == 1 ? sum(q[(m, np, 2, t - 1)] for np in 1:fd.n_states[m]) : 0.0)
+              maint_to_n * sum(q[(m, np, 2, t - 1)] for np in 1:fd.n_states[m])
         flow[(m, n, t)] = @constraint(model, sum(q[(m, n, mode, t)] for mode in 1:2) - rhs == 0)
     end
     for t in 1:T
@@ -82,19 +83,23 @@ function fluid_value_function(fd::FluidData, x0::Vector{Int}, T::Int; P = m -> p
 end
 
 """
-Arc costs of component m with the penalty: as anticipative.jl's arc_costs, minus the penalty of every period in
-which the component is not maintained. y[t][n] is the value function of the component at period t (y[T+1] = 0).
+Arc costs of component m with the penalty: as anticipative.jl's arc_costs, minus the penalty of every period.
+y[t][n] is the value function of the component at period t (y[T+1] = 0). Not maintained in period t: the next state
+is drawn from the current one. Maintained in period t: the next state is new (no penalty) or, with
+MAINTAINED_AS_STATE1, drawn from state 1, and the penalty compares it with the expectation from state 1.
 """
 function penalized_arc_costs(fd::FluidData, U, m::Int, T::Int, y)
     P = sim_P(fd, m); N = size(P, 1)
     Ey = [t <= T ? [sum(P[np, x] * y[t][np] for np in 1:N) for x in 1:N] : zeros(N) for t in 1:(T + 1)]
     yv(t, n) = t <= T ? y[t][n] : 0.0
+    rep = exposed_days(fd, m, 2) / fd.inst.T_period
     C = fill(Inf, T, T); E = zeros(T)
     for i in 1:T
-        x = 1; cum = 0.0
+        x = arc_start_state(P, U, m, i); cum = 0.0
         for t in i:T
+            pen_maint = MAINTAINED_AS_STATE1 ? yv(t + 1, sample_next(P, 1, U[t, 1, m])) - Ey[t + 1][1] : 0.0
+            C[i, t] = cum + fd.δ[m][x] * rep + fd.cc[m] - pen_maint   # maintained in period t
             cum += fd.δ[m][x]
-            C[i, t] = cum + fd.cc[m]            # maintained in period t: reset to 1, no penalty
             xn = sample_next(P, x, U[t, 1, m])
             cum -= yv(t + 1, xn) - Ey[t + 1][x]   # not maintained in period t: penalty
             x = xn

@@ -8,7 +8,12 @@
 #     restricted to m (no free day):
 #       not maintained in state n: Σ_τ π_τ ℓ_m(n),
 #       maintained in state n, starting on the earliest day F = FIRST_START_DAY = L + 1:
-#         Rc_m + mobilization cost + Σ_{τ < F} π_τ ℓ_m(n) + γ Σ_{τ ∈ repair} π_τ + Σ_{τ after repair} π_τ ℓ_m(1).
+#         Rc_m + mobilization cost + γ Σ_{τ ∈ repair} π_τ + Σ_{τ ∉ repair} π_τ ℓ_m(n), i.e. the local cost
+#         c̃_m((n,0),(1,0)) of the paper plus γ times the cost of the maintenance days, in both models
+#         (baseline_failure_cost_maint). Before 2026-12-04, the full model used
+#         Σ_{τ < F} π_τ ℓ_m(n) + Σ_{τ after repair} π_τ ℓ_m(1) instead of the last term. The step 2 minimizes the cost of the
+#         simulated model (baseline_period_cost). A maintained component makes, with MAINTAINED_AS_STATE1, the
+#         transition of a component in state 1.
 #     γ ∈ [0, 1] (paragraph "Two-step baseline" of paper.tex) is the fraction of the penalty of the
 #     maintenance days charged to m alone: several components are usually maintained together and
 #     share the same maintenance days. γ = 1 charges them all to m.
@@ -27,6 +32,30 @@
 using Printf
 
 """
+Penalty of the capacity loss of component m, maintained in state n, in step 1 of the baselines: the failure cost of
+the local cost of the paper (eq:intro-failure-cost) without quota, c̃_m((n,0),(1,0)) − c^rep_m = (60 − d_m) ℓ_m(n),
+i.e. the penalty of ℓ_m(n) on the days of the period outside the repair (starting on day F = FIRST_START_DAY), in
+both models.
+"""
+function baseline_failure_cost_maint(fd::FluidData, m::Int, n::Int)
+    F = FIRST_START_DAY; pen = fd.inst.poles[fd.pole_of[m]].daily_penalty
+    return (sum(pen) - sum(pen[F:(F + fd.d[m] - 1)])) * capacity_loss(fd, m, n)
+end
+
+"""
+Cost of a period minimized by step 2 of the baselines: the cost of the simulated model, i.e. the cost of the
+simplified model (lp_approx_cost, equal to the cost of simulate_period's simplified branch) on the simplified
+instances, and the true cost otherwise.
+"""
+function baseline_period_cost(fd::FluidData, x::Vector{Int}, col::Column; cyc::Int = 0)
+    if fd.inst.simplified
+        SEASONAL && error("baseline_period_cost: seasonal production not supported on the simplified instances")
+        return lp_approx_cost(fd, x, col)
+    end
+    return sum(true_period_cost(fd, x, col; cyc = cyc))
+end
+
+"""
     optimize_thresholds_paper(fd; gamma = 1.0)
 
 For every component m alone, the threshold θ_m ∈ {1, …, n_m + 1} (n_m + 1: never maintain) of
@@ -37,20 +66,22 @@ Returns `(θ, expected_costs)`; ties go to the smallest θ.
 function optimize_thresholds_paper(fd::FluidData; gamma::Float64 = 1.0)
     0.0 <= gamma <= 1.0 || error("gamma must be in [0, 1], got $gamma")
     T_total = fd.inst.n_years * N_PERIODS_PER_YEAR
-    T = fd.inst.T_period; F = FIRST_START_DAY
+    F = FIRST_START_DAY
     θ = zeros(Int, fd.M); best_costs = zeros(fd.M)
     for m in 1:fd.M
         n = fd.n_states[m]; pen = fd.inst.poles[fd.pole_of[m]].daily_penalty
         ℓ(s) = capacity_loss(fd, m, s)
         cost_keep = [sum(pen) * ℓ(s) for s in 1:n]
-        cost_maint = [rep_cost(fd, m, s) + MOBILIZATION_COST + sum(pen[1:(F - 1)]) * ℓ(s) +
-                      gamma * sum(pen[F:(F + fd.d[m] - 1)]) + sum(pen[(F + fd.d[m]):T]) * ℓ(1) for s in 1:n]
+        cost_maint = [rep_cost(fd, m, s) + MOBILIZATION_COST + gamma * sum(pen[F:(F + fd.d[m] - 1)]) +
+                      baseline_failure_cost_maint(fd, m, s) for s in 1:n]
         best = Inf
         for θm in 1:(n + 1)
             Q = zeros(n, n); c = zeros(n)   # Q[to, from]
             for s in 1:n
                 if s >= θm
-                    Q[1, s] = 1.0; c[s] = cost_maint[s]
+                    # maintained: new, or, with MAINTAINED_AS_STATE1 (paper), the transition of a component in state 1
+                    MAINTAINED_AS_STATE1 ? (Q[:, s] = fd.P[m][:, 1]) : (Q[1, s] = 1.0)
+                    c[s] = cost_maint[s]
                 else
                     Q[:, s] = fd.P[m][:, s]; c[s] = cost_keep[s]
                 end
@@ -109,7 +140,7 @@ function make_policy_baseline_greedy_paper(fd::FluidData; log_solve::Function = 
         best = nothing; best_cost = Inf
         for i in scheds_of[set_id[S]]
             col = greedy_column(fd, x, k, E.scheds[i]; cyc = cyc)
-            c = sum(true_period_cost(fd, x, col; cyc = cyc))
+            c = baseline_period_cost(fd, x, col; cyc = cyc)
             c < best_cost - 1e-12 && (best = col; best_cost = c)
         end
         elapsed = time() - t_begin

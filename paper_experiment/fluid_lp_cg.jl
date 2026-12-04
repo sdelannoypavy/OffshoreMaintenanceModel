@@ -227,13 +227,25 @@ function build_fluid_data(inst::Instance; alpha::Float64 = 1.0)
 end
 
 """
+Number of days of the period on which component m pays the penalty of its capacity loss in the separable cost of
+the paper (eq:intro-failure-cost of paper_final.tex), T − max(κ, d_m δ_m): neither on the declared days nor on the
+days of its own repair, which are already paid by the maintenance cost. mode 1: not maintained, 2: maintained.
+LOCAL_COST_IGNORES_REPAIR=1 (environment variable) restores the former count T − κ, with which the runs made before
+2026-12-04 were computed (to resume them consistently).
+"""
+const LOCAL_COST_IGNORES_REPAIR = get(ENV, "LOCAL_COST_IGNORES_REPAIR", "0") == "1"
+exposed_days(fd, m::Int, mode::Int, κ::Int = 0) =
+    fd.inst.T_period - max(κ, (mode == 2 && !LOCAL_COST_IGNORES_REPAIR) ? fd.d[m] : 0)
+
+"""
 Local cost c_m(x, mode) of component m in state x (mode 1: not maintained, 2: maintained).
 Original instances: δ_m(x) if not maintained, cc_m if maintained. Simplified instances: the
-failure cost δ_m(x) is paid whatever the mode (it is the cost of the period spent in state x,
-also when the component is maintained during the period), plus cc_m if maintained.
+failure cost δ_m(x), the penalty of the capacity loss over the whole period, if not maintained, and, if maintained,
+the same penalty over the days of the period outside the repair (exposed_days) plus cc_m.
 """
 local_cost(fd::FluidData, m::Int, x::Int, mode::Int) =
-    mode == 1 ? fd.δ[m][x] : (fd.inst.simplified ? fd.δ[m][x] : 0.0) + fd.cc[m]
+    mode == 1 ? fd.δ[m][x] :
+    (fd.inst.simplified ? fd.δ[m][x] * exposed_days(fd, m, 2) / fd.inst.T_period : 0.0) + fd.cc[m]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Columns (joint actions b)

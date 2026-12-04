@@ -35,10 +35,17 @@ for l in rows
     end
 end
 costs = [cost[s] for s in sort(collect(done))]
-times = Float64[]
+times = Float64[]; t_milp = 0.0; t_lp = 0.0
 for f in files("_solves.csv"), l in eachline(f)
     startswith(l, "t0_cyc") && continue
-    push!(times, parse(Float64, split(l, ",")[3]))
+    c = split(l, ",")
+    push!(times, parse(Float64, c[3]))
+    length(c) >= 5 && (global t_milp += parse(Float64, c[4]); global t_lp += parse(Float64, c[5]))
+end
+# split of the time of a decision: pricing MILPs (or DP), LP solves, and the rest (building the models)
+if !isempty(times)
+    T = sum(times)
+    @printf("split: build %.0f %%, MILP %.0f %%, LP %.0f %%\n", 100 * (T - t_milp - t_lp) / T, 100 * t_milp / T, 100 * t_lp / T)
 end
 @printf("%s %s: %d scenarios, mean %.2f, std %.2f, CVaR %.2f, grouped %.1f %%, time %.4f s (%d decisions), se %.2f\n",
         instance, method, length(costs), mean(costs), std(costs), cvar(costs), 100 * n_gr / n_ev,

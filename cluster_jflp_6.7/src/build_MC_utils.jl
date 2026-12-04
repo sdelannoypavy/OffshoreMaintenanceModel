@@ -59,6 +59,28 @@ function build_P_fan(MTBF)
     return P
 end
 
+"""
+Daily transition matrix (to, from) of the fans of the paper: `n_fans` independent fans without aging, each failing
+at the constant rate λ per day, state i = i − 1 failed fans, the last state (`nb_state`, i.e. nb_state − 1 failed
+fans or more) being absorbing. The number of fans failing in a day, among the n_fans − (i − 1) still working, is
+binomial with parameter q = 1 − exp(−λ), so that the transition over a period of 60 days, P^60, is binomial with
+parameter 1 − exp(−60λ). λ is calibrated so that the expected time from the new state to the last state is MTBF
+years: Σ_{k=0}^{nb_state−2} 1 / ((n_fans − k) λ) = 365 MTBF.
+"""
+function build_P_fan_binomial(MTBF; n_fans::Int = 12, nb_state::Int = 8)
+    λ = sum(1 / (n_fans - k) for k in 0:(nb_state - 2)) / (365 * MTBF)
+    q = 1 - exp(-λ)
+    P = zeros(nb_state, nb_state)
+    for i in 1:(nb_state - 1)
+        w = n_fans - (i - 1)   # working fans
+        for j in 0:w
+            P[min(i + j, nb_state), i] += binomial(w, j) * q^j * (1 - q)^(w - j)
+        end
+    end
+    P[nb_state, nb_state] = 1.0
+    return P
+end
+
 p_pump = 9.55e-5 / MTBF_SCALE # gives MTBF_pump around 43 * MTBF_SCALE
 P_pump = [1 - 2*p_pump*(1- p_pump)  0                 0
           2*p_pump*(1- p_pump)      1 - p_pump        0

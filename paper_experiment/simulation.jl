@@ -1,6 +1,6 @@
 # simulation.jl
 #
-# Monte Carlo simulation of a policy on an instance of instances.jl, over the whole concession.
+# Monte Carlo simulation of a policy on an instance of instances.jl, over the whole horizon.
 # A policy is a function (x, k, t_global) -> (action::Column, solve_time), where
 #   x  : flat vector of the degradation states of all the components (see FluidData),
 #   k  : vector of the remaining quotas of free days of each pole,
@@ -39,21 +39,15 @@ function simulate_period(fd::FluidData, x::Vector{Int}, col::Column, U::Matrix{F
     end
 
     if inst.simplified
-        # No within-period degradation, and no separate "true" cost to track: the period
-        # cost IS the additive fluid LP's own cost model, by definition (see
-        # implemented_formulations.tex, "Simplified problem: no within-period transition") --
-        # penalty + replacement below is exactly lp_approx_cost(fd, x, col) (fluid_lp_cg.jl),
-        # split into its two reported pieces. A maintained component resets to the as-new
-        # state; every other component only transitions once, via P_period, at the end of
-        # the period (instead of once per day via P_daily) -- there is no day-by-day
-        # pole_penalty accounting at all (in particular, no pre-repair exposure cost is
-        # charged during the LEAD_MARGIN days before a maintained component's repair
-        # actually starts: matching mode = 2's flat cc_m in the additive model exactly).
+        # Simplified model (Section 5.2 of the paper): the period cost is the separable cost c^0_⊗, i.e. penalty +
+        # replacement below is exactly lp_approx_cost(fd, x, col) (fluid_lp_cg.jl), split into its two pieces.
         # Seasonal production (SUMMER_PRODUCTION, instances.jl): the period penalty δ_m(x) of a component, proportional
         # to its capacity loss ℓ, becomes proportional to seasonal_loss(ℓ, cyc), and a day of shutdown costs
         # seasonal_loss(1, cyc) (column_penalty). Without seasonality, seasonal_loss(ℓ, cyc) = ℓ and nothing changes.
         seasonal_δ(m) = (ℓ = capacity_loss(fd, m, x[m]); ℓ > 0 ? fd.δ[m][x[m]] * seasonal_loss(ℓ, cyc) / ℓ : fd.δ[m][x[m]])
-        penalty = sum((SEASONAL ? seasonal_δ(m) : fd.δ[m][x[m]]) for m in 1:fd.M) + column_penalty(fd, col; cyc = SEASONAL ? cyc : 0)
+        # a maintained component pays its failure cost only outside the days of its repair (exposed_days, eq:intro-failure-cost)
+        exposed(m) = exposed_days(fd, m, col.start[m] > 0 ? 2 : 1) / T
+        penalty = sum((SEASONAL ? seasonal_δ(m) : fd.δ[m][x[m]]) * exposed(m) for m in 1:fd.M) + column_penalty(fd, col; cyc = SEASONAL ? cyc : 0)
         replacement = sum(fd.cc[m] for m in 1:fd.M if col.start[m] > 0; init = 0.0)
         xnext = copy(x)
         for m in 1:fd.M
@@ -68,11 +62,10 @@ function simulate_period(fd::FluidData, x::Vector{Int}, col::Column, U::Matrix{F
         return penalty, replacement, xnext
     end
 
-    # Original instances: true cost Tc of the paper (Section 2.2), with no degradation during
-    # the period (true_period_cost, fluid_lp_cg.jl). The declared penalty-free days exempt
-    # every capacity loss, due to maintenance or to degradation. The transitions are those of
-    # the MDP of the paper: a maintained component returns to the new state, every other
-    # component transitions once, via P_period, at the end of the period.
+    # Full model: true cost c_⊗ of the paper, with no degradation during the period (true_period_cost,
+    # fluid_lp_cg.jl). The declared penalty-free days exempt every capacity loss, due to maintenance or to
+    # degradation. The transitions are those of the MDP of the paper: every component transitions once, via
+    # P_period, at the end of the period, a maintained component like a component in state 1.
     penalty, replacement = true_period_cost(fd, x, col; cyc = cyc)
     xnext = copy(x)
     for m in 1:fd.M
@@ -113,16 +106,13 @@ function check_action(fd::FluidData, col::Column, k::Vector{Int})
 end
 
 """
-Simulate scenario `scen` over the whole concession. Writes one row per period in `periods_file`.
+Simulate scenario `scen` over the whole horizon. Writes one row per period in `periods_file`.
 Returns a named tuple with the costs and the time spent computing new actions.
 
 `lp_cost`, if given, is a function `(x, col) -> Float64` returning the LP's own additive
 approximation of the period cost at the realised pre-period state `x` and chosen column
-`col` (see `lp_approx_cost` in fluid_lp_cg.jl) -- i.e. the cost model actually optimised by
-the method that produced `policy` (order-1 for fluid_cg/compact/lift_project, order-2 for
-fluid_cg_order2), evaluated on the SAME simulated trajectory as the true cost. This lets
-the model gap between the two cost functions (Appendix C.4 of the paper) be read directly
-off the results files, scenario by scenario, without a separate re-simulation.
+`col` (see `lp_approx_cost` in fluid_lp_cg.jl), evaluated on the SAME simulated trajectory as the true cost, so
+that the gap between the two cost functions can be read off the results files, scenario by scenario.
 """
 function simulate_scenario(fd::FluidData, policy::Function, scen::Int;
                            method::String, instance::String, periods_file::Union{String,Nothing},

@@ -13,7 +13,7 @@
 #              implementations)
 #              (comma-separated, no spaces, to run several methods back to back, e.g.
 #              "fluid_cg,compact,fluid_cg_order2")
-#   instance : one_pole | two_poles | three_poles (or their *_simple variants)
+#   instance : one_pole | two_poles | three_poles | 5_poles (full model) or one_pole_simplified | ... (simplified model)
 #   --new    : delete the previous results of this (method, instance) and start again
 #   --no-heuristic : disable heuristic_extraction.jl's shared policy-extraction rule and
 #                    fall back to each method's own bespoke extraction (column argmax /
@@ -38,17 +38,10 @@
 #                           appended to it as soon as that method's simulation finishes, not
 #                           only once every method in this run has finished.
 #
-# "cost" is the TRUE, non-additive cost of simulate_period (simulation.jl); on the original
-# instances it is the true cost Tc of paper.tex (true_period_cost, fluid_lp_cg.jl), with no
-# degradation during the period;
-# "lp_cost" is the LP's own additive approximation (lp_approx_cost, fluid_lp_cg.jl) of that
-# SAME simulated trajectory -- the cost model actually optimised by the method that chose
-# the policy (order-1 for fluid_cg/compact/lift_project, order-2 for fluid_cg_order2). The
-# two differ whenever a maintained component and a simultaneously-degraded, non-maintained
-# component of the same pole overlap on the same day (Appendix C.4 of the paper: "In the
-# numerical experiments section we assumed an approximated problem where the cost is the
-# sum of subsystem costs and the cost of the joint action. In the reality the cost is
-# global."). Keeping both side by side lets this model gap be read directly off the results.
+# "cost" is the cost of simulate_period (simulation.jl): the true cost c_⊗ of the paper (true_period_cost,
+# fluid_lp_cg.jl) on the full model, the cost of the simplified model on the *_simplified instances.
+# "lp_cost" is the LP's own separable approximation (lp_approx_cost, fluid_lp_cg.jl) of that SAME simulated
+# trajectory, so that the gap of the cost approximation (Proposition prop:cost-approx) can be read off the results.
 
 using Printf, Statistics, Dates
 
@@ -77,9 +70,8 @@ HEURISTIC_EXTRACTION = true   # same method-agnostic policy extraction for every
                                # (heuristic_extraction.jl), on by default; --no-heuristic
                                # falls back to each method's own bespoke extraction
 ALPHA = 1.0                   # scales δ (build_fluid_data's `alpha`), --alpha=<value> to override
-# tag of the cost model of the simulator, in the names of the result files: "paper" for the
-# former discretised model (QUOTA_STEP = 15, instances.jl), "paperexact" for the exact model of
-# paper.tex (QUOTA_STEP = 1), so that the policies cached for one are never reused for the other
+# tag of the model, in the names of the result files: "paper" for the discretization of the paper (QUOTA_STEP = 15,
+# instances.jl), "paperexact" for QUOTA_STEP = 1, so that the policies cached for one are never reused for the other
 MODEL_VERSION = (QUOTA_STEP == 15 ? "paper" : QUOTA_STEP == 1 ? "paperexact" : "paper_q$(QUOTA_STEP)") *
                 (MTBF_SCALE == 1.0 ? "" : "_mtbf$(MTBF_SCALE)") *   # MTBF_SCALE: build_MC_utils.jl
                 (MOBILIZATION_COST == 0.0 ? "" : "_mob$(MOBILIZATION_COST)") *   # instances.jl
@@ -89,15 +81,16 @@ MODEL_VERSION = (QUOTA_STEP == 15 ? "paper" : QUOTA_STEP == 1 ? "paperexact" : "
                 (isnothing(STATE1_SHARE) ? "" : "_s1share$(STATE1_SHARE)") *   # instances.jl
                 (FREE_QUOTA == 30 ? "" : "_quota$(FREE_QUOTA)") *   # instances.jl
                 (CORRECTIVE_ONLY ? "_corr" : "") *   # instances.jl
-                (haskey(ENV, "MTBF_FULL") ? "_mtbf" * replace(ENV["MTBF_FULL"], "," => "-") : "") *   # instances.jl
+                "_mtbf" * replace(MTBF_FULL_STR, "," => "-") *   # instances.jl
                 (haskey(ENV, "MAX_MTBF") ? "_maxmtbf$(ENV["MAX_MTBF"])" : "") *   # instances.jl
-                (haskey(ENV, "DROP_COMPONENTS") ? "_drop" * replace(ENV["DROP_COMPONENTS"], "," => "-") : "") *   # instances.jl
+                (isempty(DROP_COMPONENTS_STR) ? "" : "_drop" * replace(DROP_COMPONENTS_STR, "," => "-")) *   # instances.jl
                 (SEQUENTIAL_POLE ? "_seq" : "") *   # instances.jl
                 (QUOTA_RENEWAL_YEARS == 1 ? "" : "_renew$(QUOTA_RENEWAL_YEARS)y") *   # instances.jl
                 (haskey(ENV, "REPAIR_DURATIONS") ? "_dur" * replace(ENV["REPAIR_DURATIONS"], "," => "-") : "") *   # instances.jl
                 (haskey(ENV, "SIMPLE_DURATIONS") ? "_sdur" * replace(ENV["SIMPLE_DURATIONS"], "," => "-") : "") *   # instances.jl
                 (SUMMER_PRODUCTION == 1.0 ? "" : "_summer$(SUMMER_PRODUCTION)") *   # instances.jl
-                "_start$(FIRST_START_DAY)"   # earliest start day (instances.jl): caches of other models are not reused
+                "_start$(FIRST_START_DAY)" *   # earliest start day (instances.jl): caches of other models are not reused
+                "_fanbin"   # binomial transitions of the fans (build_P_fan_binomial, since 2026-12-04)
 GAMMA = 1.0                   # baseline1: weight of the maintenance days in the per-component
                                # policies (baseline1.jl, baseline_greedy_paper.jl), --gamma=<value> to override
 

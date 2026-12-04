@@ -2,7 +2,7 @@
 #
 # Cost of the best ANTICIPATIVE policy (perfect information: the degradation of every component
 # over the whole horizon is known in advance) on the scenarios of run_experiment.jl, for the
-# simplified instances (*_simple). Usage:
+# simplified model (*_simplified instances). Usage:
 #
 #   julia --project=. paper_experiment/anticipative.jl <instance> [n_scenarios] [first_scenario]
 #
@@ -10,25 +10,18 @@
 # (one row per scenario: scenario, anticipative_cost, solve_time, mip_gap).
 #
 # Scenarios: simulate_scenario (simulation.jl) uses common random numbers. Scenario s draws
-# U = rand(MersenneTwister(1000 + s), T_total, T_period, M) up front, and on a simplified
-# instance component m transitions at the end of period t with U[t, 1, m] if it is not
-# maintained (it is reset to the as-new state 1 if it is). The trajectory of a component is
-# therefore a deterministic function of its own maintenance periods, and the period cost is
-#   Σ_m δ_m(x_m) + Σ_{m maintained} cc_m + column_penalty(schedule),
-# exactly as in simulate_period's simplified branch.
+# U = rand(MersenneTwister(1000 + s), T_total, T_period, M) up front, and component m transitions at the end of
+# period t with U[t, 1, m], from its state if it is not maintained and from state 1 if it is (MAINTAINED_AS_STATE1).
+# The trajectory of a component is therefore a deterministic function of its own maintenance periods, and the period
+# cost is the cost of the simplified model, exactly as in simulate_period's simplified branch.
 #
 # MILP (one per scenario, same structure for every scenario, only the arc costs change):
-#   * per component m, a path over the periods: arc (i, j), i <= j, means "as new at the start
-#     of period i, next maintained in period j" (cost Σ_{t=i}^{j} δ_m(x_t) + cc_m, then as new
-#     at period j+1); end arc i means "as new at period i, never maintained again" (cost
-#     Σ_{t=i}^{T} δ_m(x_t)). The states x_t along an arc are computed from U.
-#   * per period t, the schedule on the start-day grid of fluid_lp_cg.jl's pricing problem
-#     (start days FIRST_START_DAY, +QUOTA_STEP, ...; every duration is a multiple of QUOTA_STEP),
-#     i.e. on the slots of QUOTA_STEP days covering days FIRST_START_DAY..T_period: start slot
-#     variables, technician capacity per slot, and per pole and slot an indicator that the pole
-#     is under maintenance (cost QUOTA_STEP days of daily penalty). Restricting the start days
-#     to this grid does not change the optimal value (uniform daily penalty, durations multiple
-#     of the grid step), see the pricing problem of fluid_lp_cg.jl.
+#   * per component m, a path over the periods: arc (i, j), i <= j, means "repaired in period i − 1 (or i = 1), next
+#     maintained in period j", with the local costs of the periods i..j (arc_costs); end arc i means "never
+#     maintained again". The states along an arc are computed from U.
+#   * per period t, the schedule on the start-day grid (start days FIRST_START_DAY, +QUOTA_STEP, ...; every duration
+#     is a multiple of QUOTA_STEP): start slot variables, technician capacity per slot, and per pole and slot an
+#     indicator that the pole is under maintenance (cost QUOTA_STEP days of daily penalty).
 
 using JuMP, Gurobi, Printf, Random, Statistics
 
@@ -41,17 +34,26 @@ scenario_draws(fd::FluidData, scen::Int; seed_base::Int = 1000) =
     rand(MersenneTwister(seed_base + scen), fd.inst.n_years * N_PERIODS_PER_YEAR, fd.inst.T_period, fd.M)
 
 """
+State of component m at the start of period i on an arc starting at i: new at i = 1, and after a repair in period
+i − 1 either new or, with MAINTAINED_AS_STATE1 (instances.jl), the transition of state 1 drawn with U[i − 1, 1, m],
+exactly as in simulate_period.
+"""
+arc_start_state(P, U, m::Int, i::Int) = (i == 1 || !MAINTAINED_AS_STATE1) ? 1 : sample_next(P, 1, U[i - 1, 1, m])
+
+"""
 Arc costs of component m: C[i, j] (as new at period i, maintained in period j) and E[i] (as new
-at period i, never maintained again), from the draws U.
+at period i, never maintained again), from the draws U. In the period of its repair, the component pays its failure
+cost only outside the days of the repair (exposed_days, fluid_lp_cg.jl), as in simulate_period.
 """
 function arc_costs(fd::FluidData, U, m::Int, T::Int)
     P = fd.inst.poles[fd.pole_of[m]].P_period[fd.comp_of[m]]   # same matrix as simulate_period
+    rep = exposed_days(fd, m, 2) / fd.inst.T_period
     C = fill(Inf, T, T); E = zeros(T)
     for i in 1:T
-        x = 1; cum = 0.0
+        x = arc_start_state(P, U, m, i); cum = 0.0
         for t in i:T
-            cum += fd.δ[m][x]
-            C[i, t] = cum + fd.cc[m]
+            C[i, t] = cum + fd.δ[m][x] * rep + fd.cc[m]   # maintained in period t
+            cum += fd.δ[m][x]                             # not maintained in period t
             x = sample_next(P, x, U[t, 1, m])
         end
         E[i] = cum
@@ -164,13 +166,15 @@ function check_cost_model(fd::FluidData, scen::Int)
     x = ones(Int, fd.M); total = 0.0
     for t in 1:T
         col, _ = policy(copy(x), fd.K0, t)
-        total += sum(fd.δ[m][x[m]] for m in 1:fd.M) + sum(fd.cc[m] for m in 1:fd.M if col.start[m] > 0; init = 0.0)
+        total += sum(fd.δ[m][x[m]] * exposed_days(fd, m, col.start[m] > 0 ? 2 : 1) / Tp for m in 1:fd.M) +
+                 sum(fd.cc[m] for m in 1:fd.M if col.start[m] > 0; init = 0.0)
         for p in 1:fd.inst.n_poles
             ds = [fd.d[m] for m in fd.comps_of_pole[p] if col.start[m] > 0]
             total += isempty(ds) ? 0.0 : maximum(ds) * fd.inst.poles[p].daily_penalty[1]
         end
         for m in 1:fd.M
-            x[m] = col.start[m] > 0 ? 1 : sample_next(fd.inst.poles[fd.pole_of[m]].P_period[fd.comp_of[m]], x[m], U[t, 1, m])
+            P = fd.inst.poles[fd.pole_of[m]].P_period[fd.comp_of[m]]
+            x[m] = col.start[m] > 0 ? (MAINTAINED_AS_STATE1 ? sample_next(P, 1, U[t, 1, m]) : 1) : sample_next(P, x[m], U[t, 1, m])
         end
     end
     return sim.total, total

@@ -4,7 +4,8 @@
 # (baseline_greedy_paper.jl): a rule chooses the set S of components to maintain, then the joint action that
 # maintains S at least cost over the period is applied.
 #
-#   B1, corrective (make_policy_corrective_paper): S = the failed components (state N_m). No parameter.
+#   B1, corrective (make_policy_corrective_paper): S = the components that have lost capacity (first state with a
+#       capacity loss or a worse one). No parameter.
 #   B2, periodic / age-based (make_policy_periodic_paper): every component m has an interval T_m (in periods). S = the
 #       failed components and the components whose age (periods since their last maintenance, 0 at the start of the
 #       concession) has reached T_m. The age of a maintained component goes back to 0, whether it was maintained
@@ -13,7 +14,8 @@
 # Offline optimization of the intervals, as step 1 of the two-step baseline: every component alone, without quota,
 # with the same costs per period (not maintained in state n: Σ_τ π_τ ℓ_m(n), maintained: replacement cost +
 # penalty before the start day + γ × penalty of the maintenance days + penalty after the repair in state 1, the
-# maintained component being in state 1 at the next period), the expected cost over the horizon of the simulation
+# maintained component making, with MAINTAINED_AS_STATE1, the transition of a component in state 1, as in the paper,
+# and being new at the next period otherwise), the expected cost over the horizon of the simulation
 # from the new state is computed exactly on the Markov chain (state, age) for every T_m ∈ {1, …, T_total + 1}, and the
 # best T_m is kept. γ is then tuned by simulation like for the two-step baseline (tune_b2.jl).
 #
@@ -39,7 +41,7 @@ function best_action_for_set(fd::FluidData, E, set_id, scheds_of, x::Vector{Int}
     best = nothing; best_cost = Inf
     for i in scheds_of[set_id[S]]
         col = greedy_column(fd, x, k, E.scheds[i]; cyc = cyc)
-        c = sum(true_period_cost(fd, x, col; cyc = cyc))
+        c = baseline_period_cost(fd, x, col; cyc = cyc)
         c < best_cost - 1e-12 && (best = col; best_cost = c)
     end
     return best, best_cost
@@ -55,8 +57,10 @@ function set_enumeration(fd::FluidData)
 end
 
 """
-Policy (x, k, t_global) -> (Column, solve_time) of the corrective baseline B1: maintain the failed components.
-If they do not all fit in the technician capacity, by decreasing capacity loss.
+Policy (x, k, t_global) -> (Column, solve_time) of the corrective baseline B1: maintain the components that have lost
+capacity, i.e. that are in the first state with a capacity loss or a worse one (the failed state for most components,
+state 4 of 8 for the fans, state 2 of 3 for the pump systems). If they do not all fit in the technician capacity, by
+decreasing capacity loss.
 """
 function make_policy_corrective_paper(fd::FluidData; log_solve::Function = info -> nothing)
     E, set_id, scheds_of = set_enumeration(fd)
@@ -64,7 +68,7 @@ function make_policy_corrective_paper(fd::FluidData; log_solve::Function = info 
         t_begin = time()
         t0_cyc = (t_global - 1) % N_PERIODS_PER_YEAR + 1
         cyc = SEASONAL ? t0_cyc : 0
-        S = BitVector([x[m] == fd.n_states[m] for m in 1:fd.M])
+        S = BitVector([capacity_loss(fd, m, x[m]) > 1e-12 for m in 1:fd.M])
         order = sort([m for m in 1:fd.M if S[m]]; by = m -> -capacity_loss(fd, m, x[m]))
         best, best_cost = best_action_for_set(fd, E, set_id, scheds_of, x, k, S, order; cyc = cyc)
         elapsed = time() - t_begin
@@ -85,14 +89,14 @@ simulation from the new state, with the costs of step 1 of the two-step baseline
 function optimize_intervals_paper(fd::FluidData; gamma::Float64 = 1.0)
     0.0 <= gamma <= 1.0 || error("gamma must be in [0, 1], got $gamma")
     T_total = fd.inst.n_years * N_PERIODS_PER_YEAR
-    Tp = fd.inst.T_period; F = FIRST_START_DAY
+    F = FIRST_START_DAY
     Tbest = zeros(Int, fd.M); best_costs = zeros(fd.M)
     for m in 1:fd.M
         n = fd.n_states[m]; pen = fd.inst.poles[fd.pole_of[m]].daily_penalty
         ℓ(s) = capacity_loss(fd, m, s)
         cost_keep = [sum(pen) * ℓ(s) for s in 1:n]
-        cost_maint = [rep_cost(fd, m, s) + MOBILIZATION_COST + sum(pen[1:(F - 1)]) * ℓ(s) +
-                      gamma * sum(pen[F:(F + fd.d[m] - 1)]) + sum(pen[(F + fd.d[m]):Tp]) * ℓ(1) for s in 1:n]
+        cost_maint = [rep_cost(fd, m, s) + MOBILIZATION_COST + gamma * sum(pen[F:(F + fd.d[m] - 1)]) +
+                      baseline_failure_cost_maint(fd, m, s) for s in 1:n]
         best = Inf
         for Tm in (T_total + 1):-1:1   # from corrective only down, so that ties go to the largest interval
             v = zeros(n, T_total + 1); v[1, 1] = 1.0   # v[state, age + 1]
@@ -102,7 +106,15 @@ function optimize_intervals_paper(fd::FluidData; gamma::Float64 = 1.0)
                 for a in 0:T_total, s in 1:n
                     p = v[s, a + 1]; p == 0.0 && continue
                     if s == n || a >= Tm
-                        total += p * cost_maint[s]; w[1, 1] += p
+                        total += p * cost_maint[s]
+                        # age 0 at the next period, state new or, with MAINTAINED_AS_STATE1 (paper), drawn from state 1
+                        if MAINTAINED_AS_STATE1
+                            for s2 in 1:n
+                                q = fd.P[m][s2, 1]; q > 0 && (w[s2, 1] += p * q)
+                            end
+                        else
+                            w[1, 1] += p
+                        end
                     else
                         total += p * cost_keep[s]
                         a2 = min(a + 1, T_total)

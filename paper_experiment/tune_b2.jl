@@ -7,6 +7,7 @@
 # log scale for γ > 0). Usage:
 #
 #   FIRST_START_DAY=16 QUOTA_STEP=15 julia --project=. paper_experiment/tune_b2.jl <instance> [n_scenarios] [out.csv]
+#   (COORD_SEARCH=1 to refine the best vector by a coordinate search by simulation, not used in the paper)
 
 const D = @__DIR__
 include(joinpath(D, "instances.jl")); include(joinpath(D, "fluid_lp_cg.jl"))
@@ -46,9 +47,11 @@ best = results[argmin([r.mean for r in results])]
         instance, string(best.T[1:M1]), best.gmin, best.gmax, γ_best, best.mean, best.se)
 isnothing(out) || open(io -> println(io, "$instance,$γ_best,$(best.mean),$(best.se)"), out, "a")
 
-# Coordinate search by simulation, from the best vector of the γ scan: for every component type (the poles share
-# their intervals), every interval of the grid is tried, the best is kept, and the sweep is repeated until no
-# change. Same scenarios 1..n_scenarios.
+# The paper tunes the intervals as the thresholds of 2SB (γ scan above) and stops here. Optional coordinate search by
+# simulation (COORD_SEARCH=1), from the best vector of the γ scan: for every component type (the poles share their
+# intervals), every interval of the grid is tried, the best is kept, and the sweep is repeated until no change. Same
+# scenarios 1..n_scenarios.
+get(ENV, "COORD_SEARCH", "0") == "1" || exit()
 grid = vcat(1:12, [15, 18, 24, 30, 36, 48, 60, 90, 121])
 expand(Tc) = [Tc[(m - 1) % M1 + 1] for m in 1:fd.M]
 function sim_mean(Tc)

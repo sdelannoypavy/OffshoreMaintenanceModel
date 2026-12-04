@@ -60,12 +60,19 @@ function constant_daily_penalty(fd::FluidData)
     return pens[1]
 end
 
-"Separable approximation c̃_m(x, a) of the paper: δ Rc_m + (T − κ) π ℓ_m(n), with x = (n, k) and a = (mode, κ)."
+"""
+Separable approximation c̃_m(x, a) of the paper (eq:intro-failure-cost): δ Rc_m + (T − max(κ, d_m δ)) π ℓ_m(n), with
+x = (n, k) and a = (mode, κ), δ = 1 if mode = 2 (exposed_days, fluid_lp_cg.jl).
+"""
 paper_local_cost(fd::FluidData, m::Int, n::Int, mode::Int, κ::Int; cyc::Int = 0) =
-    (mode == 2 ? rep_cost(fd, m, n) : 0.0) + (fd.inst.T_period - κ) * constant_daily_penalty(fd) * seasonal_loss(capacity_loss(fd, m, n), cyc)
+    (mode == 2 ? rep_cost(fd, m, n) : 0.0) + exposed_days(fd, m, mode, κ) * constant_daily_penalty(fd) * seasonal_loss(capacity_loss(fd, m, n), cyc)
 
-"Failure cost of order 2 Fc_G = −(T − κ) π min(ℓ_{m1}(n1), ℓ_{m2}(n2)) of a pair of components of a same pole."
+"""
+Failure cost of order 2 Fc_G = −(T − κ) π min(ℓ_{m1}(n1), ℓ_{m2}(n2)) of a pair of components of a same pole. It is 0
+on the simplified instances, whose cost is exactly the separable cost of order 1 (Section 5.2 of the paper).
+"""
 paper_pair_cost(fd::FluidData, m1::Int, m2::Int, n1::Int, n2::Int, κ::Int) =
+    fd.inst.simplified ? 0.0 :
     SEASONAL ? error("seasonal production is not implemented for the order-2 LP") : -(fd.inst.T_period - κ) * constant_daily_penalty(fd) * min(capacity_loss(fd, m1, n1), capacity_loss(fd, m2, n2))
 
 "Pairs of distinct components of a same pole."

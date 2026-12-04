@@ -2,7 +2,9 @@
 # Simulates scenarios <first>..<last> of JFLP on <instance> with the parameters of section <test> of
 # coupling_analysis.tex. Usage: ./run_chunk.sh <test> <instance> <first> <last>
 #   test     : 6.6, 6.6H12 (parameters of 6.6 with a fluid horizon of 12 periods) or 6.7
-#   instance : one_pole (enumeration, fluid_enum), two_poles, three_poles or 5_poles (column generation, fluid_cg)
+#   instance : one_pole (enumeration, fluid_enum), two_poles, three_poles or 5_poles (column generation, fluid_cg),
+#              or the same names with the suffix _simplified for the simplified model of Section 5.2 of the paper
+#              (parameters of the full model, no quota, separable cost), e.g. one_pole_simplified
 # Results of 6.7 in results/, of 6.6 in results_6.6/ (separate folders: the decisions stored in the policy files
 # depend on the parameters and must never be shared between the two tests), as
 # <instance>_<method>_<first>_{periods,solves,policy}.csv, log in .out/.err.
@@ -10,22 +12,25 @@
 # test and instance share their decisions through the policy files of their folder.
 cd "$(dirname "$0")" || exit 1
 TEST=$1; INSTANCE=$2; FIRST=$3; LAST=$4
-case $INSTANCE in one_pole) METHOD=fluid_enum ;; two_poles|three_poles|5_poles) METHOD=fluid_cg ;;
-  *) echo "instance: one_pole, two_poles, three_poles or 5_poles"; exit 1 ;; esac
+case $INSTANCE in one_pole|one_pole_simplified) METHOD=fluid_enum ;;
+  two_poles|three_poles|5_poles|two_poles_simplified|three_poles_simplified|5_poles_simplified) METHOD=fluid_cg ;;
+  *) echo "instance: one_pole, two_poles, three_poles or 5_poles, possibly with the suffix _simplified"; exit 1 ;; esac
 # common to both tests: repairs from day 1 (penalty-free days only from day 16), steps of 15 days, a maintained
 # component then moves like a component in state 1 without maintenance, fire protection cost 0.1, no ban on
 # simultaneous repairs on a substation, 7 components (6 and 8 dropped), one Gurobi thread per simulation
 export FIRST_START_DAY=1 MAINTAINED_AS_STATE1=1 FIRE_PROTECTION_COST=0.1 GUROBI_THREADS=1 QUOTA_STEP=15 \
        SEQUENTIAL_POLE=0 DROP_COMPONENTS=6,8 MTBF_FULL=59,21.5,21.5,21.5,10,3333,61,4762,10
 case $TEST in
+  # model of paper_final.tex since 2026-12-04 (parameters of 6.6, local cost (60 - max(kappa, d)) l, binomial fans)
+  paper) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6; R=results_paper ;;
   6.6) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6;  R=results_6.6 ;;   # quota renewed every year, horizon of one year
   6.6H12) export QUOTA_RENEWAL_YEARS=1 FLUID_H=12; R=results_6.6_H12 ;;   # as 6.6, with a horizon of two years
   6.7) export QUOTA_RENEWAL_YEARS=2 FLUID_H=12; R=results ;;       # quota renewed every 2 years, horizon of 2 years
-  *) echo "test: 6.6, 6.6H12 or 6.7"; exit 1 ;;
+  *) echo "test: paper, 6.6, 6.6H12 or 6.7"; exit 1 ;;
 esac
 # five substations: no sharing of the decisions between chunks (a state almost never comes back, and the policy files
 # would grow to the decisions of all the chunks), unless SHARE_POLICY is already set
-[ "$INSTANCE" = 5_poles ] && export SHARE_POLICY=${SHARE_POLICY:-0}
+case $INSTANCE in 5_poles*) export SHARE_POLICY=${SHARE_POLICY:-0} ;; esac
 # Julia installed with juliaup in the home (HPC cluster without a Julia module): make it visible to the SLURM tasks,
 # which do not always read ~/.bashrc
 [ -d "$HOME/.juliaup/bin" ] && export PATH="$HOME/.juliaup/bin:$PATH"
