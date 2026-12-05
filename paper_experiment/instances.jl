@@ -190,6 +190,8 @@ const MTBF_FULL_STR = get(ENV, "MTBF_FULL", "59,21.5,21.5,21.5,10,3333,61,4762,1
 # DROP_COMPONENTS (environment variable): indices of the components of full_model_pole removed from the substation.
 # Default "6,8" (transformers and busbar), as in the paper. DROP_COMPONENTS="" keeps the 9 components.
 const DROP_COMPONENTS_STR = get(ENV, "DROP_COMPONENTS", "6,8")
+# total workforce R of the region, shared by all the substations (1.0 in the paper), environment variable WORKFORCE
+const WORKFORCE = parse(Float64, get(ENV, "WORKFORCE", "1.0"))
 function full_model_pole(; free_quota::Int = FREE_QUOTA)
     redundant_pair(q) = [1-2q*(1-q) 0 0; 2q*(1-q) 1-q 0; 0 q 1]   # two units, one of them redundant
     pumps(MTBF) = fast_or(redundant_pair(9.55e-5 * 43 / MTBF), MTBF)   # 9.55e-5 gives MTBF 43 (build_MC_utils.jl)
@@ -243,7 +245,7 @@ function build_instance(n_poles::Int; n_years::Int=20, free_quota::Int = FREE_QU
                          [full_model_pole(; free_quota = free_quota) for _ in 1:n_poles]
     names = Dict(1 => "one_pole", 2 => "two_poles", 3 => "three_poles")
     return Instance(get(names, n_poles, "$(n_poles)_poles") * name_suffix, n_poles, poles,
-                    1.0, T_PERIOD, MARGIN, n_years, simplified)
+                    WORKFORCE, T_PERIOD, MARGIN, n_years, simplified)
 end
 
 instance_one_pole    = build_instance(1)
@@ -265,7 +267,7 @@ instance_ten_poles   = build_instance(10)   # named "10_poles"
 function build_instance_simplified(n_poles::Int; n_years::Int = 20)
     names = Dict(1 => "one_pole", 2 => "two_poles", 3 => "three_poles")
     return Instance(get(names, n_poles, "$(n_poles)_poles") * "_simplified", n_poles,
-                    [full_model_pole(; free_quota = 0) for _ in 1:n_poles], 1.0, T_PERIOD, MARGIN, n_years, true)
+                    [full_model_pole(; free_quota = 0) for _ in 1:n_poles], WORKFORCE, T_PERIOD, MARGIN, n_years, true)
 end
 instances_simplified = [build_instance_simplified(S) for S in (1, 2, 3, 5)]
 

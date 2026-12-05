@@ -85,6 +85,7 @@ MODEL_VERSION = (QUOTA_STEP == 15 ? "paper" : QUOTA_STEP == 1 ? "paperexact" : "
                 (haskey(ENV, "MAX_MTBF") ? "_maxmtbf$(ENV["MAX_MTBF"])" : "") *   # instances.jl
                 (isempty(DROP_COMPONENTS_STR) ? "" : "_drop" * replace(DROP_COMPONENTS_STR, "," => "-")) *   # instances.jl
                 (SEQUENTIAL_POLE ? "_seq" : "") *   # instances.jl
+                (WORKFORCE == 1.0 ? "" : "_R$(WORKFORCE)") *   # instances.jl
                 (QUOTA_RENEWAL_YEARS == 1 ? "" : "_renew$(QUOTA_RENEWAL_YEARS)y") *   # instances.jl
                 (haskey(ENV, "REPAIR_DURATIONS") ? "_dur" * replace(ENV["REPAIR_DURATIONS"], "," => "-") : "") *   # instances.jl
                 (haskey(ENV, "SIMPLE_DURATIONS") ? "_sdur" * replace(ENV["SIMPLE_DURATIONS"], "," => "-") : "") *   # instances.jl
