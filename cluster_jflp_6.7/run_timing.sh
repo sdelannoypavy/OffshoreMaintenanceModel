@@ -15,7 +15,9 @@ LIMIT=${TIME_LIMIT:-600}
 export FIRST_START_DAY=1 MAINTAINED_AS_STATE1=1 FIRE_PROTECTION_COST=0.1 GUROBI_THREADS=1 QUOTA_STEP=15 \
        SEQUENTIAL_POLE=0 DROP_COMPONENTS=6,8 MTBF_FULL=59,21.5,21.5,21.5,10,3333,61,4762,10 \
        QUOTA_RENEWAL_YEARS=1 FLUID_H=6
-[ -f "$HOME/gurobi.lic" ] && export GRB_LICENSE_FILE=$HOME/gurobi.lic
+# license of this machine first (home shared by the clustern machines, licenses tied to a host): ~/gurobi_<host>.lic
+if [ -f "$HOME/gurobi_$(hostname -s).lic" ]; then export GRB_LICENSE_FILE=$HOME/gurobi_$(hostname -s).lic
+elif [ -f "$HOME/gurobi.lic" ]; then export GRB_LICENSE_FILE=$HOME/gurobi.lic; fi
 mkdir -p timing_6.6
 OUT=timing_6.6/$INSTANCE.csv; LOG=timing_6.6/$INSTANCE.out; SOLVING=$OUT.solving; STOPPED=$OUT.stopped
 rm -f $SOLVING

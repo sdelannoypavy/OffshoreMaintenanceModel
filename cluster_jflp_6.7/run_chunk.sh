@@ -38,7 +38,9 @@ case $INSTANCE in 5_poles*) export SHARE_POLICY=${SHARE_POLICY:-0} ;; esac
 # which do not always read ~/.bashrc
 [ -d "$HOME/.juliaup/bin" ] && export PATH="$HOME/.juliaup/bin:$PATH"
 # personal Gurobi license (academic named-user license), if present
-[ -f "$HOME/gurobi.lic" ] && export GRB_LICENSE_FILE=$HOME/gurobi.lic
+# license of this machine first (home shared by the clustern machines, licenses tied to a host): ~/gurobi_<host>.lic
+if [ -f "$HOME/gurobi_$(hostname -s).lic" ]; then export GRB_LICENSE_FILE=$HOME/gurobi_$(hostname -s).lic
+elif [ -f "$HOME/gurobi.lic" ]; then export GRB_LICENSE_FILE=$HOME/gurobi.lic; fi
 mkdir -p $R
 P=$R/${INSTANCE}_${METHOD}_${FIRST}
 rm -f ${P}_solving.txt
