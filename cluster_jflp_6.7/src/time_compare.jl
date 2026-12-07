@@ -48,6 +48,9 @@ function solve(method, x, k, t0, H)
     elseif method == "fluid_cg"
         col, info = solve_fluid_cg_paper(fd, x, k, t0, H)
         return col, info.time, info.t_pricing, info.t_master, info.lp_value
+    elseif method == "fluid_cg_milp"   # same column generation, pricing by MILP instead of dynamic programming
+        col, info = solve_fluid_cg_paper(fd, x, k, t0, H; pricing = :milp)
+        return col, info.time, info.t_pricing, info.t_master, info.lp_value
     else
         error("unknown method $method")
     end
