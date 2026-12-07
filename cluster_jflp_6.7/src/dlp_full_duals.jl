@@ -22,11 +22,22 @@ using Printf
 instance, prefix = ARGS[1], ARGS[2]
 fd = build_fluid_data(only(filter(i -> i.name == instance, instances)))
 T = fd.inst.n_years * N_PERIODS_PER_YEAR
+# Early stop of the column generation (environment variables): DLP_TIME_LIMIT (seconds, the column generation stops
+# after the iteration that exceeds it) and DLP_MAX_ITER (default 1000). The duals are then those of the last restricted
+# master, which still give a valid information-relaxation bound (any value function does), only a weaker one.
+# DLP_LP_METHOD: Gurobi method of the master LP (0 primal simplex, the default here, 1 dual simplex, 2 barrier).
+# DLP_THREADS: Gurobi threads (default GUROBI_THREADS, else Gurobi's default).
+threads = get(ENV, "DLP_THREADS", get(ENV, "GUROBI_THREADS", ""))
+isempty(threads) || Gurobi.GRBsetintparam(GRB_ENV, "Threads", parse(Int, threads))
+time_limit = parse(Float64, get(ENV, "DLP_TIME_LIMIT", "Inf"))
+max_iter = parse(Int, get(ENV, "DLP_MAX_ITER", "1000"))
+lp_method = haskey(ENV, "DLP_LP_METHOD") ? parse(Int, ENV["DLP_LP_METHOD"]) : nothing
 RECORD_FLOW[] = true; empty!(FLOW_REFS)
 t0 = time()
-_, info = solve_fluid_cg_paper(fd, ones(Int, fd.M), copy(fd.K0), 1, T; max_iter = 1000, verbose = true)
-@printf("DLP over %d periods: value %.4f, converged %s, %d iterations, %.0fs\n", T, info.lp_value, info.converged,
-        info.iterations, time() - t0)
+_, info = solve_fluid_cg_paper(fd, ones(Int, fd.M), copy(fd.K0), 1, T; max_iter = max_iter, verbose = true,
+                               total_time_limit = time_limit, lp_method = lp_method)
+@printf("DLP over %d periods: value %.4f (restricted master), Lagrangian bound %.4f, converged %s, %d iterations, %.0fs\n",
+        T, info.lp_value, info.lower_bound, info.converged, info.iterations, time() - t0)
 info.converged || @warn "column generation not converged: the duals are those of the last master"
 master = info.master
 levels = [collect(qrange(fd.K0[p])) for p in 1:fd.inst.n_poles]
@@ -35,6 +46,7 @@ for m in 1:fd.M, t in 2:T, n in 1:fd.n_states[m], (ℓ, k) in enumerate(levels[f
     y[m][t][n, ℓ] = dual(t == 2 ? master.init[(m, n, k)] : FLOW_REFS[(m, n, k, t)])
 end
 serialize(prefix * "_y.jls", (y = y, levels = levels))
-open(io -> @printf(io, "dlp %.6f\n", info.lp_value), prefix * "_dlp.txt", "w")
+open(io -> @printf(io, "dlp %.6f\nlagrangian_bound %.6f\nconverged %s\niterations %d\n", info.lp_value,
+                   info.lower_bound, info.converged, info.iterations), prefix * "_dlp.txt", "w")
 @printf("y at t = 2, new components, full quota: %s\n", string(round.([y[m][2][1, end] for m in 1:fd.M]; digits = 3)))
 println("done")

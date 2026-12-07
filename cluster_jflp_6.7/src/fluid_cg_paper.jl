@@ -971,7 +971,7 @@ function _solve_fluid_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, 
                               lp_method::Union{Nothing,Int} = nothing,
                               lp_params::Union{Nothing,Vector{Pair{String,Int}}} = nothing,
                               pricing::Symbol = :auto, gap_tol::Float64 = 0.0, smoothing::Float64 = 0.0,
-                              verbose::Bool = false)
+                              total_time_limit::Float64 = Inf, verbose::Bool = false)
     t_begin = time()
     # Defaults (measured on three_poles, QUOTA_STEP = 15, implemented_formulations.tex, Section
     # "Pricing problems of fluid_cg by blocks and by dynamic programming"). For the Joint fluid LP
@@ -1080,6 +1080,9 @@ function _solve_fluid_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, 
                 gap_stop = true
                 break
             end
+            # total_time_limit (seconds): stop the column generation after the iteration that exceeds it (the
+            # master is solved again below with the columns added, and its duals are those of this last master)
+            time() - t_begin > total_time_limit && break
         end
         t_m = time(); solve_master!(master); t_master += time() - t_m
     end

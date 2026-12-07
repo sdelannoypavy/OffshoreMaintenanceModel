@@ -105,6 +105,21 @@ if abspath(PROGRAM_FILE) == @__FILE__
     haskey(ENV, "GUROBI_THREADS") && Gurobi.GRBsetintparam(GRB_ENV, "Threads", parse(Int, ENV["GUROBI_THREADS"]))
     fd = build_fluid_data(only(filter(i -> i.name == instance, instances)))
     V = deserialize(yfile)
+    # IR_QUOTA_LEVEL=full|mean (optional): value function that does not depend on the quota, y_{m,t}(n, k) replaced
+    # by its value at the full quota (full) or by its mean over the levels (mean). Any value function gives a valid
+    # bound, and without the dependence on the quota the inner MILP needs no product L_ℓ Z_ℓ, which makes it much
+    # easier to solve (the bound may be weaker).
+    qlev = get(ENV, "IR_QUOTA_LEVEL", "")
+    if qlev in ("full", "mean")
+        for m in eachindex(V.y), t in eachindex(V.y[m])
+            Y = V.y[m][t]
+            col = qlev == "full" ? Y[:, end] : vec(sum(Y; dims = 2)) ./ size(Y, 2)
+            V.y[m][t] .= col
+        end
+        println("value function independent of the quota: $qlev")
+    elseif !isempty(qlev)
+        error("IR_QUOTA_LEVEL: full or mean")
+    end
     @assert length(V.y) == fd.M && length(V.y[1]) == fd.inst.n_years * N_PERIODS_PER_YEAR &&
             all(size(V.y[m][2]) == (fd.n_states[m], length(V.levels[fd.pole_of[m]])) for m in 1:fd.M) "value function of another instance"
     with_antic = get(ENV, "IR_ANTICIPATIVE", "0") == "1"

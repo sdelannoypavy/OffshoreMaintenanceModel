@@ -1,16 +1,21 @@
 #!/bin/sh
-# Information-relaxation lower bound (IR) of the FULL model, parameters of section 6.6 of coupling_analysis.tex
-# (as run_chunk.sh, test 6.6), on the scenarios of the simulations. Results in results_ir/. Usage:
+# Information-relaxation lower bound (IR) of the FULL model, parameters of the test paper of run_chunk.sh (model of
+# paper_final.tex, workforce R = WORKFORCE, 1 by default), on the scenarios of the simulations. Results in
+# results_ir_paper/ (environment variable IR_DIR to change it). Usage:
 #
-#   ./run_ir.sh duals <instance>                 DLP over the 120 periods, solved once: value (<instance>_dlp.txt) and
-#                                                value function of the penalty (<instance>_y.jls). To run first.
+#   ./run_ir.sh duals <instance>                 DLP of the full model (quotas, approximated cost) over the 120
+#                                                periods, solved once from the initial state: value (<instance>_dlp.txt)
+#                                                and value function of the penalty, its duals (<instance>_y.jls).
+#                                                To run first.
 #   ./run_ir.sh bound <instance> <first> <last>  IR on the scenarios first..last: <instance>_<first>.csv, one row per
-#                                                scenario (column "penalized" = value of the inner problem).
+#                                                scenario (column "penalized" = value of the inner problem, which uses
+#                                                the true cost).
 #   ./run_ir.sh all <instance> <n_parallel> [chunk]
 #                                                duals, then the 1000 scenarios in chunks of <chunk> scenarios (default
-#                                                50), <n_parallel> chunks at a time (old cluster, no scheduler).
+#                                                50), <n_parallel> chunks at a time (machine without scheduler).
+# On the HPC, see submit_ir.slurm.
 #
-# instance: one_pole or three_poles. A chunk that is run again keeps its finished scenarios.
+# instance: one_pole, two_poles, three_poles or 5_poles. A chunk that is run again keeps its finished scenarios.
 # IR_TIME_LIMIT (seconds, optional): time limit of the MILP of a scenario. The best bound of the MILP is then reported,
 # which is still a valid lower bound.
 cd "$(dirname "$0")" || exit 1
@@ -20,9 +25,9 @@ export FIRST_START_DAY=1 MAINTAINED_AS_STATE1=1 FIRE_PROTECTION_COST=0.1 GUROBI_
 # license of this machine first (home shared by the clustern machines, licenses tied to a host): ~/gurobi_<host>.lic
 if [ -f "$HOME/gurobi_$(hostname -s).lic" ]; then export GRB_LICENSE_FILE=$HOME/gurobi_$(hostname -s).lic
 elif [ -f "$HOME/gurobi.lic" ]; then export GRB_LICENSE_FILE=$HOME/gurobi.lic; fi
-R=results_ir; mkdir -p $R
+R=${IR_DIR:-results_ir_paper}; mkdir -p $R
 MODE=$1; INSTANCE=$2
-case $INSTANCE in one_pole|three_poles) ;; *) echo "instance: one_pole or three_poles"; exit 1 ;; esac
+case $INSTANCE in one_pole|two_poles|three_poles|5_poles) ;; *) echo "instance: one_pole, two_poles, three_poles or 5_poles"; exit 1 ;; esac
 case $MODE in
   duals)
     julia --project=. src/dlp_full_duals.jl $INSTANCE $R/$INSTANCE > $R/${INSTANCE}_duals.out 2> $R/${INSTANCE}_duals.err ;;
