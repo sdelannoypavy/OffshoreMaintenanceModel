@@ -166,6 +166,49 @@ function solve_pricing_t_light(fd::FluidData, λ::Dict, λq::Dict, t::Int;
     return solve_core!(core, fd; pool_tol = -tol)
 end
 
+declared_days(col::Column) = sum(length, col.free_days)
+
+"""
+Tie-break, as in solve_quota_subsystem_enum_paper. The quota subsystem has no cost, so declaring
+penalty-free days without any repair can be free and the LP may have several optimal first steps.
+Among the optimal solutions, the one that declares the fewest penalty-free days in the first step is
+kept: the cost is bounded by the optimum `opt` and the number of declared days of the first step is
+minimised. The columns of the first step with a positive weight are completed with the same schedule
+and fewer declared days (chosen as in first_step_column), until no new column appears, so that the
+choice does not depend on the columns generated (the enumeration contains all of them).
+"""
+function tie_break_light!(fd::FluidData, master::LightMaster, opt::Float64)
+    model = master.model
+    bound = @constraint(model, objective_function(model) <= opt)
+    @objective(model, Min, sum(Float64(declared_days(c)) * v for (c, v) in zip(master.cols1, master.μ1)))
+    K = fd.inst.n_poles
+    first = true
+    while true
+        if first   # bound widened until the LP is solved (solve_tie_break!, fluid_enum_paper.jl)
+            solve_tie_break!(() -> (try solve_master!(master); true catch; false end), bound, opt)
+            first = false
+        else
+            solve_master!(master)
+        end
+        w = value.(master.μ1)
+        n_new = 0
+        for (b, col) in enumerate(copy(master.cols1))
+            (w[b] > 1e-9 && declared_days(col) > 0) || continue
+            for κ in Iterators.product((qrange(column_kappa(col, p)) for p in 1:K)...)
+                all(κ[p] == column_kappa(col, p) for p in 1:K) && continue
+                c = Column(copy(col.start), [best_free_days(loss_weights(fd, master.x0, col.start, p), κ[p]) for p in 1:K])
+                c in master.cols1 && continue
+                add_first_column_light!(fd, master, c)
+                v = master.μ1[end]
+                set_normalized_coefficient(bound, v, first_step_cost(fd, master.x0, c))
+                set_objective_coefficient(model, v, Float64(declared_days(c)))
+                n_new += 1
+            end
+        end
+        n_new == 0 && return
+    end
+end
+
 """
     solve_light_cg_paper(fd, x0, k0, t0_cyc, H; pool1, pool, ...)
 
@@ -230,9 +273,11 @@ function solve_light_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t
         t_m = time(); solve_master!(master); t_master += time() - t_m
     end
 
+    opt = objective_value(master.model)
+    t_m = time(); tie_break_light!(fd, master, opt); t_master += time() - t_m
     weights = value.(master.μ1)
     best = master.cols1[argmax(weights)]
-    return best, (time = time() - t_begin, lp_value = objective_value(master.model),
+    return best, (time = time() - t_begin, lp_value = opt,
                   t_master = t_master, t_pricing = t_pricing, iterations = iterations, converged = converged,
                   n_columns = length(master.cols1) + length(master.cols), cols1 = master.cols1, cols = master.cols)
 end

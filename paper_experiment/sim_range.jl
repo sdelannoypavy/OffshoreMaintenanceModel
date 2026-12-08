@@ -5,6 +5,7 @@ const D = "C:/Users/sodel/MultiHorizonMaintenanceModel/paper_experiment"
 include(joinpath(D, "instances.jl")); include(joinpath(D, "fluid_lp_cg.jl"))
 include(joinpath(D, "fluid_cg_paper.jl")); include(joinpath(D, "fluid_enum_paper.jl"))
 include(joinpath(D, "compact_paper.jl")); include(joinpath(D, "baseline_greedy_paper.jl")); include(joinpath(D, "baselines_b1b2_paper.jl")); include(joinpath(D, "simulation.jl"))
+include(joinpath(D, "fluid_light_cg_paper.jl"))
 using Printf
 # limit the threads of Gurobi (several simulations in parallel)
 haskey(ENV, "GUROBI_THREADS") && Gurobi.GRBsetintparam(GRB_ENV, "Threads", parse(Int, ENV["GUROBI_THREADS"]))
@@ -59,6 +60,8 @@ const H_FLUID = parse(Int, get(ENV, "FLUID_H", "6"))
 pol0 = method == "fluid_enum"   ? make_policy_fluid_enum_paper(fd; H = H_FLUID, cache_file = cache_file, log_solve = log_solve) :
       method == "quota_sub"    ? make_policy_fluid_enum_paper(fd; H = H_FLUID, quota_subsystem = true, cache_file = cache_file, log_solve = log_solve) :
       method == "fluid_cg"     ? make_policy_fluid_cg_paper(fd; H = H_FLUID, cache_file = cache_file, log_solve = log_solve) :
+      # DLP-Q (decomposed LP with quota subsystem, appendix app:light of paper_final.tex) by column generation
+      method == "quota_cg"     ? make_policy_light_cg_paper(fd; H = H_FLUID, cache_file = cache_file, log_solve = log_solve) :
       method == "compact"      ? make_policy_compact_paper(fd; H = H_FLUID, cache_file = cache_file, log_solve = log_solve) :
       method == "compact_kd"   ? make_policy_compact_paper(fd; H = H_FLUID, kappa_dist = true, cache_file = cache_file, log_solve = log_solve) :
       method == "lift_project" ? make_policy_fluid_cg_paper(fd; H = H_FLUID, cuts = true, cache_file = cache_file, log_solve = log_solve) :

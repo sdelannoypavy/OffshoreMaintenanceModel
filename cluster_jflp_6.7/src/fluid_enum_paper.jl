@@ -207,6 +207,20 @@ function optimize_with_fallback!(model::Model)
 end
 
 """
+Second solve of the tie-break (solve_quota_subsystem_enum_paper, tie_break_light!): the cost is bounded
+by the optimum `opt` plus a tolerance, relative to |opt|, widened until the LP is solved (with a bound
+too close to the optimum, Gurobi may declare the LP infeasible because of its feasibility tolerances).
+`solve` solves the LP and returns true if it is solved.
+"""
+function solve_tie_break!(solve::Function, bound::ConstraintRef, opt::Float64)
+    for rel in (1e-5, 1e-4, 1e-3, 1e-2)
+        set_normalized_rhs(bound, opt + rel * max(1.0, abs(opt)))
+        solve() && return
+    end
+    error("tie-break LP not solved")
+end
+
+"""
     solve_fluid_enum_paper(fd, x0, k0, t0_cyc, H; lp_params, verbose)
 
 Solves the Full fluid LP (eq:fluid) with all the joint actions of the enumeration (no column
@@ -469,11 +483,18 @@ function solve_quota_subsystem_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Ve
 
     t_solve = time()
     optimize_with_fallback!(model)
+    opt = objective_value(model)
+    # Tie-break. The quota subsystem has no cost, so declaring penalty-free days without any repair
+    # can be free and the LP may have several optimal first steps. Among the optimal solutions, the
+    # one that declares the fewest penalty-free days in the first step is kept (lexicographic re-solve).
+    bound = @constraint(model, objective_function(model) <= opt)
+    @objective(model, Min, sum(Float64(sum(E.kappas[c_kappa[b]])) * μ1[b] for b in eachindex(μ1)))
+    solve_tie_break!(() -> (optimize!(model); is_solved_and_feasible(model)), bound, opt)
     t_solve = time() - t_solve
 
     b1 = argmax(value.(μ1))
     best = first_step_column(fd, E, x0, c_sched[b1], c_kappa[b1])
-    info = (time = time() - t_begin, lp_value = objective_value(model),
+    info = (time = time() - t_begin, lp_value = opt,
             t_enum = E.time, t_first = t_first, t_build = t_build, t_solve = t_solve,
             n_columns = length(μ1) + (H - 1) * nb, iterations = 0, converged = true)
     verbose && @printf("  quota subsystem: first step %.2fs  build %.2fs  solve %.2fs  LP %.6f  columns %d\n",
