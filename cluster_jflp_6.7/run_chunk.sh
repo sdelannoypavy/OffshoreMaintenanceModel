@@ -13,9 +13,14 @@
 # test and instance share their decisions through the policy files of their folder.
 cd "$(dirname "$0")" || exit 1
 TEST=$1; INSTANCE=$2; FIRST=$3; LAST=$4
+# METHOD=compact (environment variable) for CDLP, with the schedule of least true cost (COMPACT_SCHEDULE=best) as in
+# the paper. Otherwise fluid_enum on one substation and fluid_cg on more.
+if [ -z "$METHOD" ]; then
 case $INSTANCE in one_pole|one_pole_simplified) METHOD=fluid_enum ;;
   two_poles|three_poles|5_poles|two_poles_simplified|three_poles_simplified|5_poles_simplified) METHOD=fluid_cg ;;
   *) echo "instance: one_pole, two_poles, three_poles or 5_poles, possibly with the suffix _simplified"; exit 1 ;; esac
+fi
+[ "$METHOD" = compact ] && export COMPACT_SCHEDULE=${COMPACT_SCHEDULE:-best}
 # common to both tests: repairs from day 1 (penalty-free days only from day 16), steps of 15 days, a maintained
 # component then moves like a component in state 1 without maintenance, fire protection cost 0.1, no ban on
 # simultaneous repairs on a substation, 7 components (6 and 8 dropped), one Gurobi thread per simulation

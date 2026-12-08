@@ -1,10 +1,13 @@
 # simulate scenarios first..last of one policy on one instance. Writes <prefix>_periods.csv (one row per period) and
 # <prefix>_solves.csv (one row per new decision: its total time, and the time of the pricing MILPs and of the LP
 # solves, the rest being the construction of the models)
-# methods: fluid_enum (JFLP by enumeration, one_pole) and fluid_cg (JFLP by column generation, three_poles)
+# methods: fluid_enum (JFLP by enumeration, one_pole), fluid_cg (JFLP by column generation, three_poles) and compact
+# (CDLP of the paper, COMPACT_SCHEDULE=best)
 const D = @__DIR__
 include(joinpath(D, "instances.jl")); include(joinpath(D, "fluid_lp_cg.jl"))
-include(joinpath(D, "fluid_cg_paper.jl")); include(joinpath(D, "fluid_enum_paper.jl")); include(joinpath(D, "simulation.jl"))
+include(joinpath(D, "fluid_cg_paper.jl")); include(joinpath(D, "fluid_enum_paper.jl"))
+include(joinpath(D, "compact_paper.jl")); include(joinpath(D, "baseline_greedy_paper.jl")); include(joinpath(D, "baselines_b1b2_paper.jl"))
+include(joinpath(D, "simulation.jl"))
 using Printf
 # limit the threads of Gurobi (several simulations in parallel)
 haskey(ENV, "GUROBI_THREADS") && Gurobi.GRBsetintparam(GRB_ENV, "Threads", parse(Int, ENV["GUROBI_THREADS"]))
@@ -64,7 +67,8 @@ end
 const H_FLUID = parse(Int, get(ENV, "FLUID_H", "6"))
 pol0 = method == "fluid_enum" ? make_policy_fluid_enum_paper(fd; H = H_FLUID, cache_file = cache_file, log_solve = log_solve) :
        method == "fluid_cg"   ? make_policy_fluid_cg_paper(fd; H = H_FLUID, cache_file = cache_file, log_solve = log_solve) :
-       error("unknown method $method (fluid_enum or fluid_cg)")
+       method == "compact"    ? make_policy_compact_paper(fd; H = H_FLUID, cache_file = cache_file, log_solve = log_solve) :
+       error("unknown method $method (fluid_enum, fluid_cg or compact)")
 # a decision already known (computed by this process or copied from another chunk) is not computed again
 T_total = fd.inst.n_years * N_PERIODS_PER_YEAR
 function pol(x::Vector{Int}, k::Vector{Int}, t_global::Int)
