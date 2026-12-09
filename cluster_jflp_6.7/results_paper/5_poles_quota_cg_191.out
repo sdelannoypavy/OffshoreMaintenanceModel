@@ -1,0 +1,32 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 191..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 191 (191..200)  cost 316.33  maintenances 83  210s
+scenario 192 (191..200)  cost 473.30  maintenances 100  129s
+scenario 193 (191..200)  cost 462.50  maintenances 106  166s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 194 (191..200)  cost 225.00  maintenances 83  123s
+scenario 195 (191..200)  cost 459.75  maintenances 105  179s
+scenario 196 (191..200)  cost 490.63  maintenances 107  163s
+scenario 197 (191..200)  cost 269.60  maintenances 91  152s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 198 (191..200)  cost 513.58  maintenances 89  153s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 199 (191..200)  cost 386.92  maintenances 85  138s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 200 (191..200)  cost 297.32  maintenances 75  194s
+done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1183 policies from results_paper/5_poles_quota_cg_191_policy.csv
+policy cache: 1183 decisions (0 copied from the other chunks)
+  cache loaded: 1183 policies from results_paper/5_poles_quota_cg_191_policy.csv
+quota_cg 5_poles scenarios 191..200  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

@@ -1,0 +1,28 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 661..670  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 661 (661..670)  cost 389.73  maintenances 87  295s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 662 (661..670)  cost 322.55  maintenances 84  190s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 663 (661..670)  cost 436.55  maintenances 81  262s
+scenario 664 (661..670)  cost 535.00  maintenances 112  268s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 665 (661..670)  cost 304.50  maintenances 87  276s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 666 (661..670)  cost 254.90  maintenances 76  251s
+scenario 667 (661..670)  cost 319.82  maintenances 91  247s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 668 (661..670)  cost 310.45  maintenances 86  284s
+scenario 669 (661..670)  cost 486.93  maintenances 104  296s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 670 (661..670)  cost 275.15  maintenances 79  250s
+done

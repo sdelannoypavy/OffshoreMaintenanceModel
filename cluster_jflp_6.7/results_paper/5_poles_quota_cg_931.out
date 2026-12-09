@@ -1,0 +1,27 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 931..940  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 931 (931..940)  cost 371.45  maintenances 83  252s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 932 (931..940)  cost 355.35  maintenances 87  145s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 933 (931..940)  cost 205.28  maintenances 77  119s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 934 (931..940)  cost 493.90  maintenances 101  152s
+scenario 935 (931..940)  cost 445.55  maintenances 91  145s
+scenario 936 (931..940)  cost 445.03  maintenances 91  157s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 937 (931..940)  cost 506.10  maintenances 87  155s
+scenario 938 (931..940)  cost 313.23  maintenances 95  152s
+scenario 939 (931..940)  cost 611.63  maintenances 108  171s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 940 (931..940)  cost 263.90  maintenances 92  166s
+done

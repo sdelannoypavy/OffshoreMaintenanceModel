@@ -1,0 +1,34 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 61..70  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 61 (61..70)  cost 288.40  maintenances 83  210s
+scenario 62 (61..70)  cost 487.68  maintenances 91  147s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 63 (61..70)  cost 439.50  maintenances 91  165s
+scenario 64 (61..70)  cost 560.40  maintenances 109  190s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 65 (61..70)  cost 350.80  maintenances 93  178s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 66 (61..70)  cost 349.73  maintenances 97  204s
+scenario 67 (61..70)  cost 398.83  maintenances 91  171s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 68 (61..70)  cost 408.48  maintenances 91  197s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 69 (61..70)  cost 400.90  maintenances 98  271s
+scenario 70 (61..70)  cost 261.27  maintenances 80  244s
+done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1186 policies from results_paper/5_poles_quota_cg_61_policy.csv
+policy cache: 1186 decisions (0 copied from the other chunks)
+  cache loaded: 1186 policies from results_paper/5_poles_quota_cg_61_policy.csv
+quota_cg 5_poles scenarios 61..70  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

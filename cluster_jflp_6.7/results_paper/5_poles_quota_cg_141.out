@@ -1,0 +1,34 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 141 (141..150)  cost 637.15  maintenances 98  228s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 142 (141..150)  cost 481.20  maintenances 110  208s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 143 (141..150)  cost 456.70  maintenances 98  189s
+scenario 144 (141..150)  cost 317.35  maintenances 96  212s
+scenario 145 (141..150)  cost 357.82  maintenances 92  231s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 146 (141..150)  cost 293.02  maintenances 96  259s
+scenario 147 (141..150)  cost 468.45  maintenances 90  231s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 148 (141..150)  cost 664.45  maintenances 107  308s
+scenario 149 (141..150)  cost 421.30  maintenances 90  347s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 150 (141..150)  cost 300.35  maintenances 96  336s
+done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1190 policies from results_paper/5_poles_quota_cg_141_policy.csv
+policy cache: 1190 decisions (0 copied from the other chunks)
+  cache loaded: 1190 policies from results_paper/5_poles_quota_cg_141_policy.csv
+quota_cg 5_poles scenarios 141..150  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

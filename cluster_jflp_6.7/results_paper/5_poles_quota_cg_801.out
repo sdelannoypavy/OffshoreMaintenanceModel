@@ -1,0 +1,10 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 801..810  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 801 (801..810)  cost 455.80  maintenances 95  226s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 802 (801..810)  cost 580.85  maintenances 99  129s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]

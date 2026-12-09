@@ -1,0 +1,25 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 721..730  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 721 (721..730)  cost 256.35  maintenances 91  239s
+scenario 722 (721..730)  cost 357.82  maintenances 83  130s
+scenario 723 (721..730)  cost 446.38  maintenances 98  174s
+scenario 724 (721..730)  cost 505.32  maintenances 101  179s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 725 (721..730)  cost 453.63  maintenances 105  212s
+scenario 726 (721..730)  cost 488.18  maintenances 92  250s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 727 (721..730)  cost 503.18  maintenances 98  212s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 728 (721..730)  cost 434.73  maintenances 93  205s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 729 (721..730)  cost 657.48  maintenances 106  297s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 730 (721..730)  cost 580.28  maintenances 95  270s
+done

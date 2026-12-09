@@ -1,0 +1,22 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 611..620  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 611 (611..620)  cost 462.03  maintenances 80  238s
+scenario 612 (611..620)  cost 478.90  maintenances 96  185s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 613 (611..620)  cost 442.35  maintenances 88  153s
+scenario 614 (611..620)  cost 244.73  maintenances 86  171s
+scenario 615 (611..620)  cost 520.03  maintenances 102  226s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 616 (611..620)  cost 319.43  maintenances 84  283s
+scenario 617 (611..620)  cost 367.18  maintenances 90  274s
+scenario 618 (611..620)  cost 225.68  maintenances 68  228s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 619 (611..620)  cost 450.63  maintenances 82  276s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 620 (611..620)  cost 690.75  maintenances 123  277s
+done

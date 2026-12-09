@@ -1,0 +1,35 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 101..110  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 101 (101..110)  cost 589.68  maintenances 101  271s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 102 (101..110)  cost 349.13  maintenances 79  172s
+scenario 103 (101..110)  cost 432.40  maintenances 96  197s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 104 (101..110)  cost 302.90  maintenances 79  213s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 105 (101..110)  cost 491.35  maintenances 97  253s
+scenario 106 (101..110)  cost 623.00  maintenances 103  240s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 107 (101..110)  cost 392.80  maintenances 96  249s
+scenario 108 (101..110)  cost 322.43  maintenances 83  329s
+scenario 109 (101..110)  cost 405.03  maintenances 88  297s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 110 (101..110)  cost 468.92  maintenances 86  306s
+done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1191 policies from results_paper/5_poles_quota_cg_101_policy.csv
+policy cache: 1191 decisions (0 copied from the other chunks)
+  cache loaded: 1191 policies from results_paper/5_poles_quota_cg_101_policy.csv
+quota_cg 5_poles scenarios 101..110  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

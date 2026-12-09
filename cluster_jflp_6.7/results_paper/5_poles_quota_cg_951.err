@@ -1,0 +1,48 @@
+ERROR: LoadError: The model was not solved correctly. Here is the output of `solution_summary` to help debug why this happened:
+
+solution_summary(; result = 1, verbose = false)
+├ solver_name          : Gurobi
+├ Termination
+│ ├ termination_status : INFEASIBLE
+│ ├ result_count       : 1
+│ └ raw_status         : Model was proven to be infeasible.
+├ Solution (result = 1)
+│ ├ primal_status        : NO_SOLUTION
+│ ├ dual_status          : INFEASIBILITY_CERTIFICATE
+│ └ dual_objective_value : 6.95756e-02
+└ Work counters
+  ├ solve_time (sec)   : 4.79221e-05
+  ├ simplex_iterations : 0
+  ├ barrier_iterations : 0
+  └ node_count         : 0
+
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] assert_is_solved_and_feasible(model::Model; result::Int64, kwargs::@Kwargs{dual::Bool})
+    @ JuMP ~/.julia/packages/JuMP/Y8Mtc/src/optimizer_interface.jl:1056
+  [3] assert_is_solved_and_feasible
+    @ ~/.julia/packages/JuMP/Y8Mtc/src/optimizer_interface.jl:1050 [inlined]
+  [4] solve_master!(master::LightMaster)
+    @ Main ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:441
+  [5] tie_break_light!(fd::FluidData, master::LightMaster, opt::Float64)
+    @ Main ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_light_cg_paper.jl:191
+  [6] solve_light_cg_paper(fd::FluidData, x0::Vector{Int64}, k0::Vector{Int64}, t0_cyc::Int64, H::Int64; pool1::Vector{Column}, pool::Vector{Column}, max_iter::Int64, tol::Float64, time_limit_pricing::Float64, n_pool::Int64, verbose::Bool)
+    @ Main ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_light_cg_paper.jl:277
+  [7] solve_light_cg_paper
+    @ ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_light_cg_paper.jl:219 [inlined]
+  [8] (::var"#policy#742"{Int64, String, typeof(log_solve), Int64, Float64, FluidData, Dict{Tuple{Int64, Int64}, Vector{Column}}, Dict{Tuple{Int64, Int64}, Vector{Column}}, Base.RefValue{Int64}, Dict{Any, Any}, Int64})(x::Vector{Int64}, k::Vector{Int64}, t_global::Int64)
+    @ Main ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_light_cg_paper.jl:305
+  [9] pol(x::Vector{Int64}, k::Vector{Int64}, t_global::Int64)
+    @ Main ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:81
+ [10] simulate_scenario(fd::FluidData, policy::typeof(pol), scen::Int64; method::String, instance::String, periods_file::String, lp_cost::Nothing, seed_base::Int64)
+    @ Main ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/simulation.jl:133
+ [11] top-level scope
+    @ ~/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:92
+ [12] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [13] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [14] _start()
+    @ Base ./client.jl:550
+in expression starting at /home/solene.delannoy-pavy/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:87

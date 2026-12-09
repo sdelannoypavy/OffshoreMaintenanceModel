@@ -1,0 +1,28 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 241..250  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 241 (241..250)  cost 368.10  maintenances 95  274s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 242 (241..250)  cost 348.10  maintenances 97  204s
+scenario 243 (241..250)  cost 285.73  maintenances 95  184s
+scenario 244 (241..250)  cost 437.68  maintenances 88  189s
+scenario 245 (241..250)  cost 314.80  maintenances 90  206s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 246 (241..250)  cost 534.90  maintenances 92  231s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 247 (241..250)  cost 516.53  maintenances 96  221s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 248 (241..250)  cost 430.15  maintenances 96  256s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 249 (241..250)  cost 351.95  maintenances 79  237s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 250 (241..250)  cost 569.15  maintenances 102  323s
+done

@@ -1,0 +1,37 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 41..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 41 (41..50)  cost 454.60  maintenances 87  197s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 42 (41..50)  cost 370.95  maintenances 86  128s
+scenario 43 (41..50)  cost 458.08  maintenances 95  158s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 44 (41..50)  cost 433.58  maintenances 97  176s
+scenario 45 (41..50)  cost 308.30  maintenances 87  187s
+scenario 46 (41..50)  cost 481.85  maintenances 94  202s
+scenario 47 (41..50)  cost 402.75  maintenances 90  209s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 48 (41..50)  cost 369.42  maintenances 93  227s
+scenario 49 (41..50)  cost 321.98  maintenances 98  252s
+scenario 50 (41..50)  cost 401.75  maintenances 101  224s
+done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1184 policies from results_paper/5_poles_quota_cg_41_policy.csv
+policy cache: 1184 decisions (0 copied from the other chunks)
+  cache loaded: 1184 policies from results_paper/5_poles_quota_cg_41_policy.csv
+quota_cg 5_poles scenarios 41..50  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

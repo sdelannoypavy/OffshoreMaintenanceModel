@@ -1,0 +1,26 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 701..710  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 701 (701..710)  cost 250.45  maintenances 79  226s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 702 (701..710)  cost 384.98  maintenances 92  162s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 703 (701..710)  cost 353.10  maintenances 108  154s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 704 (701..710)  cost 466.57  maintenances 97  186s
+scenario 705 (701..710)  cost 441.23  maintenances 90  173s
+scenario 706 (701..710)  cost 422.08  maintenances 107  219s
+scenario 707 (701..710)  cost 585.73  maintenances 100  233s
+scenario 708 (701..710)  cost 513.55  maintenances 108  249s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 709 (701..710)  cost 525.73  maintenances 88  277s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 710 (701..710)  cost 457.53  maintenances 92  251s
+done

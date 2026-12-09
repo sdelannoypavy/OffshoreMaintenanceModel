@@ -1,0 +1,33 @@
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+quota_cg 5_poles scenarios 91..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 91 (91..100)  cost 471.95  maintenances 91  251s
+  master LP solved after a numerical failure, attempt 5 ["Method" => 1, "Presolve" => 0, "NumericFocus" => 3]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 92 (91..100)  cost 382.03  maintenances 91  216s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 93 (91..100)  cost 411.33  maintenances 91  197s
+  master LP solved after a numerical failure, attempt 2 ["Method" => 1]
+scenario 94 (91..100)  cost 566.30  maintenances 103  237s
+scenario 95 (91..100)  cost 381.08  maintenances 78  241s
+scenario 96 (91..100)  cost 386.63  maintenances 85  257s
+scenario 97 (91..100)  cost 437.65  maintenances 98  273s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+scenario 98 (91..100)  cost 468.50  maintenances 98  294s
+scenario 99 (91..100)  cost 454.75  maintenances 79  261s
+scenario 100 (91..100)  cost 650.52  maintenances 97  261s
+done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1190 policies from results_paper/5_poles_quota_cg_91_policy.csv
+policy cache: 1190 decisions (0 copied from the other chunks)
+  cache loaded: 1190 policies from results_paper/5_poles_quota_cg_91_policy.csv
+quota_cg 5_poles scenarios 91..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done
