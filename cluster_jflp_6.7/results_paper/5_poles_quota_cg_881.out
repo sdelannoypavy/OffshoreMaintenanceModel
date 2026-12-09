@@ -4,3 +4,23 @@ Academic license - for non-commercial use only - expires 2027-12-07
 Set parameter Threads to value 1
 policy cache: 0 decisions (0 copied from the other chunks)
 quota_cg 5_poles scenarios 881..890  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 0 scenarios already complete
+  cache loaded: 84 policies from results_paper/5_poles_quota_cg_881_policy.csv
+policy cache: 84 decisions (0 copied from the other chunks)
+  cache loaded: 84 policies from results_paper/5_poles_quota_cg_881_policy.csv
+quota_cg 5_poles scenarios 881..890  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 881 (881..890)  cost 342.23  maintenances 88  86s
+scenario 882 (881..890)  cost 484.98  maintenances 95  135s
+scenario 883 (881..890)  cost 320.77  maintenances 90  98s
+scenario 884 (881..890)  cost 395.90  maintenances 97  124s
+scenario 885 (881..890)  cost 548.60  maintenances 96  109s
+scenario 886 (881..890)  cost 355.02  maintenances 80  92s
+scenario 887 (881..890)  cost 286.80  maintenances 85  90s
+scenario 888 (881..890)  cost 425.43  maintenances 88  116s
+scenario 889 (881..890)  cost 794.00  maintenances 111  125s
+scenario 890 (881..890)  cost 511.02  maintenances 103  128s
+done

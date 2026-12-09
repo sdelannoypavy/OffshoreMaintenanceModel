@@ -10,3 +10,19 @@ scenario 762 (761..770)  cost 352.40  maintenances 98  210s
   master LP solved after a numerical failure, attempt 2 ["Method" => 1]
 scenario 763 (761..770)  cost 543.62  maintenances 86  256s
 scenario 764 (761..770)  cost 369.45  maintenances 85  193s
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 4 scenarios already complete
+  cache loaded: 492 policies from results_paper/5_poles_quota_cg_761_policy.csv
+policy cache: 492 decisions (0 copied from the other chunks)
+  cache loaded: 492 policies from results_paper/5_poles_quota_cg_761_policy.csv
+quota_cg 5_poles scenarios 761..770  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 765 (761..770)  cost 436.50  maintenances 102  248s
+scenario 766 (761..770)  cost 317.18  maintenances 101  153s
+scenario 767 (761..770)  cost 420.93  maintenances 97  164s
+scenario 768 (761..770)  cost 554.42  maintenances 105  173s
+scenario 769 (761..770)  cost 349.37  maintenances 89  174s
+scenario 770 (761..770)  cost 397.85  maintenances 94  163s
+done

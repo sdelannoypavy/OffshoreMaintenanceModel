@@ -10,3 +10,19 @@ scenario 131 (131..140)  cost 443.90  maintenances 83  236s
 Set parameter Username
 Set parameter LicenseID to value 2892160
 Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 1 scenarios already complete
+  cache loaded: 234 policies from results_paper/5_poles_quota_cg_131_policy.csv
+policy cache: 234 decisions (0 copied from the other chunks)
+  cache loaded: 234 policies from results_paper/5_poles_quota_cg_131_policy.csv
+quota_cg 5_poles scenarios 131..140  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 132 (131..140)  cost 322.65  maintenances 85  27s
+scenario 133 (131..140)  cost 666.43  maintenances 109  212s
+scenario 134 (131..140)  cost 399.45  maintenances 85  140s
+scenario 135 (131..140)  cost 299.57  maintenances 85  109s
+scenario 136 (131..140)  cost 268.38  maintenances 78  114s
+scenario 137 (131..140)  cost 420.98  maintenances 83  146s
+scenario 138 (131..140)  cost 543.23  maintenances 101  162s
+scenario 139 (131..140)  cost 519.43  maintenances 98  153s
+scenario 140 (131..140)  cost 353.60  maintenances 82  152s
+done

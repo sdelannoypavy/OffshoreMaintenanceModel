@@ -20,3 +20,13 @@ scenario 589 (581..590)  cost 238.60  maintenances 90  244s
   master LP solved after a numerical failure, attempt 3 ["Method" => 2]
 scenario 590 (581..590)  cost 361.90  maintenances 86  302s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1189 policies from results_paper/5_poles_quota_cg_581_policy.csv
+policy cache: 1189 decisions (0 copied from the other chunks)
+  cache loaded: 1189 policies from results_paper/5_poles_quota_cg_581_policy.csv
+quota_cg 5_poles scenarios 581..590  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

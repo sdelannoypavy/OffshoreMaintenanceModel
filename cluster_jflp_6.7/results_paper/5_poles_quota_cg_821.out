@@ -22,3 +22,13 @@ scenario 828 (821..830)  cost 357.70  maintenances 90  141s
 scenario 829 (821..830)  cost 244.80  maintenances 81  165s
 scenario 830 (821..830)  cost 506.20  maintenances 98  174s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_821_policy.csv
+policy cache: 1188 decisions (0 copied from the other chunks)
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_821_policy.csv
+quota_cg 5_poles scenarios 821..830  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

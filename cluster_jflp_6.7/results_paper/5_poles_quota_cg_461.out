@@ -11,3 +11,18 @@ scenario 463 (461..470)  cost 421.68  maintenances 89  186s
 scenario 464 (461..470)  cost 356.85  maintenances 78  167s
 scenario 465 (461..470)  cost 461.23  maintenances 97  199s
   master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 5 scenarios already complete
+  cache loaded: 606 policies from results_paper/5_poles_quota_cg_461_policy.csv
+policy cache: 606 decisions (0 copied from the other chunks)
+  cache loaded: 606 policies from results_paper/5_poles_quota_cg_461_policy.csv
+quota_cg 5_poles scenarios 461..470  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 466 (461..470)  cost 386.20  maintenances 97  213s
+scenario 467 (461..470)  cost 481.13  maintenances 91  133s
+scenario 468 (461..470)  cost 374.23  maintenances 97  154s
+scenario 469 (461..470)  cost 513.63  maintenances 95  174s
+scenario 470 (461..470)  cost 376.50  maintenances 109  184s
+done

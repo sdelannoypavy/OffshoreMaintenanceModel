@@ -26,3 +26,13 @@ scenario 378 (371..380)  cost 555.15  maintenances 103  276s
 scenario 379 (371..380)  cost 512.25  maintenances 98  308s
 scenario 380 (371..380)  cost 264.70  maintenances 70  261s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1184 policies from results_paper/5_poles_quota_cg_371_policy.csv
+policy cache: 1184 decisions (0 copied from the other chunks)
+  cache loaded: 1184 policies from results_paper/5_poles_quota_cg_371_policy.csv
+quota_cg 5_poles scenarios 371..380  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

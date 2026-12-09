@@ -28,3 +28,9 @@ resume: 5 scenarios already complete
 policy cache: 632 decisions (0 copied from the other chunks)
   cache loaded: 632 policies from results_paper/5_poles_quota_cg_31_policy.csv
 quota_cg 5_poles scenarios 31..40  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 36 (31..40)  cost 551.50  maintenances 92  204s
+scenario 37 (31..40)  cost 509.55  maintenances 100  179s
+scenario 38 (31..40)  cost 366.15  maintenances 98  161s
+scenario 39 (31..40)  cost 440.78  maintenances 93  165s
+scenario 40 (31..40)  cost 480.60  maintenances 111  199s
+done

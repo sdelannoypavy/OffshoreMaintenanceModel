@@ -12,3 +12,17 @@ Set parameter Username
 Set parameter LicenseID to value 2892160
 Academic license - for non-commercial use only - expires 2027-12-07
 Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 327 policies from results_paper/5_poles_quota_cg_11_policy.csv
+policy cache: 327 decisions (0 copied from the other chunks)
+  cache loaded: 327 policies from results_paper/5_poles_quota_cg_11_policy.csv
+quota_cg 5_poles scenarios 11..20  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 13 (11..20)  cost 388.35  maintenances 88  97s
+scenario 14 (11..20)  cost 543.00  maintenances 106  214s
+scenario 15 (11..20)  cost 424.45  maintenances 94  157s
+scenario 16 (11..20)  cost 352.03  maintenances 86  152s
+scenario 17 (11..20)  cost 347.38  maintenances 93  164s
+scenario 18 (11..20)  cost 606.78  maintenances 107  213s
+scenario 19 (11..20)  cost 324.25  maintenances 91  181s
+scenario 20 (11..20)  cost 524.13  maintenances 97  199s
+done

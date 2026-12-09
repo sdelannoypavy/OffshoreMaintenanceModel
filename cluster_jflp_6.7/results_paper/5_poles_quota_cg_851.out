@@ -12,3 +12,20 @@ scenario 852 (851..860)  cost 508.28  maintenances 94  205s
   master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
 scenario 853 (851..860)  cost 274.15  maintenances 84  183s
   master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 3 scenarios already complete
+  cache loaded: 402 policies from results_paper/5_poles_quota_cg_851_policy.csv
+policy cache: 402 decisions (0 copied from the other chunks)
+  cache loaded: 402 policies from results_paper/5_poles_quota_cg_851_policy.csv
+quota_cg 5_poles scenarios 851..860  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 854 (851..860)  cost 260.38  maintenances 81  166s
+scenario 855 (851..860)  cost 327.65  maintenances 88  137s
+scenario 856 (851..860)  cost 420.85  maintenances 88  132s
+scenario 857 (851..860)  cost 489.37  maintenances 105  124s
+scenario 858 (851..860)  cost 339.68  maintenances 95  153s
+scenario 859 (851..860)  cost 381.63  maintenances 100  139s
+scenario 860 (851..860)  cost 286.50  maintenances 80  128s
+done

@@ -6,3 +6,21 @@ policy cache: 0 decisions (0 copied from the other chunks)
 quota_cg 5_poles scenarios 911..920  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
 scenario 911 (911..920)  cost 436.40  maintenances 102  310s
 scenario 912 (911..920)  cost 606.05  maintenances 105  166s
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 2 scenarios already complete
+  cache loaded: 250 policies from results_paper/5_poles_quota_cg_911_policy.csv
+policy cache: 250 decisions (0 copied from the other chunks)
+  cache loaded: 250 policies from results_paper/5_poles_quota_cg_911_policy.csv
+quota_cg 5_poles scenarios 911..920  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 913 (911..920)  cost 349.75  maintenances 84  185s
+scenario 914 (911..920)  cost 489.88  maintenances 96  145s
+scenario 915 (911..920)  cost 493.18  maintenances 94  101s
+scenario 916 (911..920)  cost 488.03  maintenances 95  137s
+scenario 917 (911..920)  cost 374.33  maintenances 84  126s
+scenario 918 (911..920)  cost 328.23  maintenances 76  106s
+scenario 919 (911..920)  cost 393.70  maintenances 86  122s
+scenario 920 (911..920)  cost 211.20  maintenances 74  89s
+done

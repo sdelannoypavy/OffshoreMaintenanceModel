@@ -7,3 +7,22 @@ quota_cg 5_poles scenarios 281..290  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  S
   master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
 scenario 281 (281..290)  cost 542.92  maintenances 99  276s
   master LP solved after a numerical failure, attempt 4 ["Method" => 1, "Presolve" => 0]
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 1 scenarios already complete
+  cache loaded: 157 policies from results_paper/5_poles_quota_cg_281_policy.csv
+policy cache: 157 decisions (0 copied from the other chunks)
+  cache loaded: 157 policies from results_paper/5_poles_quota_cg_281_policy.csv
+quota_cg 5_poles scenarios 281..290  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 282 (281..290)  cost 421.38  maintenances 90  185s
+scenario 283 (281..290)  cost 500.98  maintenances 103  195s
+scenario 284 (281..290)  cost 495.23  maintenances 103  196s
+scenario 285 (281..290)  cost 442.73  maintenances 92  168s
+scenario 286 (281..290)  cost 430.83  maintenances 81  163s
+scenario 287 (281..290)  cost 321.68  maintenances 81  166s
+scenario 288 (281..290)  cost 589.13  maintenances 108  223s
+scenario 289 (281..290)  cost 342.73  maintenances 91  155s
+scenario 290 (281..290)  cost 227.55  maintenances 85  128s
+done

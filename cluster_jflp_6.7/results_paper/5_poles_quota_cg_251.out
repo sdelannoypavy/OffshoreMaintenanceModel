@@ -21,3 +21,13 @@ scenario 259 (251..260)  cost 364.40  maintenances 86  287s
   master LP solved after a numerical failure, attempt 3 ["Method" => 2]
 scenario 260 (251..260)  cost 457.93  maintenances 92  295s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1187 policies from results_paper/5_poles_quota_cg_251_policy.csv
+policy cache: 1187 decisions (0 copied from the other chunks)
+  cache loaded: 1187 policies from results_paper/5_poles_quota_cg_251_policy.csv
+quota_cg 5_poles scenarios 251..260  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

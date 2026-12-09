@@ -22,3 +22,13 @@ scenario 268 (261..270)  cost 410.60  maintenances 92  214s
 scenario 269 (261..270)  cost 515.02  maintenances 97  213s
 scenario 270 (261..270)  cost 557.25  maintenances 105  215s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1185 policies from results_paper/5_poles_quota_cg_261_policy.csv
+policy cache: 1185 decisions (0 copied from the other chunks)
+  cache loaded: 1185 policies from results_paper/5_poles_quota_cg_261_policy.csv
+quota_cg 5_poles scenarios 261..270  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

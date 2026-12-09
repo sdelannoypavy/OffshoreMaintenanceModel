@@ -5,3 +5,22 @@ Set parameter Threads to value 1
 policy cache: 0 decisions (0 copied from the other chunks)
 quota_cg 5_poles scenarios 301..310  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
 scenario 301 (301..310)  cost 525.68  maintenances 106  245s
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 1 scenarios already complete
+  cache loaded: 131 policies from results_paper/5_poles_quota_cg_301_policy.csv
+policy cache: 131 decisions (0 copied from the other chunks)
+  cache loaded: 131 policies from results_paper/5_poles_quota_cg_301_policy.csv
+quota_cg 5_poles scenarios 301..310  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 302 (301..310)  cost 361.57  maintenances 92  193s
+scenario 303 (301..310)  cost 509.48  maintenances 90  141s
+scenario 304 (301..310)  cost 304.75  maintenances 90  134s
+scenario 305 (301..310)  cost 452.43  maintenances 97  137s
+scenario 306 (301..310)  cost 518.25  maintenances 97  135s
+scenario 307 (301..310)  cost 472.88  maintenances 89  143s
+scenario 308 (301..310)  cost 353.48  maintenances 81  147s
+scenario 309 (301..310)  cost 302.52  maintenances 84  156s
+scenario 310 (301..310)  cost 483.35  maintenances 93  140s
+done

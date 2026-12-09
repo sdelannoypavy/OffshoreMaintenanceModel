@@ -24,3 +24,13 @@ scenario 458 (451..460)  cost 438.75  maintenances 100  178s
 scenario 459 (451..460)  cost 340.20  maintenances 89  200s
 scenario 460 (451..460)  cost 562.15  maintenances 100  181s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_451_policy.csv
+policy cache: 1188 decisions (0 copied from the other chunks)
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_451_policy.csv
+quota_cg 5_poles scenarios 451..460  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

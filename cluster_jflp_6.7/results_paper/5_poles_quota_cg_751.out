@@ -5,3 +5,22 @@ Set parameter Threads to value 1
 policy cache: 0 decisions (0 copied from the other chunks)
 quota_cg 5_poles scenarios 751..760  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
 scenario 751 (751..760)  cost 356.68  maintenances 91  217s
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 1 scenarios already complete
+  cache loaded: 166 policies from results_paper/5_poles_quota_cg_751_policy.csv
+policy cache: 166 decisions (0 copied from the other chunks)
+  cache loaded: 166 policies from results_paper/5_poles_quota_cg_751_policy.csv
+quota_cg 5_poles scenarios 751..760  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 752 (751..760)  cost 428.23  maintenances 88  156s
+scenario 753 (751..760)  cost 514.00  maintenances 99  162s
+scenario 754 (751..760)  cost 405.45  maintenances 97  142s
+scenario 755 (751..760)  cost 507.15  maintenances 99  181s
+scenario 756 (751..760)  cost 494.38  maintenances 83  149s
+scenario 757 (751..760)  cost 496.28  maintenances 91  152s
+scenario 758 (751..760)  cost 408.35  maintenances 102  162s
+scenario 759 (751..760)  cost 415.15  maintenances 88  110s
+scenario 760 (751..760)  cost 750.90  maintenances 114  152s
+done

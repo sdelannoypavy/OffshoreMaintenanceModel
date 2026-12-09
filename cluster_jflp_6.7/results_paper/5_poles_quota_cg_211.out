@@ -12,3 +12,17 @@ scenario 214 (211..220)  cost 277.90  maintenances 78  168s
   master LP solved after a numerical failure, attempt 3 ["Method" => 2]
 scenario 215 (211..220)  cost 400.35  maintenances 86  175s
 scenario 216 (211..220)  cost 261.57  maintenances 79  229s
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 6 scenarios already complete
+  cache loaded: 729 policies from results_paper/5_poles_quota_cg_211_policy.csv
+policy cache: 729 decisions (0 copied from the other chunks)
+  cache loaded: 729 policies from results_paper/5_poles_quota_cg_211_policy.csv
+quota_cg 5_poles scenarios 211..220  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 217 (211..220)  cost 373.85  maintenances 98  165s
+scenario 218 (211..220)  cost 600.43  maintenances 97  162s
+scenario 219 (211..220)  cost 385.65  maintenances 92  122s
+scenario 220 (211..220)  cost 503.48  maintenances 81  130s
+done

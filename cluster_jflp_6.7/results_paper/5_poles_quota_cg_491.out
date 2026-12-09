@@ -21,3 +21,13 @@ scenario 498 (491..500)  cost 595.13  maintenances 97  151s
 scenario 499 (491..500)  cost 179.12  maintenances 84  134s
 scenario 500 (491..500)  cost 460.73  maintenances 107  175s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1180 policies from results_paper/5_poles_quota_cg_491_policy.csv
+policy cache: 1180 decisions (0 copied from the other chunks)
+  cache loaded: 1180 policies from results_paper/5_poles_quota_cg_491_policy.csv
+quota_cg 5_poles scenarios 491..500  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

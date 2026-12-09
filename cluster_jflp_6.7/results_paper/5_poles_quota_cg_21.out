@@ -8,3 +8,19 @@ scenario 21 (21..30)  cost 429.58  maintenances 103  277s
 Set parameter Username
 Set parameter LicenseID to value 2892160
 Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 1 scenarios already complete
+  cache loaded: 203 policies from results_paper/5_poles_quota_cg_21_policy.csv
+policy cache: 203 decisions (0 copied from the other chunks)
+  cache loaded: 203 policies from results_paper/5_poles_quota_cg_21_policy.csv
+quota_cg 5_poles scenarios 21..30  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 22 (21..30)  cost 273.60  maintenances 89  88s
+scenario 23 (21..30)  cost 594.65  maintenances 104  170s
+scenario 24 (21..30)  cost 451.53  maintenances 95  177s
+scenario 25 (21..30)  cost 310.15  maintenances 89  134s
+scenario 26 (21..30)  cost 266.20  maintenances 77  144s
+scenario 27 (21..30)  cost 363.60  maintenances 95  163s
+scenario 28 (21..30)  cost 196.02  maintenances 83  148s
+scenario 29 (21..30)  cost 246.88  maintenances 67  141s
+scenario 30 (21..30)  cost 240.08  maintenances 91  158s
+done

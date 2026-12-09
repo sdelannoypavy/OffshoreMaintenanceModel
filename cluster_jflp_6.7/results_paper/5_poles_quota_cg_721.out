@@ -23,3 +23,13 @@ scenario 729 (721..730)  cost 657.48  maintenances 106  297s
   master LP solved after a numerical failure, attempt 2 ["Method" => 1]
 scenario 730 (721..730)  cost 580.28  maintenances 95  270s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_721_policy.csv
+policy cache: 1188 decisions (0 copied from the other chunks)
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_721_policy.csv
+quota_cg 5_poles scenarios 721..730  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done

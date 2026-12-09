@@ -23,3 +23,13 @@ scenario 228 (221..230)  cost 367.88  maintenances 86  275s
 scenario 229 (221..230)  cost 396.18  maintenances 77  263s
 scenario 230 (221..230)  cost 549.03  maintenances 114  274s
 done
+Set parameter Username
+Set parameter LicenseID to value 2892160
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 10 scenarios already complete
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_221_policy.csv
+policy cache: 1188 decisions (0 copied from the other chunks)
+  cache loaded: 1188 policies from results_paper/5_poles_quota_cg_221_policy.csv
+quota_cg 5_poles scenarios 221..230  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+done
