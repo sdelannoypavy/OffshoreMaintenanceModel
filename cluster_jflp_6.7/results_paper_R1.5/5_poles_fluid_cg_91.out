@@ -1,0 +1,26 @@
+Set parameter Username
+Set parameter LicenseID to value 2891651
+Academic license - for non-commercial use only - expires 2027-12-04
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg 5_poles scenarios 91..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 91 (91..100)  cost 282.45  maintenances 99  25635s
+scenario 92 (91..100)  cost 286.40  maintenances 94  31315s
+scenario 93 (91..100)  cost 292.75  maintenances 90  28190s
+scenario 94 (91..100)  cost 450.05  maintenances 109  27719s
+scenario 95 (91..100)  cost 339.23  maintenances 79  33226s
+scenario 96 (91..100)  cost 281.65  maintenances 86  38801s
+scenario 97 (91..100)  cost 313.68  maintenances 94  41054s
+scenario 98 (91..100)  cost 372.10  maintenances 105  40474s
+Set parameter Username
+Set parameter LicenseID to value 2892252
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 8 scenarios already complete
+  cache loaded: 976 policies from results_paper_R1.5/5_poles_fluid_cg_91_policy.csv
+policy cache: 976 decisions (0 copied from the other chunks)
+  cache loaded: 976 policies from results_paper_R1.5/5_poles_fluid_cg_91_policy.csv
+fluid_cg 5_poles scenarios 91..100  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 99 (91..100)  cost 345.50  maintenances 81  9359s
+scenario 100 (91..100)  cost 477.27  maintenances 104  11684s
+done

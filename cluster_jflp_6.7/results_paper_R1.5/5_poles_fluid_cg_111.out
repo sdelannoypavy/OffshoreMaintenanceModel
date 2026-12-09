@@ -1,0 +1,12 @@
+Set parameter Username
+Set parameter LicenseID to value 2892252
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg 5_poles scenarios 111..120  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 111 (111..120)  cost 261.78  maintenances 95  11330s
+scenario 112 (111..120)  cost 345.87  maintenances 94  12151s
+scenario 113 (111..120)  cost 313.78  maintenances 118  12659s
+scenario 114 (111..120)  cost 264.00  maintenances 107  12726s
+scenario 115 (111..120)  cost 229.53  maintenances 79  12475s
+scenario 116 (111..120)  cost 261.62  maintenances 92  13572s

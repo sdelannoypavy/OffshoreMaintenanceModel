@@ -1,0 +1,29 @@
+Set parameter Username
+Set parameter LicenseID to value 2891651
+Academic license - for non-commercial use only - expires 2027-12-04
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg 5_poles scenarios 11..20  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 11 (11..20)  cost 301.78  maintenances 94  30115s
+scenario 12 (11..20)  cost 483.65  maintenances 104  30377s
+scenario 13 (11..20)  cost 332.22  maintenances 95  27982s
+  master LP solved after a numerical failure, attempt 3 ["Method" => 2]
+scenario 14 (11..20)  cost 479.12  maintenances 113  36461s
+scenario 15 (11..20)  cost 273.82  maintenances 101  38519s
+scenario 16 (11..20)  cost 239.75  maintenances 89  42309s
+scenario 17 (11..20)  cost 296.88  maintenances 98  44805s
+Set parameter Username
+Set parameter LicenseID to value 2892252
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 7 scenarios already complete
+  cache loaded: 894 policies from results_paper_R1.5/5_poles_fluid_cg_11_policy.csv
+policy cache: 894 decisions (0 copied from the other chunks)
+  cache loaded: 894 policies from results_paper_R1.5/5_poles_fluid_cg_11_policy.csv
+fluid_cg 5_poles scenarios 11..20  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 18 (11..20)  cost 487.60  maintenances 115  4971s
+scenario 19 (11..20)  cost 210.85  maintenances 97  12119s
+scenario 20 (11..20)  cost 434.12  maintenances 101  12819s
+done

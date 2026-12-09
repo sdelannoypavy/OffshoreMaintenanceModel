@@ -1,0 +1,27 @@
+Set parameter Username
+Set parameter LicenseID to value 2891651
+Academic license - for non-commercial use only - expires 2027-12-04
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg 5_poles scenarios 101..110  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 101 (101..110)  cost 511.43  maintenances 110  21621s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 102 (101..110)  cost 349.13  maintenances 80  23782s
+scenario 103 (101..110)  cost 372.65  maintenances 100  29887s
+scenario 104 (101..110)  cost 232.90  maintenances 83  34415s
+scenario 105 (101..110)  cost 391.23  maintenances 99  37285s
+scenario 106 (101..110)  cost 508.03  maintenances 108  38943s
+Set parameter Username
+Set parameter LicenseID to value 2892252
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+resume: 6 scenarios already complete
+  cache loaded: 811 policies from results_paper_R1.5/5_poles_fluid_cg_101_policy.csv
+policy cache: 811 decisions (0 copied from the other chunks)
+  cache loaded: 811 policies from results_paper_R1.5/5_poles_fluid_cg_101_policy.csv
+fluid_cg 5_poles scenarios 101..110  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 107 (101..110)  cost 353.30  maintenances 103  1869s
+scenario 108 (101..110)  cost 236.92  maintenances 95  12195s
+scenario 109 (101..110)  cost 322.78  maintenances 90  12480s
+scenario 110 (101..110)  cost 404.55  maintenances 87  13087s
+done

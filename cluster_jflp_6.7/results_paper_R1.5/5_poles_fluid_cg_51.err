@@ -1,0 +1,57 @@
+
+[2374147] signal 15: Terminated
+in expression starting at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:82
+unknown function (ip: 0x740778e98e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-2/julialang/julia-ci/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+#wait#406 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:185
+profile_printing_listener at ./Base.jl:332
+#start_profile_listener##0 at ./Base.jl:352
+jfptr_YY.start_profile_listenerYY.YY.0_2956.1 at /home/solene.delannoy-pavy/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-2/julialang/julia-ci/src/julia.h:2394 [inlined]
+start_task at /cache/build/builder-amdci5-2/julialang/julia-ci/src/task.c:1253
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x740778eba4b7) at /lib/x86_64-linux-gnu/libc.so.6
+memcmp at ./cmem.jl:56 [inlined]
+== at ./array.jl:2116 [inlined]
+== at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_lp_cg.jl:259
+in at ./operators.jl:1362 [inlined]
+push_col! at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:1000 [inlined]
+foreach at ./abstractarray.jl:3191
+#_solve_fluid_cg_paper#339 at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:1010
+_solve_fluid_cg_paper at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:965 [inlined]
+#solve_fluid_cg_paper#338 at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:959
+solve_fluid_cg_paper at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:953
+policy at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:1139
+unknown function (ip: 0x74075c5ff68f) at (unknown file)
+pol at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:76
+#simulate_scenario#565 at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/simulation.jl:133
+unknown function (ip: 0x74075c585366) at (unknown file)
+simulate_scenario at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/simulation.jl:117
+unknown function (ip: 0x74075c58094e) at (unknown file)
+top-level scope at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:87
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:1024
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2952
+_include at ./loading.jl:3012
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_65616.1 at /home/solene.delannoy-pavy/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-2/julialang/julia-ci/src/julia.h:2394 [inlined]
+true_main at /cache/build/builder-amdci5-2/julialang/julia-ci/src/jlapi.c:985
+jl_repl_entrypoint at /cache/build/builder-amdci5-2/julialang/julia-ci/src/jlapi.c:1153
+main at /cache/build/builder-amdci5-2/julialang/julia-ci/cli/loader_exe.c:58
+unknown function (ip: 0x740778e2a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 482821379793 (Pool: 482821378953; Big: 840); GC: 46996

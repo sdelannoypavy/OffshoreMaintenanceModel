@@ -1,0 +1,13 @@
+Set parameter Username
+Set parameter LicenseID to value 2892252
+Academic license - for non-commercial use only - expires 2027-12-07
+Set parameter Threads to value 1
+policy cache: 0 decisions (0 copied from the other chunks)
+fluid_cg 5_poles scenarios 121..130  MOB=0.00  MTBF_SCALE=1.00  QUOTA_STEP=15  SUMMER_PRODUCTION=1.00  MID_CAPACITY=nothing
+scenario 121 (121..130)  cost 112.35  maintenances 88  11580s
+scenario 122 (121..130)  cost 343.90  maintenances 93  12973s
+scenario 123 (121..130)  cost 411.95  maintenances 92  12302s
+scenario 124 (121..130)  cost 297.10  maintenances 112  12699s
+  master LP solved after a numerical failure, attempt 4 ["Method" => 0, "Presolve" => 0]
+scenario 125 (121..130)  cost 284.57  maintenances 84  13178s
+scenario 126 (121..130)  cost 518.42  maintenances 109  13201s

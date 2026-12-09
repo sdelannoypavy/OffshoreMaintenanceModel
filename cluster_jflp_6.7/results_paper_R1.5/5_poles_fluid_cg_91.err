@@ -1,0 +1,79 @@
+
+[2374152] signal 15: Terminated
+in expression starting at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:82
+unknown function (ip: 0x772fb8298e4f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /cache/build/builder-amdci5-2/julialang/julia-ci/src/scheduler.c:523
+poptask at ./task.jl:1216
+wait at ./task.jl:1228
+#wait#406 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_trywait at ./asyncevent.jl:185
+profile_printing_listener at ./Base.jl:332
+#start_profile_listener##0 at ./Base.jl:352
+jfptr_YY.start_profile_listenerYY.YY.0_2956.1 at /home/solene.delannoy-pavy/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-2/julialang/julia-ci/src/julia.h:2394 [inlined]
+start_task at /cache/build/builder-amdci5-2/julialang/julia-ci/src/task.c:1253
+unknown function (ip: (nil)) at (unknown file)
+PRIVATE000000000006ff79 at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+PRIVATE00000000000b44ce at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+PRIVATE00000000000478d3 at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+PRIVATE00000000000cda5b at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+PRIVATE00000000000c3d0d at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+PRIVATE0000000000c23877 at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+PRIVATE00000000009828a1 at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+GRBoptimize at /home/solene.delannoy-pavy/.julia/artifacts/1b5c4a597631092283e0c71596b2f708afc5054b/gurobi1303/linux64/lib/libgurobi130.so (unknown line)
+GRBoptimize at /home/solene.delannoy-pavy/.julia/packages/Gurobi/hs8RH/src/gen130/libgrb_api.jl:374 [inlined]
+#49 at /home/solene.delannoy-pavy/.julia/packages/Gurobi/hs8RH/src/MOI_wrapper/MOI_wrapper.jl:2820 [inlined]
+disable_sigint at ./c.jl:167 [inlined]
+optimize! at /home/solene.delannoy-pavy/.julia/packages/Gurobi/hs8RH/src/MOI_wrapper/MOI_wrapper.jl:2819
+optimize! at /home/solene.delannoy-pavy/.julia/packages/MathOptInterface/5Jz2B/src/Bridges/bridge_optimizer.jl:367 [inlined]
+optimize! at /home/solene.delannoy-pavy/.julia/packages/MathOptInterface/5Jz2B/src/MathOptInterface.jl:122 [inlined]
+optimize! at /home/solene.delannoy-pavy/.julia/packages/MathOptInterface/5Jz2B/src/Utilities/cachingoptimizer.jl:370
+unknown function (ip: 0x772f747438e2) at (unknown file)
+#optimize!#96 at /home/solene.delannoy-pavy/.julia/packages/JuMP/Y8Mtc/src/optimizer_interface.jl:633
+optimize! at /home/solene.delannoy-pavy/.julia/packages/JuMP/Y8Mtc/src/optimizer_interface.jl:569 [inlined]
+solve_master! at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:435
+column_generation! at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:1022
+#_solve_fluid_cg_paper#339 at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:1087
+_solve_fluid_cg_paper at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:965 [inlined]
+#solve_fluid_cg_paper#338 at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:959
+solve_fluid_cg_paper at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:953
+policy at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/fluid_cg_paper.jl:1139
+unknown function (ip: 0x772f7472081f) at (unknown file)
+pol at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:76
+#simulate_scenario#565 at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/simulation.jl:133
+unknown function (ip: 0x772f9a984cd6) at (unknown file)
+simulate_scenario at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/simulation.jl:117
+unknown function (ip: 0x772f9a9808fe) at (unknown file)
+top-level scope at /libre2/solene/OffshoreMaintenanceModel/cluster_jflp_6.7/src/sim_range.jl:87
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:1024
+jl_toplevel_eval_flex at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:975
+ijl_toplevel_eval at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:1047
+ijl_toplevel_eval_in at /cache/build/builder-amdci5-2/julialang/julia-ci/src/toplevel.c:1092
+eval at ./boot.jl:489
+include_string at ./loading.jl:2952
+_include at ./loading.jl:3012
+include at ./Base.jl:306
+exec_options at ./client.jl:317
+_start at ./client.jl:550
+jfptr__start_65616.1 at /home/solene.delannoy-pavy/.julia/juliaup/julia-1.12.7+0.x64.linux.gnu/lib/julia/sys.so (unknown line)
+jl_apply at /cache/build/builder-amdci5-2/julialang/julia-ci/src/julia.h:2394 [inlined]
+true_main at /cache/build/builder-amdci5-2/julialang/julia-ci/src/jlapi.c:985
+jl_repl_entrypoint at /cache/build/builder-amdci5-2/julialang/julia-ci/src/jlapi.c:1153
+main at /cache/build/builder-amdci5-2/julialang/julia-ci/cli/loader_exe.c:58
+unknown function (ip: 0x772fb822a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+unknown function (ip: 0x4010b8) at /workspace/srcdir/glibc-2.17/csu/../sysdeps/x86_64/start.S
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 502414481396 (Pool: 502414480556; Big: 840); GC: 48519
+error in running finalizer: ErrorException("Gurobi Error 10017: ")
+_check_ret at /home/solene.delannoy-pavy/.julia/packages/Gurobi/hs8RH/src/MOI_wrapper/MOI_wrapper.jl:417 [inlined]
+#13 at /home/solene.delannoy-pavy/.julia/packages/Gurobi/hs8RH/src/MOI_wrapper/MOI_wrapper.jl:393
+jfptr_YY.13_5410 at /home/solene.delannoy-pavy/.julia/compiled/v1.12/Gurobi/do9v6_iqUBm.so (unknown line)
+run_finalizer at /cache/build/builder-amdci5-2/julialang/julia-ci/src/gc-common.c:180
+jl_gc_run_finalizers_in_list at /cache/build/builder-amdci5-2/julialang/julia-ci/src/gc-common.c:270
+run_finalizers at /cache/build/builder-amdci5-2/julialang/julia-ci/src/gc-common.c:316
+ijl_atexit_hook at /cache/build/builder-amdci5-2/julialang/julia-ci/src/init.c:292
+jl_exit_thread0_cb at /cache/build/builder-amdci5-2/julialang/julia-ci/src/signals-unix.c:564
