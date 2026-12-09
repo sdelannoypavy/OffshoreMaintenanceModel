@@ -2,7 +2,8 @@
 # Simulates scenarios <first>..<last> of JFLP on <instance> with the parameters of section <test> of
 # coupling_analysis.tex. Usage: ./run_chunk.sh <test> <instance> <first> <last>
 #   test     : paper (model of paper_final.tex), paperR1.5 (paper with a workforce R = 1.5), paperK0 (paper
-#              without quota of penalty-free days, K0 = 0), 6.6, 6.6H12
+#              without quota of penalty-free days, K0 = 0), paperH12 (paper with a fluid horizon of 12
+#              periods), 6.6, 6.6H12
 #              (parameters of 6.6 with a fluid horizon of 12 periods) or 6.7
 #   instance : one_pole (enumeration, fluid_enum), two_poles, three_poles or 5_poles (column generation, fluid_cg),
 #              or the same names with the suffix _simplified for the simplified model of Section 5.2 of the paper
@@ -34,10 +35,12 @@ case $TEST in
   paperR1.5) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6 WORKFORCE=1.5; R=results_paper_R1.5 ;;
   # as paper, without quota of penalty-free days (K0 = 0)
   paperK0) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6 FREE_QUOTA=0; R=results_paper_K0 ;;
+  # as paper, with a fluid horizon of 12 periods (two years) instead of 6
+  paperH12) export QUOTA_RENEWAL_YEARS=1 FLUID_H=12; R=results_paper_H12 ;;
   6.6) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6;  R=results_6.6 ;;   # quota renewed every year, horizon of one year
   6.6H12) export QUOTA_RENEWAL_YEARS=1 FLUID_H=12; R=results_6.6_H12 ;;   # as 6.6, with a horizon of two years
   6.7) export QUOTA_RENEWAL_YEARS=2 FLUID_H=12; R=results ;;       # quota renewed every 2 years, horizon of 2 years
-  *) echo "test: paper, paperR1.5, paperK0, 6.6, 6.6H12 or 6.7"; exit 1 ;;
+  *) echo "test: paper, paperR1.5, paperK0, paperH12, 6.6, 6.6H12 or 6.7"; exit 1 ;;
 esac
 # five substations: no sharing of the decisions between chunks (a state almost never comes back, and the policy files
 # would grow to the decisions of all the chunks), unless SHARE_POLICY is already set
