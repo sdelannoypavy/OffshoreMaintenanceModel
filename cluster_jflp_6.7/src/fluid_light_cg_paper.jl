@@ -96,7 +96,8 @@ end
 "Add the variable μ1_b of a first-step column b ∈ B(x0), with its true cost c⊗(x0, b)."
 function add_first_column_light!(fd::FluidData, master::LightMaster, col::Column)
     v = @variable(master.model, lower_bound = 0)
-    set_objective_coefficient(master.model, v, first_step_cost(fd, master.x0, col))
+    # true cost, plus the tie-break term TIE_EPS per declared day (fluid_enum_paper.jl)
+    set_objective_coefficient(master.model, v, first_step_cost(fd, master.x0, col) + TIE_EPS * declared_days(col))
     set_normalized_coefficient(master.first, v, 1.0)
     if master.H >= 2
         for m in 1:fd.M, n in 1:fd.n_states[m]
@@ -137,6 +138,10 @@ function solve_pricing_first_light(fd::FluidData, master::LightMaster, η::Float
                                    time_limit::Float64 = 60.0, n_pool::Int = 1, tol::Float64 = 1e-6)
     x0 = master.x0; k0 = master.k0
     core = build_pricing_core(fd; kcap = k0, x0 = x0, time_limit = time_limit, n_pool = n_pool)
+    # tie-break term TIE_EPS per declared day, as in the cost of μ1_b (add_first_column_light!)
+    for s in 1:fd.inst.n_poles, κ in qrange(k0[s])
+        κ > 0 && add_to_expression!(core.obj, TIE_EPS * κ, core.ksel[(s, κ)])
+    end
     if master.H >= 2
         for m in 1:fd.M, mode in 1:2
             coef = sum(ν[(m, n)] * trans_prob(fd, m, n, x0[m], mode) for n in 1:fd.n_states[m])
@@ -167,47 +172,6 @@ function solve_pricing_t_light(fd::FluidData, λ::Dict, λq::Dict, t::Int;
 end
 
 declared_days(col::Column) = sum(length, col.free_days)
-
-"""
-Tie-break, as in solve_quota_subsystem_enum_paper. The quota subsystem has no cost, so declaring
-penalty-free days without any repair can be free and the LP may have several optimal first steps.
-Among the optimal solutions, the one that declares the fewest penalty-free days in the first step is
-kept: the cost is bounded by the optimum `opt` and the number of declared days of the first step is
-minimised. The columns of the first step with a positive weight are completed with the same schedule
-and fewer declared days (chosen as in first_step_column), until no new column appears, so that the
-choice does not depend on the columns generated (the enumeration contains all of them).
-"""
-function tie_break_light!(fd::FluidData, master::LightMaster, opt::Float64)
-    model = master.model
-    bound = @constraint(model, objective_function(model) <= opt)
-    @objective(model, Min, sum(Float64(declared_days(c)) * v for (c, v) in zip(master.cols1, master.μ1)))
-    K = fd.inst.n_poles
-    first = true
-    while true
-        if first   # bound widened until the LP is solved (solve_tie_break!, fluid_enum_paper.jl)
-            solve_tie_break!(() -> (try solve_master!(master); true catch; false end), bound, opt)
-            first = false
-        else
-            solve_master!(master)
-        end
-        w = value.(master.μ1)
-        n_new = 0
-        for (b, col) in enumerate(copy(master.cols1))
-            (w[b] > 1e-9 && declared_days(col) > 0) || continue
-            for κ in Iterators.product((qrange(column_kappa(col, p)) for p in 1:K)...)
-                all(κ[p] == column_kappa(col, p) for p in 1:K) && continue
-                c = Column(copy(col.start), [best_free_days(loss_weights(fd, master.x0, col.start, p), κ[p]) for p in 1:K])
-                c in master.cols1 && continue
-                add_first_column_light!(fd, master, c)
-                v = master.μ1[end]
-                set_normalized_coefficient(bound, v, first_step_cost(fd, master.x0, c))
-                set_objective_coefficient(model, v, Float64(declared_days(c)))
-                n_new += 1
-            end
-        end
-        n_new == 0 && return
-    end
-end
 
 """
     solve_light_cg_paper(fd, x0, k0, t0_cyc, H; pool1, pool, ...)
@@ -273,9 +237,9 @@ function solve_light_cg_paper(fd::FluidData, x0::Vector{Int}, k0::Vector{Int}, t
         t_m = time(); solve_master!(master); t_master += time() - t_m
     end
 
-    opt = objective_value(master.model)
-    t_m = time(); tie_break_light!(fd, master, opt); t_master += time() - t_m
     weights = value.(master.μ1)
+    # LP value without the tie-break term (TIE_EPS per declared day of the first step, fluid_enum_paper.jl)
+    opt = objective_value(master.model) - TIE_EPS * sum(declared_days(c) * w for (c, w) in zip(master.cols1, weights))
     best = master.cols1[argmax(weights)]
     return best, (time = time() - t_begin, lp_value = opt,
                   t_master = t_master, t_pricing = t_pricing, iterations = iterations, converged = converged,

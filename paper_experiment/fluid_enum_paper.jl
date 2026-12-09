@@ -207,18 +207,16 @@ function optimize_with_fallback!(model::Model)
 end
 
 """
-Second solve of the tie-break (solve_quota_subsystem_enum_paper, tie_break_light!): the cost is bounded
-by the optimum `opt` plus a tolerance, relative to |opt|, widened until the LP is solved (with a bound
-too close to the optimum, Gurobi may declare the LP infeasible because of its feasibility tolerances).
-`solve` solves the LP and returns true if it is solved.
+Tie-break of the LPs with a quota subsystem (DLP-Q, solve_quota_subsystem_enum_paper and
+solve_light_cg_paper). The quota subsystem has no cost, so declaring penalty-free days without any repair
+can be free and the LP may have several optimal first steps, which give different policies. Every
+penalty-free day declared in the first step costs TIE_EPS more in the LP, so that, among the solutions of
+the same cost, the one that declares the fewest days in the first step is chosen. TIE_EPS is far above
+the optimality tolerance of Gurobi (1e-6), and far below the cost of a day of penalty (1). The LP value
+reported excludes this term. (A lexicographic re-solve, with the cost bounded by the optimum, was tried
+first: Gurobi sometimes declares that LP infeasible because of its feasibility tolerances.)
 """
-function solve_tie_break!(solve::Function, bound::ConstraintRef, opt::Float64)
-    for rel in (1e-5, 1e-4, 1e-3, 1e-2)
-        set_normalized_rhs(bound, opt + rel * max(1.0, abs(opt)))
-        solve() && return
-    end
-    error("tie-break LP not solved")
-end
+const TIE_EPS = 1e-4
 
 """
     solve_fluid_enum_paper(fd, x0, k0, t0_cyc, H; lp_params, verbose)
@@ -405,7 +403,8 @@ function solve_quota_subsystem_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Ve
     μ1 = @variable(model, [1:length(c_cost)], lower_bound = 0)
     μ = [@variable(model, [1:nb], lower_bound = 0) for t in 2:H]
     @objective(model, Min, obj)
-    set_objective_coefficient(model, μ1, c_cost)
+    declared1 = [Float64(sum(E.kappas[c_kappa[b]])) for b in eachindex(c_cost)]   # tie-break (TIE_EPS)
+    set_objective_coefficient(model, μ1, c_cost .+ TIE_EPS .* declared1)
     for t in 2:H
         set_objective_coefficient(model, μ[t - 1], E.col_cost)
     end
@@ -483,13 +482,8 @@ function solve_quota_subsystem_enum_paper(fd::FluidData, x0::Vector{Int}, k0::Ve
 
     t_solve = time()
     optimize_with_fallback!(model)
-    opt = objective_value(model)
-    # Tie-break. The quota subsystem has no cost, so declaring penalty-free days without any repair
-    # can be free and the LP may have several optimal first steps. Among the optimal solutions, the
-    # one that declares the fewest penalty-free days in the first step is kept (lexicographic re-solve).
-    bound = @constraint(model, objective_function(model) <= opt)
-    @objective(model, Min, sum(Float64(sum(E.kappas[c_kappa[b]])) * μ1[b] for b in eachindex(μ1)))
-    solve_tie_break!(() -> (optimize!(model); is_solved_and_feasible(model)), bound, opt)
+    # LP value without the tie-break term (TIE_EPS per penalty-free day declared in the first step)
+    opt = objective_value(model) - TIE_EPS * sum(declared1[b] * value(μ1[b]) for b in eachindex(μ1))
     t_solve = time() - t_solve
 
     b1 = argmax(value.(μ1))
