@@ -15,7 +15,8 @@
 # test and instance share their decisions through the policy files of their folder.
 cd "$(dirname "$0")" || exit 1
 TEST=$1; INSTANCE=$2; FIRST=$3; LAST=$4
-# METHOD=compact (environment variable) for CDLP, with the schedule of least true cost (COMPACT_SCHEDULE=best) as in
+# METHOD=fluid_cg_split (environment variable) for DLP (CG) with κ out of the columns (src/fluid_cg_split.jl, faster
+# with K0 = 45, same LP). METHOD=compact (environment variable) for CDLP, with the schedule of least true cost (COMPACT_SCHEDULE=best) as in
 # the paper. Otherwise fluid_enum on one substation and fluid_cg on more.
 if [ -z "$METHOD" ]; then
 case $INSTANCE in one_pole|one_pole_simplified) METHOD=fluid_enum ;;
