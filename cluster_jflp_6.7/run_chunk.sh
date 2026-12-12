@@ -24,6 +24,9 @@ case $INSTANCE in one_pole|one_pole_simplified) METHOD=fluid_enum ;;
   *) echo "instance: one_pole, two_poles, three_poles or 5_poles, possibly with the suffix _simplified"; exit 1 ;; esac
 fi
 [ "$METHOD" = compact ] && export COMPACT_SCHEDULE=${COMPACT_SCHEDULE:-best}
+# at most 200 columns kept in every pool of columns between two decisions (as in the HPC runs of the paper), so that
+# the restricted master problem does not grow over the run, unless COLUMN_POOL_MAX is already set
+export COLUMN_POOL_MAX=${COLUMN_POOL_MAX:-200}
 # common to both tests: repairs from day 1 (penalty-free days only from day 16), steps of 15 days, a maintained
 # component then moves like a component in state 1 without maintenance, fire protection cost 0.1, no ban on
 # simultaneous repairs on a substation, 7 components (6 and 8 dropped), one Gurobi thread per simulation
