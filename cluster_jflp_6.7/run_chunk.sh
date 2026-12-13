@@ -1,7 +1,7 @@
 #!/bin/sh
 # Simulates scenarios <first>..<last> of JFLP on <instance> with the parameters of section <test> of
 # coupling_analysis.tex. Usage: ./run_chunk.sh <test> <instance> <first> <last>
-#   test     : paper (model of paper_final.tex), paperR1.5 (paper with a workforce R = 1.5), paperK0 (paper
+#   test     : paper (model of paper_final.tex), paperR<w> (paper with a workforce R = <w>, e.g. paperR2), paperK0 (paper
 #              without quota of penalty-free days, K0 = 0), paperK15 (paper with K0 = 15), paperK45 (paper with K0 = 45), paperH9, paperH12 (paper with a fluid horizon of 9 or 12
 #              periods), paperMTBF<f> (paper with every MTBF multiplied by <f>, e.g. paperMTBF0.75), 6.6, 6.6H12
 #              (parameters of 6.6 with a fluid horizon of 12 periods) or 6.7
@@ -35,8 +35,8 @@ export FIRST_START_DAY=1 MAINTAINED_AS_STATE1=1 FIRE_PROTECTION_COST=0.1 GUROBI_
 case $TEST in
   # model of paper_final.tex since 2026-12-04 (parameters of 6.6, local cost (60 - max(kappa, d)) l, binomial fans)
   paper) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6; R=results_paper ;;
-  # as paper, with a workforce of 1.5 instead of 1 (more technicians shared by the region)
-  paperR1.5) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6 WORKFORCE=1.5; R=results_paper_R1.5 ;;
+  # as paper, with a workforce of <w> instead of 1 (more technicians shared by the region), e.g. paperR1.5, paperR2
+  paperR*) W=${TEST#paperR}; export QUOTA_RENEWAL_YEARS=1 FLUID_H=6 WORKFORCE=$W; R=results_paper_R$W ;;
   # as paper, without quota of penalty-free days (K0 = 0)
   paperK0) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6 FREE_QUOTA=0; R=results_paper_K0 ;;
   # as paper, with an annual quota of 15 penalty-free days (K0 = 15)
@@ -54,7 +54,7 @@ case $TEST in
   6.6) export QUOTA_RENEWAL_YEARS=1 FLUID_H=6;  R=results_6.6 ;;   # quota renewed every year, horizon of one year
   6.6H12) export QUOTA_RENEWAL_YEARS=1 FLUID_H=12; R=results_6.6_H12 ;;   # as 6.6, with a horizon of two years
   6.7) export QUOTA_RENEWAL_YEARS=2 FLUID_H=12; R=results ;;       # quota renewed every 2 years, horizon of 2 years
-  *) echo "test: paper, paperR1.5, paperK0, paperK15, paperK45, paperH9, paperH12, paperMTBF<f>, 6.6, 6.6H12 or 6.7"; exit 1 ;;
+  *) echo "test: paper, paperR<w>, paperK0, paperK15, paperK45, paperH9, paperH12, paperMTBF<f>, 6.6, 6.6H12 or 6.7"; exit 1 ;;
 esac
 # five substations: no sharing of the decisions between chunks (a state almost never comes back, and the policy files
 # would grow to the decisions of all the chunks), unless SHARE_POLICY is already set
